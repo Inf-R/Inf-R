@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="282" viewBox="0 0 900 282" role="img" aria-label="Technology Stack Inventory">
+  <title>Technology Stack Inventory</title>
+  <rect x="0" y="0" width="900" height="282" rx="5" fill="#141112" stroke="#2b2224" stroke-width="1"/>
+  <path d="M1 10V1H10 M890 1H899V10 M1 272V281H10 M890 281H899V272" fill="none" stroke="#9c783c" stroke-width="1.5" stroke-linecap="square"/>
+    <text x="24" y="40" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.5" font-weight="700" fill="#9c783c" letter-spacing="1.4">LANGUAGES</text>  <g transform="translate(166, 22)">
+    <rect x="0" y="0" width="41" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
+    <circle cx="11" cy="13" r="2.5" fill="#f0c068"/>
+    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">Go</text>
+  </g>  <g transform="translate(215, 22)">
+    <rect x="0" y="0" width="97" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
+    <circle cx="11" cy="13" r="2.5" fill="#f0c068"/>
+    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">TypeScript</text>
+  </g>  <g transform="translate(320, 22)">
+    <rect x="0" y="0" width="97" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
+    <circle cx="11" cy="13" r="2.5" fill="#f0c068"/>
+    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">JavaScript</text>
+  </g>  <g transform="translate(425, 22)">
+    <rect x="0" y="0" width="69" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
+    <circle cx="11" cy="13" r="2.5" fill="#f0c068"/>
+    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">Python</text>
+  </g>  <g transform="translate(502, 22)">
+    <rect x="0" y="0" width="117" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
+    <circle cx="11" cy="13" r="2.5" fill="#f0c068"/>
+    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">SQL / PLpgSQL</text>
+  </g>  <g transform="translate(627, 22)">
+    <rect x="0" y="0" width="55" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
+    <circle cx="11" cy="13" r="2.5" fill="#f0c068"/>
+    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">Bash</text>
+  </g>  <line x1="24" y1="58" x2="876" y2="58" stroke="#2b2224" stroke-width="1" stroke-opacity="0.6"/>  <text x="24" y="86" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.5" font-weight="700" fill="#9c783c" letter-spacing="1.4">BACKEND &amp; DATA</text>  <g transform="translate(166, 68)">
+    <rect x="0" y="0" width="48" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
+    <circle cx="11" cy="13" r="2.5" fill="#d4454c"/>
+    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">Gin</text>
+  </g>  <g transform="translate(222, 68)">
+    <rect x="0" y="0" width="131" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
+    <circle cx="11" cy="13" r="2.5" fill="#d4454c"/>
+    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">gRPC / Protobuf</text>
+  </g>  <g transform="translate(361, 68)">
+    <rect x="0" y="0" width="97" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
+    <circle cx="11" cy="13" r="2.5" fill="#d4454c"/>
+    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">PostgreSQL</text>
+  </g>  <g transform="translate(466, 68)">
+    <rect x="0" y="0" width="90" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
+    <circle cx="11" cy="13" r="2.5" fill="#d4454c"/>
+    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">Redis Lua</text>
+  </g>  <g transform="translate(564, 68)">
+    <rect x="0" y="0" width="138" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
+    <circle cx="11" cy="13" r="2.5" fill="#d4454c"/>
+    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">Redpanda / Kafka</text>
+  </g>  <g transform="translate(710, 68)">
+    <rect x="0" y="0" width="62" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
+    <circle cx="11" cy="13" r="2.5" fill="#d4454c"/>
+    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">Asynq</text>
+  </g>  <g transform="translate(780, 68)">
+    <rect x="0" y="0" width="83" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
+    <circle cx="11" cy="13" r="2.5" fill="#d4454c"/>
+    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">Supabase</text>
+  </g>  <line x1="24" y1="104" x2="876" y2="104" stroke="#2b2224" stroke-width="1" stroke-opacity="0.6"/>  <text x="24" y="132" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.5" font-weight="700" fill="#9c783c" letter-spacing="1.4">CLOUD &amp; DEVOPS</text>  <g transform="translate(166, 114)">
+    <rect x="0" y="0" width="145" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
+    <circle cx="11" cy="13" r="2.5" fill="#f0c068"/>
+    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">Docker Distroless</text>
+  </g>  <g transform="translate(319, 114)">
+    <rect x="0" y="0" width="124" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
+    <circle cx="11" cy="13" r="2.5" fill="#f0c068"/>
+    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">Kubernetes HPA</text>
+  </g>  <g transform="translate(451, 114)">
+    <rect x="0" y="0" width="152" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
+    <circle cx="11" cy="13" r="2.5" fill="#f0c068"/>
+    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">AWS EC2 / VPC / S3</text>
+  </g>  <g transform="translate(611, 114)">
+    <rect x="0" y="0" width="62" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
+    <circle cx="11" cy="13" r="2.5" fill="#f0c068"/>
+    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">Caddy</text>
+  </g>  <g transform="translate(681, 114)">
+    <rect x="0" y="0" width="124" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
+    <circle cx="11" cy="13" r="2.5" fill="#f0c068"/>
+    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">GitHub Actions</text>
+  </g>  <g transform="translate(166, 148)">
+    <rect x="0" y="0" width="117" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
+    <circle cx="11" cy="13" r="2.5" fill="#f0c068"/>
+    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">OpenTelemetry</text>
+  </g>  <g transform="translate(291, 148)">
+    <rect x="0" y="0" width="97" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
+    <circle cx="11" cy="13" r="2.5" fill="#f0c068"/>
+    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">Prometheus</text>
+  </g>  <line x1="24" y1="184" x2="876" y2="184" stroke="#2b2224" stroke-width="1" stroke-opacity="0.6"/>  <text x="24" y="212" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.5" font-weight="700" fill="#9c783c" letter-spacing="1.4">APPS &amp; TOOLING</text>  <g transform="translate(166, 194)">
+    <rect x="0" y="0" width="110" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
+    <circle cx="11" cy="13" r="2.5" fill="#d4454c"/>
+    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">React Native</text>
+  </g>  <g transform="translate(284, 194)">
+    <rect x="0" y="0" width="103" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
+    <circle cx="11" cy="13" r="2.5" fill="#d4454c"/>
+    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">Expo Router</text>
+  </g>  <g transform="translate(395, 194)">
+    <rect x="0" y="0" width="83" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
+    <circle cx="11" cy="13" r="2.5" fill="#d4454c"/>
+    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">Electron</text>
+  </g>  <g transform="translate(486, 194)">
+    <rect x="0" y="0" width="76" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
+    <circle cx="11" cy="13" r="2.5" fill="#d4454c"/>
+    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">Node.js</text>
+  </g>  <g transform="translate(570, 194)">
+    <rect x="0" y="0" width="97" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
+    <circle cx="11" cy="13" r="2.5" fill="#d4454c"/>
+    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">Chrome MV3</text>
+  </g>  <g transform="translate(675, 194)">
+    <rect x="0" y="0" width="69" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
+    <circle cx="11" cy="13" r="2.5" fill="#d4454c"/>
+    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">SQLite</text>
+  </g>  <g transform="translate(752, 194)">
+    <rect x="0" y="0" width="110" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
+    <circle cx="11" cy="13" r="2.5" fill="#d4454c"/>
+    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">k6 Load Test</text>
+  </g>  <g transform="translate(166, 228)">
+    <rect x="0" y="0" width="103" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
+    <circle cx="11" cy="13" r="2.5" fill="#d4454c"/>
+    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">Linux / Git</text>
+  </g>
+</svg>

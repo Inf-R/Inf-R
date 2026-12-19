@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="74" viewBox="0 0 900 74" role="img" aria-label="Thank you for visiting Inf-R">
+  <title>Thank you for visiting Inf-R</title>
+  <style>
+    .glow { animation: fglow 3.2s ease-in-out infinite; }
+    @keyframes fglow { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <defs>
+    <linearGradient id="fline" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#a62b31" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#a62b31" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#f0c068" stop-opacity="0.95"/>
+      <stop offset="75%" stop-color="#a62b31" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#a62b31" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="74" rx="4" fill="#141112" stroke="#2b2224" stroke-width="1"/>
+  <path d="M1 9V1H9 M891 1H899V9 M1 65V73H9 M891 73H899V65" fill="none" stroke="#9c783c" stroke-width="1.5" stroke-linecap="square"/>
+
+  <line x1="60" y1="22" x2="840" y2="22" stroke="url(#fline)" stroke-width="1.2"/>
+  <g class="glow">
+    <polygon points="450.0,16 456.0,22 450.0,28 444.0,22" fill="#f0c068"/>
+  </g>
+
+  <text x="450.0" y="47" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="12" font-weight="700" fill="#f2ece1" letter-spacing="2.6">CURTAIN CALL  ·  THANKS FOR STOPPING BY</text>
+  <text x="450.0" y="63" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10" fill="#80756d" letter-spacing="1.4">Inf-R  //  WARM NOIR EDITION  ·  BUILT WITH PYTHON &amp; SVG</text>
+</svg>

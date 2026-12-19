@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="214" viewBox="0 0 450 214" role="img" aria-label="BlitzGate">
+  <title>BlitzGate — HIGH-CONCURRENCY BACKEND</title>
+  <style>
+    .card-shine { animation: cshine 6.4s ease-in-out 1.20s infinite; }
+    @keyframes cshine {
+      0%, 66% { transform: translateX(-90px); opacity: 0; }
+      74% { opacity: 0.75; }
+      95% { transform: translateX(540px); opacity: 0.75; }
+      100% { transform: translateX(540px); opacity: 0; }
+    }
+    .live-dot { animation: lpulse 2.4s ease-in-out 1.20s infinite; }
+    @keyframes lpulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <defs>
+    <clipPath id="pclip-card-blitzgate-svg">
+      <rect x="5" y="5" width="440" height="204" rx="5"/>
+    </clipPath>
+    <linearGradient id="top-pclip-card-blitzgate-svg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d4454c"/>
+      <stop offset="50%" stop-color="#f0c068"/>
+      <stop offset="100%" stop-color="#a62b31"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="4" y="4" width="442" height="206" rx="5" fill="#141112" stroke="#631d21" stroke-width="1"/>
+  <rect x="5" y="5" width="440" height="3" rx="1" fill="url(#top-pclip-card-blitzgate-svg)"/>
+
+  <!-- Subtle animated spotlight sheen -->
+  <g clip-path="url(#pclip-card-blitzgate-svg)">
+    <g class="card-shine">
+      <polygon points="0,4 32,4 -18,210 -50,210" fill="#ffebb8" fill-opacity="0.09"/>
+    </g>
+  </g>
+
+  <path d="M5 13V5H13 M437 5H445V13 M5 201V209H13 M437 209H445V201" fill="none" stroke="#f0c068" stroke-width="1.5" stroke-linecap="square"/>
+
+  <!-- Category header -->
+  <circle cx="31" cy="31" r="3.2" fill="#f0c068" class="live-dot"/>
+  <text x="42" y="34.5" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10" font-weight="700" fill="#f0c068" letter-spacing="1.6">HIGH-CONCURRENCY BACKEND</text>
+
+  <!-- Project Title -->
+  <text x="26" y="65" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#f2ece1">BlitzGate</text>
+
+  <!-- Concise architectural summary -->
+  <text x="26" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#b8ada2">Flash-sale ticketing &amp; reliable webhook delivery engine in Go.</text>
+  <text x="26" y="105" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#b8ada2">Redis Lua rate limiting, HMAC anti-replay signing, and CI/CD.</text>
+
+  <!-- Proof / engineering highlight strip -->
+  <text x="26" y="127" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.5" font-weight="600" fill="#ffebb8">&#x25C6; 500 VUs · 0% Overselling · 7.94ms p95 Latency</text>
+
+  <!-- Tech tags -->
+  <rect x="26" y="140" width="30" height="22" rx="2.5" fill="#1b1618" stroke="#2b2224" stroke-width="1"/><text x="41.0" y="154.5" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10" fill="#b8ada2">Go</text><rect x="63" y="140" width="82" height="22" rx="2.5" fill="#1b1618" stroke="#2b2224" stroke-width="1"/><text x="104.0" y="154.5" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10" fill="#b8ada2">PostgreSQL</text><rect x="152" y="140" width="75" height="22" rx="2.5" fill="#1b1618" stroke="#2b2224" stroke-width="1"/><text x="189.5" y="154.5" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10" fill="#b8ada2">Redis Lua</text><rect x="234" y="140" width="50" height="22" rx="2.5" fill="#1b1618" stroke="#2b2224" stroke-width="1"/><text x="259.0" y="154.5" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10" fill="#b8ada2">Asynq</text><rect x="291" y="140" width="30" height="22" rx="2.5" fill="#1b1618" stroke="#2b2224" stroke-width="1"/><text x="306.0" y="154.5" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10" fill="#b8ada2">k6</text>
+
+  <!-- Footer bar -->
+  <line x1="26" y1="176" x2="424" y2="176" stroke="#2b2224" stroke-width="1"/>
+  <text x="26" y="195" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10" fill="#80756d">github.com/Inf-R/BlitzGate</text>
+  <text x="424" y="195" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.5" font-weight="700" fill="#f0c068">VIEW REPO &#x2197;</text>
+</svg>
