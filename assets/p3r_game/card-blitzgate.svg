@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="224" viewBox="0 0 450 224" role="img" aria-label="OP-02 BlitzGate">
+  <title>OP-02 — BlitzGate</title>
+  <style>
+    .shine { animation: oshine 5.8s ease-in-out 1.20s infinite; }
+    @keyframes oshine {
+      0%, 66% { transform: translateX(-100px); opacity: 0; }
+      74% { opacity: 0.85; }
+      95% { transform: translateX(550px); opacity: 0.85; }
+      100% { transform: translateX(550px); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <defs>
+    <clipPath id="oc-card-blitzgate-svg">
+      <rect x="5" y="5" width="440" height="214" rx="5"/>
+    </clipPath>
+    <linearGradient id="obg-oc-card-blitzgate-svg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#112b78"/>
+      <stop offset="100%" stop-color="#091845"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="4" y="4" width="442" height="216" rx="5" fill="url(#obg-oc-card-blitzgate-svg)" stroke="#0088ff" stroke-width="1.4"/>
+
+  <g clip-path="url(#oc-card-blitzgate-svg)">
+    <!-- Dramatic P3R white/blue diagonal water slash -->
+    <polygon points="364,4 428,4 374,220 310,220" fill="#ffffff" fill-opacity="0.06"/>
+    <!-- Animated white-cyan glint -->
+    <g class="shine">
+      <polygon points="0,4 36,4 -16,220 -52,220" fill="#ffffff" fill-opacity="0.18"/>
+    </g>
+  </g>
+
+  <!-- Stark-white slanted OP-XX badge + Crimson active slash + Ice-Cyan category bar -->
+  <polygon points="4,4 86,4 76,34 4,34" fill="#ffffff"/>
+  <polygon points="86,4 94,4 84,34 76,34" fill="#e61938"/>
+  <polygon points="94,4 446,4 446,34 84,34" fill="#9ef6ff" fill-opacity="0.16"/>
+  <text x="42" y="25" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="900" font-style="italic" fill="#061029" letter-spacing="1.0">OP-02</text>
+  <text x="104" y="24" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.5" font-weight="800" fill="#9ef6ff" letter-spacing="1.4">HIGH-CONCURRENCY</text>
+
+  <!-- Bold italic Persona 3 Project Title -->
+  <text x="24" y="68" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="900" font-style="italic" fill="#ffffff">BlitzGate</text>
+
+  <text x="24" y="91" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#b8dcff">Flash-sale ticketing &amp; reliable webhook delivery engine in Go.</text>
+  <text x="24" y="108" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#b8dcff">Redis Lua rate limiting, HMAC anti-replay signing, and CI/CD.</text>
+
+  <!-- Ice-cyan metric proof -->
+  <text x="24" y="132" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.5" font-weight="800" fill="#9ef6ff">&#x25C6; 500 VUs · 0% Overselling · 7.94ms p95 Latency</text>
+
+  <polygon points="28,148 55,148 51,170 24,170" fill="#061029" stroke="#0088ff" stroke-width="1"/><text x="39.5" y="162.5" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10" font-weight="700" fill="#9ef6ff">Go</text><polygon points="65,148 144,148 140,170 61,170" fill="#061029" stroke="#0088ff" stroke-width="1"/><text x="102.5" y="162.5" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10" font-weight="700" fill="#9ef6ff">PostgreSQL</text><polygon points="154,148 226,148 222,170 150,170" fill="#061029" stroke="#0088ff" stroke-width="1"/><text x="188.0" y="162.5" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10" font-weight="700" fill="#9ef6ff">Redis Lua</text><polygon points="236,148 282,148 278,170 232,170" fill="#061029" stroke="#0088ff" stroke-width="1"/><text x="257.0" y="162.5" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10" font-weight="700" fill="#9ef6ff">Asynq</text><polygon points="292,148 319,148 315,170 288,170" fill="#061029" stroke="#0088ff" stroke-width="1"/><text x="303.5" y="162.5" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10" font-weight="700" fill="#9ef6ff">k6</text>
+
+  <!-- Footer bar -->
+  <line x1="24" y1="184" x2="426" y2="184" stroke="#0088ff" stroke-opacity="0.55" stroke-width="1"/>
+  <text x="24" y="203" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10" fill="#7aa4d6">github.com/Inf-R/BlitzGate</text>
+  <polygon points="324,189 430,189 424,208 318,208" fill="#9ef6ff"/>
+  <text x="374" y="202" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10" font-weight="800" fill="#061029">OPEN FILE &#x2197;</text>
+</svg>

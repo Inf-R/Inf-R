@@ -1,17 +1,27 @@
 <p align="center">
-  <img src="./assets/p3r/banner.gif" width="100%" alt="Inf-R — Backend & Distributed Systems Engineer (Persona 3 Reload Dark Hour Dot-Matrix Banner)" />
+  <img src="./assets/p3r_game/hero_monorail.svg" width="100%" alt="Inf-R — Persona 3 Reload Monorail Hero Banner" />
 </p>
 
 <p align="center">
-  <a href="#stack"><img src="./assets/p3r/btn-stack.svg" width="420" alt="Skill & Parameters" /></a><br />
-  <a href="#projects"><img src="./assets/p3r/btn-projects.svg" width="420" alt="Selected Operations" /></a><br />
-  <a href="#stats"><img src="./assets/p3r/btn-stats.svg" width="420" alt="Velvet Telemetry" /></a><br />
-  <a href="https://github.com/Inf-R?tab=repositories"><img src="./assets/p3r/btn-repos.svg" width="206" alt="All Repositories" /></a>
-  <a href="#contact"><img src="./assets/p3r/btn-contact.svg" width="206" alt="Social Link" /></a>
+  <img src="./assets/p3r_game/menu_dive.svg" width="100%" alt="Persona 3 Reload Underwater Command Menu — Inf-R" />
 </p>
 
+<p align="center">
+  <a href="#about"><img src="./assets/p3r_game/btn-profile.svg" width="490" alt="I — Profile & Stats" /></a><br />
+  <a href="#stack"><img src="./assets/p3r_game/btn-skills.svg" width="490" alt="II — Social Stats & Skills" /></a><br />
+  <a href="#projects"><img src="./assets/p3r_game/btn-operations.svg" width="490" alt="III — Selected Operations" /></a><br />
+  <a href="#stats"><img src="./assets/p3r_game/btn-telemetry.svg" width="490" alt="IV — Velvet Telemetry" /></a><br />
+  <a href="#contact"><img src="./assets/p3r_game/btn-contact.svg" width="490" alt="V — Social Link" /></a>
+</p>
+
+<br />
+
 <a name="about"></a>
-<img src="./assets/p3r/h-about.svg" width="100%" alt="01 // Profile" />
+<img src="./assets/p3r_game/h-about.svg" width="100%" alt="I // Status & Profile" />
+
+<p align="center">
+  <img src="./assets/p3r_game/status_screen.svg" width="100%" alt="01 Engineer Stats — Inf-R, Backend & Distributed Systems Engineer" />
+</p>
 
 <p align="center">
   Hi, I'm <b>Inf-R</b> — a <b>Backend &amp; Distributed Systems Engineer</b> focused on building<br />
@@ -19,17 +29,13 @@
   alongside realtime mobile and desktop engineering tools.
 </p>
 
-<p align="center">
-  <img src="./assets/p3r/status.svg" width="100%" alt="S.E.E.S. Tactical Status — Inf-R, Backend & Distributed Systems, Indonesia (UTC+7), Open for Opportunities" />
-</p>
-
 <br />
 
 <a name="stack"></a>
-<img src="./assets/p3r/h-stack.svg" width="100%" alt="02 // Parameters & Loadout" />
+<img src="./assets/p3r_game/h-stack.svg" width="100%" alt="II // Social Stats & Loadout" />
 
 <p align="center">
-  <img src="./assets/p3r/levels.svg" width="100%" alt="Persona 3 Reload Social Stats Triangle (Systems, Infra, Product) and Engineering Parameter Bars" />
+  <img src="./assets/p3r_game/levels.svg" width="100%" alt="Persona 3 Reload Social Stats Triangle (Systems, Infra, Product) and Parameter Bars" />
 </p>
 
 | Domain | Engineering Practice & Production Focus |
@@ -40,19 +46,19 @@
 | **Desktop & Browser Tooling** | Multi-connection desktop engines (`Electron`, `Node.js`) with dynamic segment splitting, `SHA-256` verification, and `Chrome Manifest V3` extensions |
 
 <p align="center">
-  <img src="./assets/p3r/inventory.svg" width="100%" alt="Persona Skill Loadout: Go, TypeScript, JavaScript, Python, SQL, Bash, Linux, Gin, gRPC, Protobuf, PostgreSQL, Redis Lua, Redpanda, Asynq, Docker, K8s HPA, AWS EC2, AWS VPC, AWS S3, OpenTelemetry, Prometheus, React Native, Expo, Supabase, SQLite, Electron, Chrome MV3, CI/CD" />
+  <img src="./assets/p3r_game/inventory.svg" width="100%" alt="Persona Skill Cards Loadout: 28 Equipped Technologies with Auto-Scanning Reticle" />
 </p>
 
 <br />
 
 <a name="projects"></a>
-<img src="./assets/p3r/h-projects.svg" width="100%" alt="03 // Selected Operations" />
+<img src="./assets/p3r_game/h-projects.svg" width="100%" alt="III // Selected Operations" />
 
 <p align="center">
-  <a href="https://github.com/Inf-R/AssetFlow"><img src="./assets/p3r/card-assetflow.svg" width="49%" alt="OP-01 AssetFlow — Distributed Media & Document Processing Pipeline in Go" /></a>
-  <a href="https://github.com/Inf-R/BlitzGate"><img src="./assets/p3r/card-blitzgate.svg" width="49%" alt="OP-02 BlitzGate — High-Concurrency Flash-Sale Ticketing & Webhook Engine" /></a>
-  <a href="https://github.com/Inf-R/AntriYuk"><img src="./assets/p3r/card-antriyuk.svg" width="49%" alt="OP-03 AntriYuk — Realtime Multi-Role Queue Platform for UMKM" /></a>
-  <a href="https://github.com/Inf-R/Icarus_DM"><img src="./assets/p3r/card-icarus.svg" width="49%" alt="OP-04 Icarus DM — Multi-Connection Desktop Download Manager & Chrome MV3 Extension" /></a>
+  <a href="https://github.com/Inf-R/AssetFlow"><img src="./assets/p3r_game/card-assetflow.svg" width="49%" alt="OP-01 AssetFlow — Distributed Media & Document Processing Pipeline in Go" /></a>
+  <a href="https://github.com/Inf-R/BlitzGate"><img src="./assets/p3r_game/card-blitzgate.svg" width="49%" alt="OP-02 BlitzGate — High-Concurrency Flash-Sale Ticketing & Webhook Engine" /></a>
+  <a href="https://github.com/Inf-R/AntriYuk"><img src="./assets/p3r_game/card-antriyuk.svg" width="49%" alt="OP-03 AntriYuk — Realtime Multi-Role Queue Platform for UMKM" /></a>
+  <a href="https://github.com/Inf-R/Icarus_DM"><img src="./assets/p3r_game/card-icarus.svg" width="49%" alt="OP-04 Icarus DM — Multi-Connection Desktop Download Manager & Chrome MV3 Extension" /></a>
 </p>
 
 <details>
@@ -69,31 +75,31 @@
 <br />
 
 <a name="stats"></a>
-<img src="./assets/p3r/h-stats.svg" width="100%" alt="04 // Telemetry & Activity" />
+<img src="./assets/p3r_game/h-stats.svg" width="100%" alt="IV // Velvet Telemetry" />
 
 <p align="center">
-  <img height="172" src="https://github-readme-stats.vercel.app/api?username=Inf-R&show_icons=true&count_private=true&bg_color=0a1428&title_color=00e5ff&text_color=f2f8ff&icon_color=1a8cff&border_color=0066ff&border_radius=4" alt="Inf-R GitHub Stats" />
-  <img height="172" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Inf-R&layout=compact&langs_count=6&hide=blade,php,html,css&bg_color=0a1428&title_color=00e5ff&text_color=f2f8ff&border_color=0066ff&border_radius=4" alt="Inf-R Top Languages" />
+  <img height="172" src="https://github-readme-stats.vercel.app/api?username=Inf-R&show_icons=true&count_private=true&bg_color=091845&title_color=9ef6ff&text_color=ffffff&icon_color=0088ff&border_color=0088ff&border_radius=6" alt="Inf-R GitHub Stats" />
+  <img height="172" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Inf-R&layout=compact&langs_count=6&hide=blade,php,html,css&bg_color=091845&title_color=9ef6ff&text_color=ffffff&border_color=0088ff&border_radius=6" alt="Inf-R Top Languages" />
 </p>
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com/?user=Inf-R&background=0a1428&border=0066ff&stroke=1b335c&ring=00e5ff&fire=7df9ff&currStreakNum=f2f8ff&sideNums=f2f8ff&currStreakLabel=00e5ff&sideLabels=a7c1e0&dates=6582ab&border_radius=4" alt="Inf-R Contribution Streak" />
+  <img src="https://streak-stats.demolab.com/?user=Inf-R&background=091845&border=0088ff&stroke=1b3a80&ring=9ef6ff&fire=e61938&currStreakNum=ffffff&sideNums=ffffff&currStreakLabel=9ef6ff&sideLabels=b8dcff&dates=7aa4d6&border_radius=6" alt="Inf-R Contribution Streak" />
 </p>
 
 <br />
 
 <a name="contact"></a>
-<img src="./assets/p3r/h-contact.svg" width="100%" alt="05 // Social Link & Dispatch" />
+<img src="./assets/p3r_game/h-contact.svg" width="100%" alt="V // Social Link & Dispatch" />
 
 <p align="center">
-  <a href="https://github.com/Inf-R"><img src="./assets/p3r/btn-github.svg" width="196" alt="GitHub" /></a>
-  <a href="mailto:ranggadzikri070@gmail.com"><img src="./assets/p3r/btn-email.svg" width="196" alt="Email" /></a>
-  <a href="https://www.linkedin.com/in/rangga-fardiarsyah-b871322a6"><img src="./assets/p3r/btn-linkedin.svg" width="196" alt="LinkedIn" /></a>
-  <a href="https://github.com/Inf-R?tab=repositories"><img src="./assets/p3r/btn-repos-sm.svg" width="196" alt="Repositories" /></a>
+  <a href="https://github.com/Inf-R"><img src="./assets/p3r_game/btn-github.svg" width="196" alt="GitHub" /></a>
+  <a href="mailto:ranggadzikri070@gmail.com"><img src="./assets/p3r_game/btn-email.svg" width="196" alt="Email" /></a>
+  <a href="https://www.linkedin.com/in/rangga-fardiarsyah-b871322a6"><img src="./assets/p3r_game/btn-linkedin.svg" width="196" alt="LinkedIn" /></a>
+  <a href="https://github.com/Inf-R?tab=repositories"><img src="./assets/p3r_game/btn-repos-sm.svg" width="196" alt="Repositories" /></a>
 </p>
 
 <p align="center">
-  <img src="https://komarev.com/ghpvc/?username=Inf-R&color=0066ff&style=flat-square&label=PROFILE+VIEWS" alt="Profile Views" />
+  <img src="https://komarev.com/ghpvc/?username=Inf-R&color=0047d4&style=flat-square&label=PROFILE+VIEWS" alt="Profile Views" />
 </p>
 
-<img src="./assets/p3r/footer.svg" width="100%" alt="Memento Mori — Thanks for stopping by Inf-R" />
+<img src="./assets/p3r_game/footer.svg" width="100%" alt="Memento Mori — Thanks for stopping by Inf-R" />
