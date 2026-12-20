@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="266" viewBox="0 0 900 266" role="img" aria-label="Persona 3 Reload Social Stats and Engineering Parameters">
+  <title>Persona 3 Reload Social Stats &amp; Engineering Parameters</title>
+  <style>
+    .grow { transform-box: fill-box; transform-origin: 0 50%; animation: grow 1.2s ease-out backwards; }
+    @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .glint { animation: glint 3.8s ease-in-out infinite; }
+    @keyframes glint {
+      0%, 45% { transform: translateX(0); opacity: 0; }
+      55% { opacity: 1; }
+      90% { transform: translateX(528px); opacity: 1; }
+      100% { transform: translateX(528px); opacity: 0; }
+    }
+    .radar-pulse { animation: rpulse 3.0s ease-in-out infinite; }
+    @keyframes rpulse { 0%, 100% { fill-opacity: 0.28; } 50% { fill-opacity: 0.44; } }
+    .node-pulse { animation: npulse 2.2s ease-in-out infinite; }
+    @keyframes npulse { 0%, 100% { opacity: 0.65; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <defs>
+    <linearGradient id="p3BarGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0044cc"/>
+      <stop offset="58%" stop-color="#1a8cff"/>
+      <stop offset="100%" stop-color="#00e5ff"/>
+    </linearGradient>
+    <linearGradient id="triFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#00e5ff"/>
+      <stop offset="100%" stop-color="#0066ff"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="266" rx="4" fill="#0a1428" stroke="#1b335c" stroke-width="1.2"/>
+  <rect x="1" y="1" width="898" height="2" fill="url(#p3BarGrad)"/>
+  <path d="M1 10V1H14 M886 1H899V10 M1 256V265H14 M886 265H899V256" fill="none" stroke="#00e5ff" stroke-width="1.6" stroke-linecap="square"/>
+
+  <!-- Left Panel Title: P3R Social Stats Triangle -->
+  <polygon points="1,1 180,1 168,26 1,26" fill="#0066ff" fill-opacity="0.85"/>
+  <polygon points="180,1 186,1 174,26 168,26" fill="#00e5ff"/>
+  <text x="14" y="17.5" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.5" font-weight="700" fill="#f2f8ff" letter-spacing="1.5">SOCIAL STATS // P3R</text>
+
+  <!-- Concentric 3-Axis Radar Web -->
+  <polygon points="152.0,72.0 217.8,186.0 86.2,186.0" fill="#050b18" fill-opacity="0.6" stroke="#1b335c" stroke-width="1.2"/>
+  <polygon points="152.0,97.8 195.4,173.1 108.6,173.1" fill="none" stroke="#1b335c" stroke-width="0.9" stroke-dasharray="3,3"/>
+  <polygon points="152.0,122.9 173.7,160.5 130.3,160.5" fill="none" stroke="#1b335c" stroke-width="0.8" stroke-dasharray="2,3"/>
+  <!-- Axis spokes -->
+  <line x1="152" y1="148" x2="152.0" y2="72.0" stroke="#1b335c" stroke-width="1"/>
+  <line x1="152" y1="148" x2="217.8" y2="186.0" stroke="#1b335c" stroke-width="1"/>
+  <line x1="152" y1="148" x2="86.2" y2="186.0" stroke="#1b335c" stroke-width="1"/>
+
+  <!-- Luminous Cyan Filled Stat Polygon -->
+  <polygon points="152.0,75.8 208.6,180.7 98.0,179.2" fill="url(#triFill)" stroke="#00e5ff" stroke-width="2" class="radar-pulse"/>
+  <!-- Glowing Vertex Nodes -->
+  <circle cx="152.0" cy="75.8" r="4" fill="#8cf7ff" class="node-pulse"/>
+  <circle cx="208.6" cy="180.7" r="3.6" fill="#00e5ff" class="node-pulse"/>
+  <circle cx="98.0" cy="179.2" r="3.6" fill="#00e5ff" class="node-pulse"/>
+
+  <!-- Triangle Axis Labels -->
+  <text x="152" y="52" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.5" font-weight="700" fill="#00e5ff" letter-spacing="1.4">SYSTEMS</text>
+  <text x="152" y="65" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.5" fill="#f2f8ff">RANK MAX · 95</text>
+
+  <text x="227.8" y="204.0" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.5" font-weight="700" fill="#00e5ff" letter-spacing="1.2">INFRA</text>
+  <text x="227.8" y="217.0" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.5" fill="#a7c1e0">LV.6 · 86</text>
+
+  <text x="78.2" y="204.0" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.5" font-weight="700" fill="#00e5ff" letter-spacing="1.2">PRODUCT</text>
+  <text x="78.2" y="217.0" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.5" fill="#a7c1e0">LV.5 · 82</text>
+
+  <!-- Vertical diagonal divider separating Radar & Parameter Bars -->
+  <line x1="314" y1="22" x2="300" y2="244" stroke="#0066ff" stroke-opacity="0.45" stroke-width="1.2"/>
+
+  <!-- Right Panel: 4 P3R Parameter Bars -->
+  
+  <g transform="translate(0, 32)">
+    <text x="338" y="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#f2f8ff">Backend &amp; Distributed Systems</text>
+    <text x="874" y="12" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#00e5ff">LV.MAX</text>
+    <text x="338" y="27" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.8" fill="#6582ab">Go · Gin · gRPC · Redpanda · Redis Lua · Postgres</text>
+
+    <!-- Slanted P3R track -->
+    <polygon points="344,34 812,34 806,46 338,46" fill="#050b18" stroke="#1b335c" stroke-width="1"/>
+
+    <!-- Animated fill bar (.grow) + kinetic cyan glint (.glint) -->
+    <clipPath id="bclip-0">
+      <polygon points="345,35 787,35 781,45 339,45"/>
+    </clipPath>
+    <g clip-path="url(#bclip-0)">
+      <rect x="338" y="34" width="452" height="12" fill="url(#p3BarGrad)" class="grow" style="animation-delay:0.00s"/>
+      <g class="glint" style="animation-delay:0.60s">
+        <polygon points="302,34 324,34 316,46 294,46" fill="#ffffff" fill-opacity="0.42"/>
+      </g>
+    </g>
+
+    <!-- Percentage readout -->
+    <text x="874" y="44" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#a7c1e0">95%</text>
+  </g>
+  <g transform="translate(0, 88)">
+    <text x="338" y="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#f2f8ff">Cloud, DevOps &amp; Observability</text>
+    <text x="874" y="12" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#00e5ff">LV.06</text>
+    <text x="338" y="27" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.8" fill="#6582ab">Distroless Docker · K8s HPA · AWS · OTel · CI/CD</text>
+
+    <!-- Slanted P3R track -->
+    <polygon points="344,34 812,34 806,46 338,46" fill="#050b18" stroke="#1b335c" stroke-width="1"/>
+
+    <!-- Animated fill bar (.grow) + kinetic cyan glint (.glint) -->
+    <clipPath id="bclip-1">
+      <polygon points="345,35 745,35 739,45 339,45"/>
+    </clipPath>
+    <g clip-path="url(#bclip-1)">
+      <rect x="338" y="34" width="410" height="12" fill="url(#p3BarGrad)" class="grow" style="animation-delay:0.25s"/>
+      <g class="glint" style="animation-delay:0.85s">
+        <polygon points="302,34 324,34 316,46 294,46" fill="#ffffff" fill-opacity="0.42"/>
+      </g>
+    </g>
+
+    <!-- Percentage readout -->
+    <text x="874" y="44" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#a7c1e0">86%</text>
+  </g>
+  <g transform="translate(0, 144)">
+    <text x="338" y="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#f2f8ff">Realtime Mobile Engineering</text>
+    <text x="874" y="12" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#00e5ff">LV.05</text>
+    <text x="338" y="27" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.8" fill="#6582ab">React Native Expo · Strict TS · Supabase · SQLite</text>
+
+    <!-- Slanted P3R track -->
+    <polygon points="344,34 812,34 806,46 338,46" fill="#050b18" stroke="#1b335c" stroke-width="1"/>
+
+    <!-- Animated fill bar (.grow) + kinetic cyan glint (.glint) -->
+    <clipPath id="bclip-2">
+      <polygon points="345,35 726,35 720,45 339,45"/>
+    </clipPath>
+    <g clip-path="url(#bclip-2)">
+      <rect x="338" y="34" width="391" height="12" fill="url(#p3BarGrad)" class="grow" style="animation-delay:0.50s"/>
+      <g class="glint" style="animation-delay:1.10s">
+        <polygon points="302,34 324,34 316,46 294,46" fill="#ffffff" fill-opacity="0.42"/>
+      </g>
+    </g>
+
+    <!-- Percentage readout -->
+    <text x="874" y="44" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#a7c1e0">82%</text>
+  </g>
+  <g transform="translate(0, 200)">
+    <text x="338" y="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#f2f8ff">Desktop &amp; Browser Tooling</text>
+    <text x="874" y="12" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#00e5ff">LV.05</text>
+    <text x="338" y="27" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.8" fill="#6582ab">Electron · Node.js · Chrome MV3 · Multi-Segment</text>
+
+    <!-- Slanted P3R track -->
+    <polygon points="344,34 812,34 806,46 338,46" fill="#050b18" stroke="#1b335c" stroke-width="1"/>
+
+    <!-- Animated fill bar (.grow) + kinetic cyan glint (.glint) -->
+    <clipPath id="bclip-3">
+      <polygon points="345,35 708,35 702,45 339,45"/>
+    </clipPath>
+    <g clip-path="url(#bclip-3)">
+      <rect x="338" y="34" width="373" height="12" fill="url(#p3BarGrad)" class="grow" style="animation-delay:0.75s"/>
+      <g class="glint" style="animation-delay:1.35s">
+        <polygon points="302,34 324,34 316,46 294,46" fill="#ffffff" fill-opacity="0.42"/>
+      </g>
+    </g>
+
+    <!-- Percentage readout -->
+    <text x="874" y="44" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#a7c1e0">78%</text>
+  </g>
+</svg>

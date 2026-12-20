@@ -1,118 +1,184 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="282" viewBox="0 0 900 282" role="img" aria-label="Technology Stack Inventory">
-  <title>Technology Stack Inventory</title>
-  <rect x="0" y="0" width="900" height="282" rx="5" fill="#141112" stroke="#2b2224" stroke-width="1"/>
-  <path d="M1 10V1H10 M890 1H899V10 M1 272V281H10 M890 281H899V272" fill="none" stroke="#9c783c" stroke-width="1.5" stroke-linecap="square"/>
-    <text x="24" y="40" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.5" font-weight="700" fill="#9c783c" letter-spacing="1.4">LANGUAGES</text>  <g transform="translate(166, 22)">
-    <rect x="0" y="0" width="41" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
-    <circle cx="11" cy="13" r="2.5" fill="#f0c068"/>
-    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">Go</text>
-  </g>  <g transform="translate(215, 22)">
-    <rect x="0" y="0" width="97" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
-    <circle cx="11" cy="13" r="2.5" fill="#f0c068"/>
-    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">TypeScript</text>
-  </g>  <g transform="translate(320, 22)">
-    <rect x="0" y="0" width="97" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
-    <circle cx="11" cy="13" r="2.5" fill="#f0c068"/>
-    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">JavaScript</text>
-  </g>  <g transform="translate(425, 22)">
-    <rect x="0" y="0" width="69" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
-    <circle cx="11" cy="13" r="2.5" fill="#f0c068"/>
-    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">Python</text>
-  </g>  <g transform="translate(502, 22)">
-    <rect x="0" y="0" width="117" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
-    <circle cx="11" cy="13" r="2.5" fill="#f0c068"/>
-    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">SQL / PLpgSQL</text>
-  </g>  <g transform="translate(627, 22)">
-    <rect x="0" y="0" width="55" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
-    <circle cx="11" cy="13" r="2.5" fill="#f0c068"/>
-    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">Bash</text>
-  </g>  <line x1="24" y1="58" x2="876" y2="58" stroke="#2b2224" stroke-width="1" stroke-opacity="0.6"/>  <text x="24" y="86" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.5" font-weight="700" fill="#9c783c" letter-spacing="1.4">BACKEND &amp; DATA</text>  <g transform="translate(166, 68)">
-    <rect x="0" y="0" width="48" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
-    <circle cx="11" cy="13" r="2.5" fill="#d4454c"/>
-    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">Gin</text>
-  </g>  <g transform="translate(222, 68)">
-    <rect x="0" y="0" width="131" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
-    <circle cx="11" cy="13" r="2.5" fill="#d4454c"/>
-    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">gRPC / Protobuf</text>
-  </g>  <g transform="translate(361, 68)">
-    <rect x="0" y="0" width="97" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
-    <circle cx="11" cy="13" r="2.5" fill="#d4454c"/>
-    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">PostgreSQL</text>
-  </g>  <g transform="translate(466, 68)">
-    <rect x="0" y="0" width="90" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
-    <circle cx="11" cy="13" r="2.5" fill="#d4454c"/>
-    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">Redis Lua</text>
-  </g>  <g transform="translate(564, 68)">
-    <rect x="0" y="0" width="138" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
-    <circle cx="11" cy="13" r="2.5" fill="#d4454c"/>
-    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">Redpanda / Kafka</text>
-  </g>  <g transform="translate(710, 68)">
-    <rect x="0" y="0" width="62" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
-    <circle cx="11" cy="13" r="2.5" fill="#d4454c"/>
-    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">Asynq</text>
-  </g>  <g transform="translate(780, 68)">
-    <rect x="0" y="0" width="83" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
-    <circle cx="11" cy="13" r="2.5" fill="#d4454c"/>
-    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">Supabase</text>
-  </g>  <line x1="24" y1="104" x2="876" y2="104" stroke="#2b2224" stroke-width="1" stroke-opacity="0.6"/>  <text x="24" y="132" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.5" font-weight="700" fill="#9c783c" letter-spacing="1.4">CLOUD &amp; DEVOPS</text>  <g transform="translate(166, 114)">
-    <rect x="0" y="0" width="145" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
-    <circle cx="11" cy="13" r="2.5" fill="#f0c068"/>
-    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">Docker Distroless</text>
-  </g>  <g transform="translate(319, 114)">
-    <rect x="0" y="0" width="124" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
-    <circle cx="11" cy="13" r="2.5" fill="#f0c068"/>
-    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">Kubernetes HPA</text>
-  </g>  <g transform="translate(451, 114)">
-    <rect x="0" y="0" width="152" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
-    <circle cx="11" cy="13" r="2.5" fill="#f0c068"/>
-    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">AWS EC2 / VPC / S3</text>
-  </g>  <g transform="translate(611, 114)">
-    <rect x="0" y="0" width="62" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
-    <circle cx="11" cy="13" r="2.5" fill="#f0c068"/>
-    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">Caddy</text>
-  </g>  <g transform="translate(681, 114)">
-    <rect x="0" y="0" width="124" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
-    <circle cx="11" cy="13" r="2.5" fill="#f0c068"/>
-    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">GitHub Actions</text>
-  </g>  <g transform="translate(166, 148)">
-    <rect x="0" y="0" width="117" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
-    <circle cx="11" cy="13" r="2.5" fill="#f0c068"/>
-    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">OpenTelemetry</text>
-  </g>  <g transform="translate(291, 148)">
-    <rect x="0" y="0" width="97" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
-    <circle cx="11" cy="13" r="2.5" fill="#f0c068"/>
-    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">Prometheus</text>
-  </g>  <line x1="24" y1="184" x2="876" y2="184" stroke="#2b2224" stroke-width="1" stroke-opacity="0.6"/>  <text x="24" y="212" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.5" font-weight="700" fill="#9c783c" letter-spacing="1.4">APPS &amp; TOOLING</text>  <g transform="translate(166, 194)">
-    <rect x="0" y="0" width="110" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
-    <circle cx="11" cy="13" r="2.5" fill="#d4454c"/>
-    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">React Native</text>
-  </g>  <g transform="translate(284, 194)">
-    <rect x="0" y="0" width="103" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
-    <circle cx="11" cy="13" r="2.5" fill="#d4454c"/>
-    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">Expo Router</text>
-  </g>  <g transform="translate(395, 194)">
-    <rect x="0" y="0" width="83" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
-    <circle cx="11" cy="13" r="2.5" fill="#d4454c"/>
-    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">Electron</text>
-  </g>  <g transform="translate(486, 194)">
-    <rect x="0" y="0" width="76" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
-    <circle cx="11" cy="13" r="2.5" fill="#d4454c"/>
-    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">Node.js</text>
-  </g>  <g transform="translate(570, 194)">
-    <rect x="0" y="0" width="97" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
-    <circle cx="11" cy="13" r="2.5" fill="#d4454c"/>
-    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">Chrome MV3</text>
-  </g>  <g transform="translate(675, 194)">
-    <rect x="0" y="0" width="69" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
-    <circle cx="11" cy="13" r="2.5" fill="#d4454c"/>
-    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">SQLite</text>
-  </g>  <g transform="translate(752, 194)">
-    <rect x="0" y="0" width="110" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
-    <circle cx="11" cy="13" r="2.5" fill="#d4454c"/>
-    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">k6 Load Test</text>
-  </g>  <g transform="translate(166, 228)">
-    <rect x="0" y="0" width="103" height="26" rx="3" fill="#1b1618" stroke="#2b2224" stroke-width="1"/>
-    <circle cx="11" cy="13" r="2.5" fill="#d4454c"/>
-    <text x="20" y="17" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" fill="#f2ece1">Linux / Git</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="320" viewBox="0 0 900 320" role="img" aria-label="Persona Skill Loadout — 28 Technologies">
+  <title>Persona Skill Loadout — 28 Technologies</title>
+  <style>
+    .sel { animation: sel 28s steps(1) infinite; }
+    @keyframes sel {0.000%{transform:translate(0px,0px)}3.571%{transform:translate(122px,0px)}7.143%{transform:translate(244px,0px)}10.714%{transform:translate(366px,0px)}14.286%{transform:translate(488px,0px)}17.857%{transform:translate(610px,0px)}21.429%{transform:translate(732px,0px)}25.000%{transform:translate(0px,62px)}28.571%{transform:translate(122px,62px)}32.143%{transform:translate(244px,62px)}35.714%{transform:translate(366px,62px)}39.286%{transform:translate(488px,62px)}42.857%{transform:translate(610px,62px)}46.429%{transform:translate(732px,62px)}50.000%{transform:translate(0px,124px)}53.571%{transform:translate(122px,124px)}57.143%{transform:translate(244px,124px)}60.714%{transform:translate(366px,124px)}64.286%{transform:translate(488px,124px)}67.857%{transform:translate(610px,124px)}71.429%{transform:translate(732px,124px)}75.000%{transform:translate(0px,186px)}78.571%{transform:translate(122px,186px)}82.143%{transform:translate(244px,186px)}85.714%{transform:translate(366px,186px)}89.286%{transform:translate(488px,186px)}92.857%{transform:translate(610px,186px)}96.429%{transform:translate(732px,186px)}100%{transform:translate(0px,0px)}}
+    .reticle-glow { animation: rglow 1.0s ease-in-out infinite; }
+    @keyframes rglow { 0%, 100% { stroke-opacity: 0.75; } 50% { stroke-opacity: 1; } }
+    .scan-dot { animation: spulse 1.6s ease-in-out infinite; }
+    @keyframes spulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <defs>
+    <linearGradient id="invTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00e5ff"/>
+      <stop offset="50%" stop-color="#0066ff"/>
+      <stop offset="100%" stop-color="#1b335c"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="320" rx="4" fill="#0a1428" stroke="#1b335c" stroke-width="1.2"/>
+  <rect x="1" y="1" width="898" height="2" fill="url(#invTop)"/>
+  <path d="M1 10V1H14 M886 1H899V10 M1 310V319H14 M886 319H899V310" fill="none" stroke="#00e5ff" stroke-width="1.6" stroke-linecap="square"/>
+
+  <!-- Top slanted HUD bar -->
+  <polygon points="1,1 248,1 236,30 1,30" fill="#0066ff" fill-opacity="0.88"/>
+  <polygon points="248,1 255,1 243,30 236,30" fill="#00e5ff"/>
+  <text x="16" y="19.5" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11" font-weight="700" fill="#f2f8ff" letter-spacing="1.6">PERSONA // SKILL LOADOUT</text>
+
+  <!-- Right live scanner status -->
+  <circle cx="704" cy="16" r="3.5" fill="#00e5ff" class="scan-dot"/>
+  <text x="715" y="19.5" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.5" fill="#a7c1e0" letter-spacing="1.2">28 EQUIPPED · AUTO-SCAN</text>
+
+  <!-- 28 Uniform Skill Card Slots -->
+    <g transform="translate(27, 58)">
+    <polygon points="8,0 114,0 114,44 106,52 0,52 0,8" fill="#0f1f3d" stroke="#1b335c" stroke-width="1"/>
+    <circle cx="13" cy="13" r="2.5" fill="#00e5ff"/>
+    <text x="22" y="16" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="8.5" font-weight="700" fill="#6582ab" letter-spacing="1.0">CORE</text>
+    <text x="57.0" y="37" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#f2f8ff">Go</text>
+  </g>  <g transform="translate(149, 58)">
+    <polygon points="8,0 114,0 114,44 106,52 0,52 0,8" fill="#0f1f3d" stroke="#1b335c" stroke-width="1"/>
+    <circle cx="13" cy="13" r="2.5" fill="#00e5ff"/>
+    <text x="22" y="16" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="8.5" font-weight="700" fill="#6582ab" letter-spacing="1.0">CORE</text>
+    <text x="57.0" y="37" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#f2f8ff">TypeScript</text>
+  </g>  <g transform="translate(271, 58)">
+    <polygon points="8,0 114,0 114,44 106,52 0,52 0,8" fill="#0f1f3d" stroke="#1b335c" stroke-width="1"/>
+    <circle cx="13" cy="13" r="2.5" fill="#00e5ff"/>
+    <text x="22" y="16" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="8.5" font-weight="700" fill="#6582ab" letter-spacing="1.0">CORE</text>
+    <text x="57.0" y="37" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#f2f8ff">JavaScript</text>
+  </g>  <g transform="translate(393, 58)">
+    <polygon points="8,0 114,0 114,44 106,52 0,52 0,8" fill="#0f1f3d" stroke="#1b335c" stroke-width="1"/>
+    <circle cx="13" cy="13" r="2.5" fill="#00e5ff"/>
+    <text x="22" y="16" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="8.5" font-weight="700" fill="#6582ab" letter-spacing="1.0">CORE</text>
+    <text x="57.0" y="37" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#f2f8ff">Python</text>
+  </g>  <g transform="translate(515, 58)">
+    <polygon points="8,0 114,0 114,44 106,52 0,52 0,8" fill="#0f1f3d" stroke="#1b335c" stroke-width="1"/>
+    <circle cx="13" cy="13" r="2.5" fill="#00e5ff"/>
+    <text x="22" y="16" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="8.5" font-weight="700" fill="#6582ab" letter-spacing="1.0">CORE</text>
+    <text x="57.0" y="37" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#f2f8ff">SQL</text>
+  </g>  <g transform="translate(637, 58)">
+    <polygon points="8,0 114,0 114,44 106,52 0,52 0,8" fill="#0f1f3d" stroke="#1b335c" stroke-width="1"/>
+    <circle cx="13" cy="13" r="2.5" fill="#00e5ff"/>
+    <text x="22" y="16" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="8.5" font-weight="700" fill="#6582ab" letter-spacing="1.0">CORE</text>
+    <text x="57.0" y="37" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#f2f8ff">Bash</text>
+  </g>  <g transform="translate(759, 58)">
+    <polygon points="8,0 114,0 114,44 106,52 0,52 0,8" fill="#0f1f3d" stroke="#1b335c" stroke-width="1"/>
+    <circle cx="13" cy="13" r="2.5" fill="#00e5ff"/>
+    <text x="22" y="16" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="8.5" font-weight="700" fill="#6582ab" letter-spacing="1.0">CORE</text>
+    <text x="57.0" y="37" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#f2f8ff">Linux</text>
+  </g>  <g transform="translate(27, 120)">
+    <polygon points="8,0 114,0 114,44 106,52 0,52 0,8" fill="#0f1f3d" stroke="#1b335c" stroke-width="1"/>
+    <circle cx="13" cy="13" r="2.5" fill="#1a8cff"/>
+    <text x="22" y="16" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="8.5" font-weight="700" fill="#6582ab" letter-spacing="1.0">MESH</text>
+    <text x="57.0" y="37" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#f2f8ff">Gin</text>
+  </g>  <g transform="translate(149, 120)">
+    <polygon points="8,0 114,0 114,44 106,52 0,52 0,8" fill="#0f1f3d" stroke="#1b335c" stroke-width="1"/>
+    <circle cx="13" cy="13" r="2.5" fill="#1a8cff"/>
+    <text x="22" y="16" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="8.5" font-weight="700" fill="#6582ab" letter-spacing="1.0">MESH</text>
+    <text x="57.0" y="37" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#f2f8ff">gRPC</text>
+  </g>  <g transform="translate(271, 120)">
+    <polygon points="8,0 114,0 114,44 106,52 0,52 0,8" fill="#0f1f3d" stroke="#1b335c" stroke-width="1"/>
+    <circle cx="13" cy="13" r="2.5" fill="#1a8cff"/>
+    <text x="22" y="16" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="8.5" font-weight="700" fill="#6582ab" letter-spacing="1.0">MESH</text>
+    <text x="57.0" y="37" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#f2f8ff">Protobuf</text>
+  </g>  <g transform="translate(393, 120)">
+    <polygon points="8,0 114,0 114,44 106,52 0,52 0,8" fill="#0f1f3d" stroke="#1b335c" stroke-width="1"/>
+    <circle cx="13" cy="13" r="2.5" fill="#1a8cff"/>
+    <text x="22" y="16" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="8.5" font-weight="700" fill="#6582ab" letter-spacing="1.0">MESH</text>
+    <text x="57.0" y="37" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#f2f8ff">PostgreSQL</text>
+  </g>  <g transform="translate(515, 120)">
+    <polygon points="8,0 114,0 114,44 106,52 0,52 0,8" fill="#0f1f3d" stroke="#1b335c" stroke-width="1"/>
+    <circle cx="13" cy="13" r="2.5" fill="#1a8cff"/>
+    <text x="22" y="16" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="8.5" font-weight="700" fill="#6582ab" letter-spacing="1.0">MESH</text>
+    <text x="57.0" y="37" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#f2f8ff">Redis Lua</text>
+  </g>  <g transform="translate(637, 120)">
+    <polygon points="8,0 114,0 114,44 106,52 0,52 0,8" fill="#0f1f3d" stroke="#1b335c" stroke-width="1"/>
+    <circle cx="13" cy="13" r="2.5" fill="#1a8cff"/>
+    <text x="22" y="16" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="8.5" font-weight="700" fill="#6582ab" letter-spacing="1.0">MESH</text>
+    <text x="57.0" y="37" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#f2f8ff">Redpanda</text>
+  </g>  <g transform="translate(759, 120)">
+    <polygon points="8,0 114,0 114,44 106,52 0,52 0,8" fill="#0f1f3d" stroke="#1b335c" stroke-width="1"/>
+    <circle cx="13" cy="13" r="2.5" fill="#1a8cff"/>
+    <text x="22" y="16" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="8.5" font-weight="700" fill="#6582ab" letter-spacing="1.0">MESH</text>
+    <text x="57.0" y="37" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#f2f8ff">Asynq</text>
+  </g>  <g transform="translate(27, 182)">
+    <polygon points="8,0 114,0 114,44 106,52 0,52 0,8" fill="#0f1f3d" stroke="#1b335c" stroke-width="1"/>
+    <circle cx="13" cy="13" r="2.5" fill="#d4ff6b"/>
+    <text x="22" y="16" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="8.5" font-weight="700" fill="#6582ab" letter-spacing="1.0">CLOUD</text>
+    <text x="57.0" y="37" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#f2f8ff">Docker</text>
+  </g>  <g transform="translate(149, 182)">
+    <polygon points="8,0 114,0 114,44 106,52 0,52 0,8" fill="#0f1f3d" stroke="#1b335c" stroke-width="1"/>
+    <circle cx="13" cy="13" r="2.5" fill="#d4ff6b"/>
+    <text x="22" y="16" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="8.5" font-weight="700" fill="#6582ab" letter-spacing="1.0">CLOUD</text>
+    <text x="57.0" y="37" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#f2f8ff">K8s HPA</text>
+  </g>  <g transform="translate(271, 182)">
+    <polygon points="8,0 114,0 114,44 106,52 0,52 0,8" fill="#0f1f3d" stroke="#1b335c" stroke-width="1"/>
+    <circle cx="13" cy="13" r="2.5" fill="#d4ff6b"/>
+    <text x="22" y="16" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="8.5" font-weight="700" fill="#6582ab" letter-spacing="1.0">CLOUD</text>
+    <text x="57.0" y="37" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#f2f8ff">AWS EC2</text>
+  </g>  <g transform="translate(393, 182)">
+    <polygon points="8,0 114,0 114,44 106,52 0,52 0,8" fill="#0f1f3d" stroke="#1b335c" stroke-width="1"/>
+    <circle cx="13" cy="13" r="2.5" fill="#d4ff6b"/>
+    <text x="22" y="16" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="8.5" font-weight="700" fill="#6582ab" letter-spacing="1.0">CLOUD</text>
+    <text x="57.0" y="37" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#f2f8ff">AWS VPC</text>
+  </g>  <g transform="translate(515, 182)">
+    <polygon points="8,0 114,0 114,44 106,52 0,52 0,8" fill="#0f1f3d" stroke="#1b335c" stroke-width="1"/>
+    <circle cx="13" cy="13" r="2.5" fill="#d4ff6b"/>
+    <text x="22" y="16" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="8.5" font-weight="700" fill="#6582ab" letter-spacing="1.0">CLOUD</text>
+    <text x="57.0" y="37" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#f2f8ff">AWS S3</text>
+  </g>  <g transform="translate(637, 182)">
+    <polygon points="8,0 114,0 114,44 106,52 0,52 0,8" fill="#0f1f3d" stroke="#1b335c" stroke-width="1"/>
+    <circle cx="13" cy="13" r="2.5" fill="#d4ff6b"/>
+    <text x="22" y="16" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="8.5" font-weight="700" fill="#6582ab" letter-spacing="1.0">CLOUD</text>
+    <text x="57.0" y="37" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#f2f8ff">OpenTel</text>
+  </g>  <g transform="translate(759, 182)">
+    <polygon points="8,0 114,0 114,44 106,52 0,52 0,8" fill="#0f1f3d" stroke="#1b335c" stroke-width="1"/>
+    <circle cx="13" cy="13" r="2.5" fill="#d4ff6b"/>
+    <text x="22" y="16" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="8.5" font-weight="700" fill="#6582ab" letter-spacing="1.0">CLOUD</text>
+    <text x="57.0" y="37" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#f2f8ff">Prometheus</text>
+  </g>  <g transform="translate(27, 244)">
+    <polygon points="8,0 114,0 114,44 106,52 0,52 0,8" fill="#0f1f3d" stroke="#1b335c" stroke-width="1"/>
+    <circle cx="13" cy="13" r="2.5" fill="#70b5ff"/>
+    <text x="22" y="16" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="8.5" font-weight="700" fill="#6582ab" letter-spacing="1.0">APPS</text>
+    <text x="57.0" y="37" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#f2f8ff">React Native</text>
+  </g>  <g transform="translate(149, 244)">
+    <polygon points="8,0 114,0 114,44 106,52 0,52 0,8" fill="#0f1f3d" stroke="#1b335c" stroke-width="1"/>
+    <circle cx="13" cy="13" r="2.5" fill="#70b5ff"/>
+    <text x="22" y="16" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="8.5" font-weight="700" fill="#6582ab" letter-spacing="1.0">APPS</text>
+    <text x="57.0" y="37" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#f2f8ff">Expo</text>
+  </g>  <g transform="translate(271, 244)">
+    <polygon points="8,0 114,0 114,44 106,52 0,52 0,8" fill="#0f1f3d" stroke="#1b335c" stroke-width="1"/>
+    <circle cx="13" cy="13" r="2.5" fill="#70b5ff"/>
+    <text x="22" y="16" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="8.5" font-weight="700" fill="#6582ab" letter-spacing="1.0">APPS</text>
+    <text x="57.0" y="37" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#f2f8ff">Supabase</text>
+  </g>  <g transform="translate(393, 244)">
+    <polygon points="8,0 114,0 114,44 106,52 0,52 0,8" fill="#0f1f3d" stroke="#1b335c" stroke-width="1"/>
+    <circle cx="13" cy="13" r="2.5" fill="#70b5ff"/>
+    <text x="22" y="16" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="8.5" font-weight="700" fill="#6582ab" letter-spacing="1.0">APPS</text>
+    <text x="57.0" y="37" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#f2f8ff">SQLite</text>
+  </g>  <g transform="translate(515, 244)">
+    <polygon points="8,0 114,0 114,44 106,52 0,52 0,8" fill="#0f1f3d" stroke="#1b335c" stroke-width="1"/>
+    <circle cx="13" cy="13" r="2.5" fill="#70b5ff"/>
+    <text x="22" y="16" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="8.5" font-weight="700" fill="#6582ab" letter-spacing="1.0">APPS</text>
+    <text x="57.0" y="37" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#f2f8ff">Electron</text>
+  </g>  <g transform="translate(637, 244)">
+    <polygon points="8,0 114,0 114,44 106,52 0,52 0,8" fill="#0f1f3d" stroke="#1b335c" stroke-width="1"/>
+    <circle cx="13" cy="13" r="2.5" fill="#70b5ff"/>
+    <text x="22" y="16" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="8.5" font-weight="700" fill="#6582ab" letter-spacing="1.0">APPS</text>
+    <text x="57.0" y="37" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#f2f8ff">Chrome MV3</text>
+  </g>  <g transform="translate(759, 244)">
+    <polygon points="8,0 114,0 114,44 106,52 0,52 0,8" fill="#0f1f3d" stroke="#1b335c" stroke-width="1"/>
+    <circle cx="13" cy="13" r="2.5" fill="#70b5ff"/>
+    <text x="22" y="16" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="8.5" font-weight="700" fill="#6582ab" letter-spacing="1.0">APPS</text>
+    <text x="57.0" y="37" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#f2f8ff">CI / CD</text>
+  </g>
+
+  <!-- Living Auto-Scanning Cyan Reticle (.sel) -->
+  <g transform="translate(27, 58)">
+    <g class="sel">
+      <polygon points="8,0 114,0 114,44 106,52 0,52 0,8" fill="#00e5ff" fill-opacity="0.14" stroke="#00e5ff" stroke-width="2" class="reticle-glow"/>
+      <!-- Sharp corner lock-on ticks -->
+      <path d="M-2 10V-2H12 M104 -2H116V10 M-2 42V54H10 M102 54H116V42" fill="none" stroke="#8cf7ff" stroke-width="2"/>
+    </g>
   </g>
 </svg>

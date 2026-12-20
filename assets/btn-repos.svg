@@ -1,53 +1,57 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="218" height="50" viewBox="0 0 218 50" role="img" aria-label="ALL REPOS">
   <title>ALL REPOS</title>
   <style>
-    .shine { animation: shine 4.6s ease-in-out 2.10s infinite; }
+    .shine { animation: shine 4.4s ease-in-out 1.65s infinite; }
     @keyframes shine {
-      0%, 55% { transform: translateX(-110px); opacity: 0; }
-      62% { opacity: 0.9; }
-      88% { transform: translateX(328px); opacity: 0.9; }
+      0%, 56% { transform: translateX(-110px); opacity: 0; }
+      63% { opacity: 0.95; }
+      89% { transform: translateX(328px); opacity: 0.95; }
       100% { transform: translateX(328px); opacity: 0; }
     }
-    .caret-l { animation: nudgeL 1.6s steps(2) infinite; }
-    .caret-r { animation: nudgeR 1.6s steps(2) infinite; }
+    .caret-l { animation: nudgeL 1.5s steps(2) infinite; }
+    .caret-r { animation: nudgeR 1.5s steps(2) infinite; }
     @keyframes nudgeL { 50% { transform: translateX(4px); } }
     @keyframes nudgeR { 50% { transform: translateX(-4px); } }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
   </style>
   <defs>
     <clipPath id="clip-btn-repos-svg">
-      <rect x="5" y="5" width="208" height="40" rx="3"/>
+      <polygon points="16,4 214,4 202,46 4,46"/>
     </clipPath>
-    <linearGradient id="grad-btn-repos-svg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#221b1d"/>
-      <stop offset="100%" stop-color="#141112"/>
+    <linearGradient id="grad-btn-repos-svg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#11264d"/>
+      <stop offset="100%" stop-color="#0a1428"/>
     </linearGradient>
   </defs>
 
-  <rect x="3" y="3" width="212" height="44" rx="4" fill="#0c0a0b"/>
-  <rect x="4" y="4" width="210" height="42" rx="3" fill="url(#grad-btn-repos-svg)" stroke="#631d21" stroke-width="1"/>
-  <!-- Top warm hairline + bottom crimson shadow bar -->
-  <line x1="15" y1="5" x2="203" y2="5" stroke="#9c783c" stroke-opacity="0.45" stroke-width="1"/>
-  <rect x="5" y="42" width="208" height="3" fill="#a62b31" fill-opacity="0.45"/>
+  <!-- Subtle offset cyan drop shadow -->
+  <polygon points="19,6 217,6 205,48 7,48" fill="#0066ff" fill-opacity="0.28"/>
 
-  <!-- Animated golden sweep -->
+  <!-- Main slanted S.E.E.S. command panel -->
+  <polygon points="16,4 214,4 202,46 4,46" fill="url(#grad-btn-repos-svg)" stroke="#0066ff" stroke-width="1.3"/>
+  <polygon points="16,4 24,4 12,46 4,46" fill="#0066ff"/>
+  <polygon points="27,4 30,4 18,46 15,46" fill="#00e5ff"/>
+
+  <!-- Animated kinetic cyan sweep -->
   <g clip-path="url(#clip-btn-repos-svg)">
     <g class="shine">
-      <polygon points="0,3 26,3 8,47 -18,47" fill="#ffebb8" fill-opacity="0.16"/>
-      <polygon points="34,3 42,3 24,47 16,47" fill="#f0c068" fill-opacity="0.11"/>
+      <polygon points="0,4 30,4 10,46 -20,46" fill="#8cf7ff" fill-opacity="0.22"/>
+      <polygon points="38,4 46,4 26,46 18,46" fill="#00e5ff" fill-opacity="0.16"/>
     </g>
   </g>
 
-  <path d="M4 11V4H11 M207 4H214V11 M4 39V46H11 M207 46H214V39" fill="none" stroke="#f0c068" stroke-width="1.5" stroke-linecap="square"/>
+  <!-- Top & bottom razor cyan edge glints -->
+  <line x1="38" y1="5" x2="206" y2="5" stroke="#00e5ff" stroke-opacity="0.45" stroke-width="1"/>
+  <line x1="26" y1="45" x2="194" y2="45" stroke="#1a8cff" stroke-opacity="0.55" stroke-width="1"/>
 
-  <!-- Animated side indicators -->
+  <!-- Nudging sharp P3R cursors -->
   <g class="caret-l">
-    <polygon points="20,21.0 26,25.5 20,30.0" fill="#f0c068"/>
+    <polygon points="34,20.5 41,25.0 34,29.5" fill="#00e5ff"/>
   </g>
   <g class="caret-r">
-    <polygon points="198,21.0 192,25.5 198,30.0" fill="#f0c068"/>
+    <polygon points="192,20.5 185,25.0 192,29.5" fill="#00e5ff"/>
   </g>
 
-  <text x="109.0" y="29.5" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="13" font-weight="700" fill="#f2ece1" letter-spacing="2.2">ALL REPOS</text>
+  <text x="111.0" y="29.5" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="13" font-weight="700" fill="#f2f8ff" letter-spacing="2.2">ALL REPOS</text>
   
 </svg>
