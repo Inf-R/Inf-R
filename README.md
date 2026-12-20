@@ -1,17 +1,17 @@
 <p align="center">
-  <img src="./assets/banner.gif" width="100%" alt="Inf-R — Backend & Distributed Systems Engineer (Persona 3 Reload Dark Hour Dot-Matrix Banner)" />
+  <img src="./assets/p3r/banner.gif" width="100%" alt="Inf-R — Backend & Distributed Systems Engineer (Persona 3 Reload Dark Hour Dot-Matrix Banner)" />
 </p>
 
 <p align="center">
-  <a href="#stack"><img src="./assets/btn-stack.svg" width="420" alt="Skill & Parameters" /></a><br />
-  <a href="#projects"><img src="./assets/btn-projects.svg" width="420" alt="Selected Operations" /></a><br />
-  <a href="#stats"><img src="./assets/btn-stats.svg" width="420" alt="Velvet Telemetry" /></a><br />
-  <a href="https://github.com/Inf-R?tab=repositories"><img src="./assets/btn-repos.svg" width="206" alt="All Repositories" /></a>
-  <a href="#contact"><img src="./assets/btn-contact.svg" width="206" alt="Social Link" /></a>
+  <a href="#stack"><img src="./assets/p3r/btn-stack.svg" width="420" alt="Skill & Parameters" /></a><br />
+  <a href="#projects"><img src="./assets/p3r/btn-projects.svg" width="420" alt="Selected Operations" /></a><br />
+  <a href="#stats"><img src="./assets/p3r/btn-stats.svg" width="420" alt="Velvet Telemetry" /></a><br />
+  <a href="https://github.com/Inf-R?tab=repositories"><img src="./assets/p3r/btn-repos.svg" width="206" alt="All Repositories" /></a>
+  <a href="#contact"><img src="./assets/p3r/btn-contact.svg" width="206" alt="Social Link" /></a>
 </p>
 
 <a name="about"></a>
-<img src="./assets/h-about.svg" width="100%" alt="01 // Profile" />
+<img src="./assets/p3r/h-about.svg" width="100%" alt="01 // Profile" />
 
 <p align="center">
   Hi, I'm <b>Inf-R</b> — a <b>Backend &amp; Distributed Systems Engineer</b> focused on building<br />
@@ -20,16 +20,16 @@
 </p>
 
 <p align="center">
-  <img src="./assets/status.svg" width="100%" alt="S.E.E.S. Tactical Status — Inf-R, Backend & Distributed Systems, Indonesia (UTC+7), Open for Opportunities" />
+  <img src="./assets/p3r/status.svg" width="100%" alt="S.E.E.S. Tactical Status — Inf-R, Backend & Distributed Systems, Indonesia (UTC+7), Open for Opportunities" />
 </p>
 
 <br />
 
 <a name="stack"></a>
-<img src="./assets/h-stack.svg" width="100%" alt="02 // Parameters & Loadout" />
+<img src="./assets/p3r/h-stack.svg" width="100%" alt="02 // Parameters & Loadout" />
 
 <p align="center">
-  <img src="./assets/levels.svg" width="100%" alt="Persona 3 Reload Social Stats Triangle (Systems, Infra, Product) and Engineering Parameter Bars" />
+  <img src="./assets/p3r/levels.svg" width="100%" alt="Persona 3 Reload Social Stats Triangle (Systems, Infra, Product) and Engineering Parameter Bars" />
 </p>
 
 | Domain | Engineering Practice & Production Focus |
@@ -40,19 +40,19 @@
 | **Desktop & Browser Tooling** | Multi-connection desktop engines (`Electron`, `Node.js`) with dynamic segment splitting, `SHA-256` verification, and `Chrome Manifest V3` extensions |
 
 <p align="center">
-  <img src="./assets/inventory.svg" width="100%" alt="Persona Skill Loadout: Go, TypeScript, JavaScript, Python, SQL, Bash, Linux, Gin, gRPC, Protobuf, PostgreSQL, Redis Lua, Redpanda, Asynq, Docker, K8s HPA, AWS EC2, AWS VPC, AWS S3, OpenTelemetry, Prometheus, React Native, Expo, Supabase, SQLite, Electron, Chrome MV3, CI/CD" />
+  <img src="./assets/p3r/inventory.svg" width="100%" alt="Persona Skill Loadout: Go, TypeScript, JavaScript, Python, SQL, Bash, Linux, Gin, gRPC, Protobuf, PostgreSQL, Redis Lua, Redpanda, Asynq, Docker, K8s HPA, AWS EC2, AWS VPC, AWS S3, OpenTelemetry, Prometheus, React Native, Expo, Supabase, SQLite, Electron, Chrome MV3, CI/CD" />
 </p>
 
 <br />
 
 <a name="projects"></a>
-<img src="./assets/h-projects.svg" width="100%" alt="03 // Selected Operations" />
+<img src="./assets/p3r/h-projects.svg" width="100%" alt="03 // Selected Operations" />
 
 <p align="center">
-  <a href="https://github.com/Inf-R/AssetFlow"><img src="./assets/card-assetflow.svg" width="49%" alt="OP-01 AssetFlow — Distributed Media & Document Processing Pipeline in Go" /></a>
-  <a href="https://github.com/Inf-R/BlitzGate"><img src="./assets/card-blitzgate.svg" width="49%" alt="OP-02 BlitzGate — High-Concurrency Flash-Sale Ticketing & Webhook Engine" /></a>
-  <a href="https://github.com/Inf-R/AntriYuk"><img src="./assets/card-antriyuk.svg" width="49%" alt="OP-03 AntriYuk — Realtime Multi-Role Queue Platform for UMKM" /></a>
-  <a href="https://github.com/Inf-R/Icarus_DM"><img src="./assets/card-icarus.svg" width="49%" alt="OP-04 Icarus DM — Multi-Connection Desktop Download Manager & Chrome MV3 Extension" /></a>
+  <a href="https://github.com/Inf-R/AssetFlow"><img src="./assets/p3r/card-assetflow.svg" width="49%" alt="OP-01 AssetFlow — Distributed Media & Document Processing Pipeline in Go" /></a>
+  <a href="https://github.com/Inf-R/BlitzGate"><img src="./assets/p3r/card-blitzgate.svg" width="49%" alt="OP-02 BlitzGate — High-Concurrency Flash-Sale Ticketing & Webhook Engine" /></a>
+  <a href="https://github.com/Inf-R/AntriYuk"><img src="./assets/p3r/card-antriyuk.svg" width="49%" alt="OP-03 AntriYuk — Realtime Multi-Role Queue Platform for UMKM" /></a>
+  <a href="https://github.com/Inf-R/Icarus_DM"><img src="./assets/p3r/card-icarus.svg" width="49%" alt="OP-04 Icarus DM — Multi-Connection Desktop Download Manager & Chrome MV3 Extension" /></a>
 </p>
 
 <details>
@@ -69,7 +69,7 @@
 <br />
 
 <a name="stats"></a>
-<img src="./assets/h-stats.svg" width="100%" alt="04 // Telemetry & Activity" />
+<img src="./assets/p3r/h-stats.svg" width="100%" alt="04 // Telemetry & Activity" />
 
 <p align="center">
   <img height="172" src="https://github-readme-stats.vercel.app/api?username=Inf-R&show_icons=true&count_private=true&bg_color=0a1428&title_color=00e5ff&text_color=f2f8ff&icon_color=1a8cff&border_color=0066ff&border_radius=4" alt="Inf-R GitHub Stats" />
@@ -83,17 +83,17 @@
 <br />
 
 <a name="contact"></a>
-<img src="./assets/h-contact.svg" width="100%" alt="05 // Social Link & Dispatch" />
+<img src="./assets/p3r/h-contact.svg" width="100%" alt="05 // Social Link & Dispatch" />
 
 <p align="center">
-  <a href="https://github.com/Inf-R"><img src="./assets/btn-github.svg" width="196" alt="GitHub" /></a>
-  <a href="mailto:ranggadzikri070@gmail.com"><img src="./assets/btn-email.svg" width="196" alt="Email" /></a>
-  <a href="https://www.linkedin.com/in/rangga-fardiarsyah-b871322a6"><img src="./assets/btn-linkedin.svg" width="196" alt="LinkedIn" /></a>
-  <a href="https://github.com/Inf-R?tab=repositories"><img src="./assets/btn-repos-sm.svg" width="196" alt="Repositories" /></a>
+  <a href="https://github.com/Inf-R"><img src="./assets/p3r/btn-github.svg" width="196" alt="GitHub" /></a>
+  <a href="mailto:ranggadzikri070@gmail.com"><img src="./assets/p3r/btn-email.svg" width="196" alt="Email" /></a>
+  <a href="https://www.linkedin.com/in/rangga-fardiarsyah-b871322a6"><img src="./assets/p3r/btn-linkedin.svg" width="196" alt="LinkedIn" /></a>
+  <a href="https://github.com/Inf-R?tab=repositories"><img src="./assets/p3r/btn-repos-sm.svg" width="196" alt="Repositories" /></a>
 </p>
 
 <p align="center">
   <img src="https://komarev.com/ghpvc/?username=Inf-R&color=0066ff&style=flat-square&label=PROFILE+VIEWS" alt="Profile Views" />
 </p>
 
-<img src="./assets/footer.svg" width="100%" alt="Memento Mori — Thanks for stopping by Inf-R" />
+<img src="./assets/p3r/footer.svg" width="100%" alt="Memento Mori — Thanks for stopping by Inf-R" />

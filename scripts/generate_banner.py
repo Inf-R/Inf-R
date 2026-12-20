@@ -27,7 +27,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 # Configuration
 # ---------------------------------------------------------------------------
 ROOT_DIR = Path(__file__).resolve().parent.parent
-ASSETS_DIR = ROOT_DIR / "assets"
+ASSETS_DIR = ROOT_DIR / "assets" / "p3r"
 
 PW, PH = 160, 56          # Dot-matrix logical grid (widescreen ~2.86:1)
 SCALE = 5                 # Pixel size per dot cell -> 800 x 280 final banner

@@ -21,7 +21,7 @@ from html import escape
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
-ASSETS_DIR = ROOT_DIR / "assets"
+ASSETS_DIR = ROOT_DIR / "assets" / "p3r"
 
 # Persona 3 Reload Palette
 BG_DEEP = "#050b18"
