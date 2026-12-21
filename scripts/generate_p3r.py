@@ -276,46 +276,45 @@ def _make_radial_glow(radius: int, rgb: tuple[int, int, int], max_alpha: int) ->
     return Image.fromarray(arr, mode="RGBA")
 
 
-def _draw_hud_plate(now_local: dt.datetime, phase: float, phase_label: str) -> Image.Image:
-    """Render razor-sharp 2x-supersampled P3R Date & Astronomical Moon HUD plate."""
-    scale = 2
-    w, h = 286 * scale, 80 * scale
+def _draw_hud_plate(now_local: dt.datetime, phase: float, phase_label: str, scale: float = 1.5) -> Image.Image:
+    """Render razor-sharp 2x-supersampled P3R Date & Astronomical Moon HUD plate at target scale."""
+    ss = scale * 2.0
+    out_w, out_h = int(round(286 * scale)), int(round(80 * scale))
+    w, h = int(round(286 * ss)), int(round(80 * ss))
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
 
-    # Slanted dark navy HUD plate + cyan left accent bar (matches hero top-right x=614..900)
     ox = 614
-    poly_main = [(int((x - ox) * scale), int(y * scale)) for x, y in [(642, 14), (886, 14), (876, 68), (628, 68)]]
-    poly_cyan = [(int((x - ox) * scale), int(y * scale)) for x, y in [(635, 14), (642, 14), (628, 68), (621, 68)]]
+    poly_main = [(int(round((x - ox) * ss)), int(round(y * ss))) for x, y in [(642, 14), (886, 14), (876, 68), (628, 68)]]
+    poly_cyan = [(int(round((x - ox) * ss)), int(round(y * ss))) for x, y in [(635, 14), (642, 14), (628, 68), (621, 68)]]
     draw.polygon(poly_main, fill=(5, 12, 43, 224))
     draw.polygon(poly_cyan, fill=(24, 224, 248, 255))
 
-    f_date = ImageFont.truetype(str(FONTS_DIR / "BarlowCondensed-ExtraBoldItalic.ttf"), 30 * scale)
-    f_dow = ImageFont.truetype(str(FONTS_DIR / "BarlowCondensed-Bold.ttf"), 13 * scale)
-    f_tod = ImageFont.truetype(str(FONTS_DIR / "BarlowCondensed-BoldItalic.ttf"), 15 * scale)
-    f_moon = ImageFont.truetype(str(FONTS_DIR / "IBMPlexMono-Bold.ttf"), 9 * scale)
+    f_date = ImageFont.truetype(str(FONTS_DIR / "BarlowCondensed-ExtraBoldItalic.ttf"), int(round(30 * ss)))
+    f_dow = ImageFont.truetype(str(FONTS_DIR / "BarlowCondensed-Bold.ttf"), int(round(13 * ss)))
+    f_tod = ImageFont.truetype(str(FONTS_DIR / "BarlowCondensed-BoldItalic.ttf"), int(round(15 * ss)))
+    f_moon = ImageFont.truetype(str(FONTS_DIR / "IBMPlexMono-Bold.ttf"), int(round(9 * ss)))
 
     date_str = f"{now_local.month}/{now_local.day}"
     dow_str = now_local.strftime("%a").upper()
     hour = now_local.hour
     tod = "DARK HOUR" if hour == 0 else ("MORNING" if hour < 12 else ("AFTERNOON" if hour < 17 else "EVENING"))
 
-    draw.text(((650 - ox) * scale, 18 * scale), date_str, font=f_date, fill=(255, 255, 255, 255))
-    # White DOW pill
-    draw.rectangle([(718 - ox) * scale, 22 * scale, (756 - ox) * scale, 39 * scale], fill=(255, 255, 255, 255))
-    draw.text(((737 - ox) * scale, 30 * scale), dow_str, font=f_dow, fill=(5, 12, 43, 255), anchor="mm")
-    draw.text(((763 - ox) * scale, 22 * scale), tod, font=f_tod, fill=(92, 235, 255, 255))
-    draw.text(((718 - ox) * scale, 45 * scale), phase_label, font=f_moon, fill=(245, 216, 56, 255))
+    draw.text((int(round((650 - ox) * ss)), int(round(18 * ss))), date_str, font=f_date, fill=(255, 255, 255, 255))
+    draw.rectangle(
+        [int(round((718 - ox) * ss)), int(round(22 * ss)), int(round((756 - ox) * ss)), int(round(39 * ss))],
+        fill=(255, 255, 255, 255),
+    )
+    draw.text((int(round((737 - ox) * ss)), int(round(30 * ss))), dow_str, font=f_dow, fill=(5, 12, 43, 255), anchor="mm")
+    draw.text((int(round((763 - ox) * ss)), int(round(22 * ss))), tod, font=f_tod, fill=(92, 235, 255, 255))
+    draw.text((int(round((718 - ox) * ss)), int(round(45 * ss))), phase_label, font=f_moon, fill=(245, 216, 56, 255))
 
-    # Astronomical Moon Phase Disc at (854, 41) r=14.5
-    mcx = int((854 - ox) * scale)
-    mcy = int(41 * scale)
-    mr = int(14.5 * scale)
-    # Draw pixel-accurate illuminated lunar disc
+    mcx = int(round((854 - ox) * ss))
+    mcy = int(round(41 * ss))
+    mr = int(round(14.5 * ss))
     yy, xx = np.ogrid[-mr : mr + 1, -mr : mr + 1]
     in_disc = (xx * xx + yy * yy) <= (mr * mr)
     cos_p = math.cos(2.0 * math.pi * phase)
-    # Lit condition on sphere projection: terminator x = +/- sqrt(r^2 - y^2) * cos(2pi*phase)
     edge_x = np.sqrt(np.maximum(0.0, mr * mr - yy * yy)) * abs(cos_p)
     if phase < 0.25:
         lit = xx >= edge_x
@@ -328,13 +327,12 @@ def _draw_hud_plate(now_local: dt.datetime, phase: float, phase_label: str) -> I
     moon_arr = np.zeros((2 * mr + 1, 2 * mr + 1, 4), dtype=np.uint8)
     moon_arr[in_disc] = (20, 35, 78, 255)
     moon_arr[in_disc & lit] = (245, 216, 56, 255)
-    # Thin gold rim
-    rim = in_disc & ((xx * xx + yy * yy) >= ((mr - 2) * (mr - 2)))
+    rim = in_disc & ((xx * xx + yy * yy) >= ((mr - 3) * (mr - 3)))
     moon_arr[rim] = (245, 216, 56, 255)
     moon_im = Image.fromarray(moon_arr, mode="RGBA")
     img.alpha_composite(moon_im, (mcx - mr, mcy - mr))
 
-    return img.resize((286, 80), Image.Resampling.LANCZOS)
+    return img.resize((out_w, out_h), Image.Resampling.LANCZOS)
 
 
 def _draw_diagonal_sheen(
@@ -342,9 +340,8 @@ def _draw_diagonal_sheen(
     clip_box: tuple[int, int, int, int],
     progress: float,
     color: tuple[int, int, int, int] = (24, 224, 248, 86),
-    band_w: int = 58,
+    band_w: int = 86,
 ) -> None:
-    """Draw a smooth slanted highlight glint moving across clip_box (x0, y0, x1, y1)."""
     if progress < 0.0 or progress > 1.0:
         return
     x0, y0, x1, y1 = clip_box
@@ -352,11 +349,11 @@ def _draw_diagonal_sheen(
     sx = -band_w + progress * (w_box + band_w * 2)
     layer = Image.new("RGBA", (w_box, h_box), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
-    d.polygon([(sx, 0), (sx + band_w, 0), (sx + band_w - 16, h_box), (sx - 16, h_box)], fill=color)
+    d.polygon([(sx, 0), (sx + band_w, 0), (sx + band_w - 24, h_box), (sx - 24, h_box)], fill=color)
     canvas.alpha_composite(layer, (x0, y0))
 
 
-def _save_animated_webp(frames: list[Image.Image], out_path: Path, fps: int = 20, quality: int = 80) -> None:
+def _save_animated_webp(frames: list[Image.Image], out_path: Path, fps: int = 16, quality: int = 94) -> None:
     frame_ms = int(round(1000.0 / fps))
     frames[0].save(
         out_path,
@@ -367,96 +364,87 @@ def _save_animated_webp(frames: list[Image.Image], out_path: Path, fps: int = 20
         loop=0,
         quality=quality,
         method=4,
+        minimize_size=True,
     )
     print(f"Built {out_path.relative_to(ROOT)} ({len(frames)} frames @ {fps}fps, {out_path.stat().st_size / 1024:.1f} KB)")
 
 
 # =============================================================================
-# 1. HERO — 20 FPS ANIMATED WEBP (Live Makoto + Cycling P3R Menu + Live HUD)
+# 1. HERO — 1.5x RETINA HD (1350x759) 16 FPS ANIMATED WEBP
 # =============================================================================
 def build_hero_webp(now_local: dt.datetime, phase: float, phase_label: str) -> None:
-    w, h = 900, 506
-    clip_frames = _load_webp_frames(SRC_DIR / "clip_hero_makoto.webp")  # 78 frames @ 20fps
+    S = 1.5
+    w, h = 1350, 759
+    clip_frames = _load_webp_frames(SRC_DIR / "clip_hero_makoto.webp")  # 654x759 @ 16fps
     ocean_bg = Image.open(OV_DIR / "hero_bg_ocean.png").convert("RGBA")
     ui_states = [Image.open(OV_DIR / f"hero_ui_{i}.png").convert("RGBA") for i in range(5)]
-    hud_plate = _draw_hud_plate(now_local, phase, phase_label)
-    feather_r = _make_horizontal_feather_mask(436, 506, "right", 44)
-    moon_glow = _make_radial_glow(24, (245, 216, 56), 115)
+    hud_plate = _draw_hud_plate(now_local, phase, phase_label, scale=S)
+    feather_r = _make_horizontal_feather_mask(654, h, "right", 66)
+    moon_glow = _make_radial_glow(36, (245, 216, 56), 115)
 
     n = len(clip_frames)
-    # Bubble seeds: (x_base, y_start, radius, speed_cycles, is_ring, color)
     bubbles = [
-        (386, 480, 5.5, 1.0, True, (92, 235, 255, 195)),
-        (420, 495, 3.0, 1.0, False, (255, 255, 255, 180)),
-        (680, 470, 5.0, 1.0, True, (92, 235, 255, 185)),
-        (755, 455, 3.5, 1.0, False, (92, 235, 255, 175)),
-        (820, 430, 6.0, 1.0, True, (92, 235, 255, 190)),
-        (852, 390, 2.8, 1.0, False, (255, 255, 255, 180)),
+        (386, 480, 5.5, True, (92, 235, 255, 195)),
+        (420, 495, 3.0, False, (255, 255, 255, 180)),
+        (680, 470, 5.0, True, (92, 235, 255, 185)),
+        (755, 455, 3.5, False, (92, 235, 255, 175)),
+        (820, 430, 6.0, True, (92, 235, 255, 190)),
+        (852, 390, 2.8, False, (255, 255, 255, 180)),
     ]
 
     out_frames: list[Image.Image] = []
     for i, mf in enumerate(clip_frames):
-        t = i / float(n)  # [0, 1) seamless periodic phase!
+        t = i / float(n)
         canvas = ocean_bg.copy()
 
-        # Composite real 20 FPS Makoto on left with silky right alpha feather
         m_rgba = mf.convert("RGBA")
         m_rgba.putalpha(feather_r)
         canvas.alpha_composite(m_rgba, (0, 0))
 
-        # Smooth sinusoidal volumetric sunlit rays & rising bubbles
         fx = Image.new("RGBA", (w, h), (0, 0, 0, 0))
         d = ImageDraw.Draw(fx)
-        shift = math.sin(2.0 * math.pi * t) * 26.0
-        ray_a = int(34 + 22 * (0.5 + 0.5 * math.sin(2.0 * math.pi * t)))
-        d.polygon([(525 + shift, 0), (610 + shift, 0), (465 + shift, 506), (385 + shift, 506)], fill=(24, 224, 248, ray_a))
-        d.polygon([(715 - shift * 0.7, 0), (790 - shift * 0.7, 0), (655 - shift * 0.7, 506), (585 - shift * 0.7, 506)], fill=(24, 224, 248, int(ray_a * 0.8)))
+        shift = math.sin(2.0 * math.pi * t) * 26.0 * S
+        ray_a = int(32 + 20 * (0.5 + 0.5 * math.sin(2.0 * math.pi * t)))
+        d.polygon([(525 * S + shift, 0), (610 * S + shift, 0), (465 * S + shift, h), (385 * S + shift, h)], fill=(24, 224, 248, ray_a))
+        d.polygon([(715 * S - shift * 0.7, 0), (790 * S - shift * 0.7, 0), (655 * S - shift * 0.7, h), (585 * S - shift * 0.7, h)], fill=(24, 224, 248, int(ray_a * 0.8)))
 
-        for b_idx, (bx, by0, br, _, is_ring, col) in enumerate(bubbles):
+        for b_idx, (bx, by0, br, is_ring, col) in enumerate(bubbles):
             bt = (t + b_idx * 0.17) % 1.0
-            cy = by0 - bt * 260.0
-            cx = bx + math.sin(2.0 * math.pi * bt) * 9.0
+            cy = (by0 - bt * 260.0) * S
+            cx = (bx + math.sin(2.0 * math.pi * bt) * 9.0) * S
+            rr = br * S
             alpha_mul = math.sin(math.pi * bt)
             c_dyn = (col[0], col[1], col[2], int(col[3] * alpha_mul))
-            bbox = [cx - br, cy - br, cx + br, cy + br]
+            bbox = [cx - rr, cy - rr, cx + rr, cy + rr]
             if is_ring:
-                d.ellipse(bbox, outline=c_dyn, width=2)
+                d.ellipse(bbox, outline=c_dyn, width=3)
             else:
                 d.ellipse(bbox, fill=c_dyn)
         canvas.alpha_composite(fx)
 
-        # Cycling P3R active command menu across all 5 slots (EQUIP -> SKILL -> PROJECTS -> STATS -> CONFIG)
-        slot_pos = (t * 5.0) % 5.0
-        slot_idx = int(slot_pos)
-        local_t = slot_pos - slot_idx
-        if local_t > 0.88:
-            # Smooth 2-frame crossfade into next command slot!
-            blend_a = (local_t - 0.88) / 0.12
-            next_idx = (slot_idx + 1) % 5
-            ov_mix = Image.blend(ui_states[slot_idx], ui_states[next_idx], blend_a)
-            canvas.alpha_composite(ov_mix)
-        else:
-            canvas.alpha_composite(ui_states[slot_idx])
+        # Crisp authentic P3R snap selection across EQUIP -> SKILL -> PROJECTS -> STATS -> CONFIG (no blurry ghosting!)
+        slot_idx = int((t * 5.0) % 5.0)
+        canvas.alpha_composite(ui_states[slot_idx])
 
-        # Breathing golden Moon halo + crisp live Date/Moon HUD
+        # Breathing golden Moon halo + crisp live 1.5x Date/Moon HUD
         halo_a = 0.45 + 0.55 * (0.5 + 0.5 * math.sin(4.0 * math.pi * t))
         glow_scaled = moon_glow.copy()
-        ga = glow_scaled.getchannel("A").point(lambda v: int(v * halo_a))
-        glow_scaled.putalpha(ga)
-        canvas.alpha_composite(glow_scaled, (854 - 24, 41 - 24))
-        canvas.alpha_composite(hud_plate, (614, 0))
+        glow_scaled.putalpha(glow_scaled.getchannel("A").point(lambda v: int(v * halo_a)))
+        canvas.alpha_composite(glow_scaled, (int(round(854 * S)) - 36, int(round(41 * S)) - 36))
+        canvas.alpha_composite(hud_plate, (int(round(614 * S)), 0))
 
         out_frames.append(canvas.convert("RGB"))
 
-    _save_animated_webp(out_frames, OUT_DIR / "01_hero_main_menu.webp", fps=20, quality=80)
+    _save_animated_webp(out_frames, OUT_DIR / "01_hero_main_menu.webp", fps=16, quality=93)
 
 
 # =============================================================================
-# 2. EQUIP — 20 FPS ANIMATED WEBP (Full-Height Makoto + Water + Sheen)
+# 2. EQUIP — 1.5x RETINA HD (1350x744) 16 FPS ANIMATED WEBP
 # =============================================================================
 def build_equip_webp() -> None:
-    w, h = 900, 496
-    clip_frames = _load_webp_frames(SRC_DIR / "clip_equip_makoto.webp")  # 70 frames @ 20fps
+    S = 1.5
+    w, h = 1350, 744
+    clip_frames = _load_webp_frames(SRC_DIR / "clip_equip_makoto.webp")  # 642x744 @ 16fps
     overlay = Image.open(OV_DIR / "equip_ui_overlay.png").convert("RGBA")
     n = len(clip_frames)
 
@@ -470,50 +458,42 @@ def build_equip_webp() -> None:
     for i, mf in enumerate(clip_frames):
         t = i / float(n)
         canvas = Image.new("RGBA", (w, h), (11, 30, 90, 255))
-        canvas.paste(mf, (472, 0))
+        canvas.paste(mf, (708, 0))
 
-        # Smooth rising crystal shards over the right animated half
         fx = Image.new("RGBA", (w, h), (0, 0, 0, 0))
         d = ImageDraw.Draw(fx)
         for sx, sy0, col, phase_off in shards:
             st = (t + phase_off) % 1.0
-            cy = sy0 - st * 145.0
-            cx = sx + math.sin(2.0 * math.pi * st) * 7.0
+            cy = (sy0 - st * 145.0) * S
+            cx = (sx + math.sin(2.0 * math.pi * st) * 7.0) * S
             a = int(col[3] * math.sin(math.pi * st))
-            d.polygon([(cx, cy), (cx + 11, cy - 9), (cx + 14, cy + 5)], fill=(col[0], col[1], col[2], a))
+            d.polygon([(cx, cy), (cx + 16, cy - 13), (cx + 21, cy + 7)], fill=(col[0], col[1], col[2], a))
         canvas.alpha_composite(fx)
 
-        # Crisp UI overlay on top
         canvas.alpha_composite(overlay)
-
-        # Smooth gliding cyan sheen across the active white 'Backend & APIs' bar (y: 94..136)
-        sheen_p = (t * 1.4) - 0.15
-        _draw_diagonal_sheen(canvas, (0, 94, 524, 136), sheen_p, color=(24, 224, 248, 80), band_w=64)
+        _draw_diagonal_sheen(canvas, (0, int(94 * S), int(524 * S), int(136 * S)), (t * 1.4) - 0.15, color=(24, 224, 248, 80), band_w=92)
 
         out_frames.append(canvas.convert("RGB"))
 
-    _save_animated_webp(out_frames, OUT_DIR / "02_equip_stack.webp", fps=20, quality=80)
+    _save_animated_webp(out_frames, OUT_DIR / "02_equip_stack.webp", fps=16, quality=93)
 
 
 # =============================================================================
-# 4. PROJECTS / SOCIAL LINK — 20 FPS ANIMATED WEBP (Makoto Tarot + Shards)
+# 4. PROJECTS / SOCIAL LINK — 1.5x RETINA HD (1350x759) 16 FPS ANIMATED WEBP
 # =============================================================================
 def build_projects_webp() -> None:
-    w, h = 900, 506
-    clip_frames = _load_webp_frames(SRC_DIR / "clip_slink_makoto.webp")  # 42 frames @ 20fps
+    S = 1.5
+    w, h = 1350, 759
+    clip_frames = _load_webp_frames(SRC_DIR / "clip_slink_makoto.webp")  # 771x759 @ 16fps
     overlay = Image.open(OV_DIR / "projects_ui_overlay.png").convert("RGBA")
-    feather_l = _make_horizontal_feather_mask(514, 506, "left", 56)
-    tarot_glow = _make_radial_glow(68, (92, 235, 255), 145)
+    feather_l = _make_horizontal_feather_mask(771, h, "left", 84)
+    tarot_glow = _make_radial_glow(102, (92, 235, 255), 145)
 
-    # Pre-build crisp vertical underwater cyan-to-cobalt left backdrop
     yy = np.linspace(0.0, 1.0, h)[:, None]
-    r_ch = np.interp(yy, [0, 0.30, 1.0], [44, 8, 0])
-    g_ch = np.interp(yy, [0, 0.30, 1.0], [226, 155, 38])
-    b_ch = np.interp(yy, [0, 0.30, 1.0], [255, 255, 184])
     bg_arr = np.zeros((h, w, 4), dtype=np.uint8)
-    bg_arr[:, :, 0] = r_ch.astype(np.uint8)
-    bg_arr[:, :, 1] = g_ch.astype(np.uint8)
-    bg_arr[:, :, 2] = b_ch.astype(np.uint8)
+    bg_arr[:, :, 0] = np.interp(yy, [0, 0.30, 1.0], [44, 8, 0]).astype(np.uint8)
+    bg_arr[:, :, 1] = np.interp(yy, [0, 0.30, 1.0], [226, 155, 38]).astype(np.uint8)
+    bg_arr[:, :, 2] = np.interp(yy, [0, 0.30, 1.0], [255, 255, 184]).astype(np.uint8)
     bg_arr[:, :, 3] = 255
     base_bg = Image.fromarray(bg_arr, mode="RGBA")
 
@@ -533,45 +513,41 @@ def build_projects_webp() -> None:
 
         m_rgba = mf.convert("RGBA")
         m_rgba.putalpha(feather_l)
-        canvas.alpha_composite(m_rgba, (386, 0))
+        canvas.alpha_composite(m_rgba, (579, 0))
 
-        # Breathing cyan aura around Makoto's Tarot card
         pulse = 0.28 + 0.72 * (0.5 + 0.5 * math.sin(2.0 * math.pi * t))
         tg = tarot_glow.copy()
         tg.putalpha(tg.getchannel("A").point(lambda v: int(v * pulse)))
-        canvas.alpha_composite(tg, (492 - 68, 138 - 68))
+        canvas.alpha_composite(tg, (int(492 * S) - 102, int(138 * S) - 102))
 
-        # Smooth rising P3R crystal shards
         fx = Image.new("RGBA", (w, h), (0, 0, 0, 0))
         d = ImageDraw.Draw(fx)
         for sx, sy0, col, po in shards:
             st = (t + po) % 1.0
-            cy = sy0 - st * 185.0
-            cx = sx + st * 18.0
+            cy = (sy0 - st * 185.0) * S
+            cx = (sx + st * 18.0) * S
             a = int(col[3] * math.sin(math.pi * st))
-            d.polygon([(cx, cy), (cx + 12, cy - 13), (cx + 16, cy + 4)], fill=(col[0], col[1], col[2], a))
+            d.polygon([(cx, cy), (cx + 18, cy - 19), (cx + 24, cy + 6)], fill=(col[0], col[1], col[2], a))
         canvas.alpha_composite(fx)
 
-        # Crisp UI overlay (all 5 project cards + LIST header)
         canvas.alpha_composite(overlay)
-
-        # Gliding cyan sheen on active '0 BlitzGate' white card
-        _draw_diagonal_sheen(canvas, (30, 89, 424, 154), (t * 1.35) - 0.12, color=(24, 224, 248, 82), band_w=58)
+        _draw_diagonal_sheen(canvas, (int(30 * S), int(89 * S), int(424 * S), int(154 * S)), (t * 1.35) - 0.12, color=(24, 224, 248, 82), band_w=88)
 
         out_frames.append(canvas.convert("RGB"))
 
-    _save_animated_webp(out_frames, OUT_DIR / "04_projects_social_link.webp", fps=20, quality=80)
+    _save_animated_webp(out_frames, OUT_DIR / "04_projects_social_link.webp", fps=16, quality=93)
 
 
 # =============================================================================
-# 6. CONFIG — 20 FPS ANIMATED WEBP (Makoto MP3 Glow + Dancing Equalizer)
+# 6. CONFIG — 1.5x RETINA HD (1350x714) 16 FPS ANIMATED WEBP
 # =============================================================================
 def build_config_webp() -> None:
-    w, h = 900, 476
-    clip_frames = _load_webp_frames(SRC_DIR / "clip_config_makoto.webp")  # 50 frames @ 20fps
+    S = 1.5
+    w, h = 1350, 714
+    clip_frames = _load_webp_frames(SRC_DIR / "clip_config_makoto.webp")  # 648x576 @ 16fps
     overlay = Image.open(OV_DIR / "config_ui_overlay.png").convert("RGBA")
-    feather_l = _make_horizontal_feather_mask(432, 384, "left", 84)
-    mp3_glow = _make_radial_glow(64, (92, 235, 255), 165)
+    feather_l = _make_horizontal_feather_mask(648, 576, "left", 126)
+    mp3_glow = _make_radial_glow(96, (92, 235, 255), 165)
 
     particles = [
         (702, 350, (92, 235, 255, 220), 0.00),
@@ -588,32 +564,27 @@ def build_config_webp() -> None:
 
         m_rgba = mf.convert("RGBA")
         m_rgba.putalpha(feather_l)
-        canvas.alpha_composite(m_rgba, (468, 0))
+        canvas.alpha_composite(m_rgba, (702, 0))
 
-        # Pulsing electric-cyan glow radiating from Makoto's MP3 player
         pulse = 0.30 + 0.70 * (0.5 + 0.5 * math.sin(2.0 * math.pi * t))
         mg = mp3_glow.copy()
         mg.putalpha(mg.getchannel("A").point(lambda v: int(v * pulse)))
-        canvas.alpha_composite(mg, (712 - 64, 348 - 64))
+        canvas.alpha_composite(mg, (int(712 * S) - 96, int(348 * S) - 96))
 
-        # Rising particles above MP3 player
         fx = Image.new("RGBA", (w, h), (0, 0, 0, 0))
         d = ImageDraw.Draw(fx)
         for px, py0, col, po in particles:
             pt = (t + po) % 1.0
-            cy = py0 - pt * 165.0
-            cx = px - pt * 12.0
+            cy = (py0 - pt * 165.0) * S
+            cx = (px - pt * 12.0) * S
             a = int(col[3] * math.sin(math.pi * pt))
-            d.polygon([(cx, cy), (cx + 7, cy - 7), (cx + 9, cy + 4)], fill=(col[0], col[1], col[2], a))
+            d.polygon([(cx, cy), (cx + 11, cy - 11), (cx + 14, cy + 6)], fill=(col[0], col[1], col[2], a))
         canvas.alpha_composite(fx)
 
-        # Crisp Config UI overlay (ON/OFF toggles + contact pills + CONFIG white footer)
         canvas.alpha_composite(overlay)
+        _draw_diagonal_sheen(canvas, (0, int(124 * S), int(504 * S), int(161 * S)), (t * 1.35) - 0.12, color=(24, 224, 248, 76), band_w=90)
 
-        # Gliding cyan sheen on highlighted 'Cloud & DevOps Projects' bar (y: 124..161)
-        _draw_diagonal_sheen(canvas, (0, 124, 504, 161), (t * 1.35) - 0.12, color=(24, 224, 248, 76), band_w=60)
-
-        # Silky 20 FPS dancing 4-bar equalizer next to "♫ Color Your Night — Persona 3 Reload"
+        # Silky 1.5x HD dancing 4-bar equalizer next to "♫ Color Your Night — Persona 3 Reload"
         eq_draw = ImageDraw.Draw(canvas)
         eq_specs = [
             (612, 3.0, 0.0, (0, 68, 229, 255)),
@@ -622,12 +593,14 @@ def build_config_webp() -> None:
             (627, 3.0, 4.1, (0, 68, 229, 255)),
         ]
         for ex, freq, ph, col in eq_specs:
-            bar_h = int(3 + 11 * (0.5 + 0.5 * math.sin(2.0 * math.pi * freq * t + ph)))
-            eq_draw.rectangle([ex, 458 - bar_h, ex + 3, 458], fill=col)
+            bar_h = int(round((3 + 11 * (0.5 + 0.5 * math.sin(2.0 * math.pi * freq * t + ph))) * S))
+            x_px = int(round(ex * S))
+            y_bot = int(round(458 * S))
+            eq_draw.rectangle([x_px, y_bot - bar_h, x_px + 4, y_bot], fill=col)
 
         out_frames.append(canvas.convert("RGB"))
 
-    _save_animated_webp(out_frames, OUT_DIR / "06_config_contact.webp", fps=20, quality=80)
+    _save_animated_webp(out_frames, OUT_DIR / "06_config_contact.webp", fps=16, quality=93)
 
 
 # =============================================================================
@@ -1020,7 +993,7 @@ def main() -> None:
         nav_prefixes = ["01", "02", "03", "04", "05"]
         for i, item in enumerate(cfg["hero_menu"][:5]):
             svg_outputs[BTN_DIR / f"nav_{item['id']}.svg"] = build_command_button(
-                nav_prefixes[i], item["label"], width=172, height=38, active=bool(item.get("active"))
+                nav_prefixes[i], item["label"], width=156, height=36, active=bool(item.get("active"))
             )
         for idx, proj in enumerate(cfg["projects"][:5]):
             slug = re.sub(r"[^a-z0-9]+", "_", proj["name"].lower()).strip("_")
@@ -1028,13 +1001,13 @@ def main() -> None:
             if len(short_lbl) > 11:
                 short_lbl = short_lbl[:10]
             svg_outputs[BTN_DIR / f"proj_{idx}_{slug}.svg"] = build_command_button(
-                proj["numeral"], f"{short_lbl} ↗", width=172, height=38, active=bool(proj.get("active"))
+                proj["numeral"], f"{short_lbl} ↗", width=156, height=36, active=bool(proj.get("active"))
             )
         ch_prefixes = ["MAIL", "IN", "WEB", "GIT"]
         for idx, ch in enumerate(cfg["config_contact"]["channels"][:4]):
             slug = ch["short"].lower()
             svg_outputs[BTN_DIR / f"contact_{slug}.svg"] = build_command_button(
-                ch_prefixes[idx], f"{ch['short']} ↗", width=214, height=40, active=(idx == 0)
+                ch_prefixes[idx], f"{ch['short']} ↗", width=196, height=38, active=(idx == 0)
             )
 
     for path, content in svg_outputs.items():
