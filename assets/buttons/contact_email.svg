@@ -11,7 +11,9 @@
     }
   </style>
   <defs>
-    <clipPath id="btnClip"><polygon points="10,4 190,4 183,35 4,35"/></clipPath>
+    <clipPath id="btnClip">
+      <polygon points="10,4 190,4 183,35 4,35"/>
+    </clipPath>
   </defs>
   <polygon points="10,2 194,2 186,36 2,36" fill="#E6001D"/>
   <polygon points="10,4 190,4 183,35 4,35" fill="#FFFFFF"/>

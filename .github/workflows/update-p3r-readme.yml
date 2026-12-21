@@ -31,10 +31,10 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Fetch live GitHub telemetry & rebuild P3R live assets
+      - name: Fetch live GitHub telemetry & rebuild P3R SVGs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python scripts/generate_p3r.py --fetch-github --daily-only
+        run: python scripts/generate_p3r.py --fetch-github
 
       - name: Commit updated P3R assets if changed
         run: |
