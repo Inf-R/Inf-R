@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-Persona 3 Reload Authentic Menu UI SVG Generator for GitHub Profile README.
+Persona 3 Reload Authentic Animated Menu UI SVG Generator for GitHub Profile README.
 
 - 0% AI-generated imagery: composites clean, deterministic cutouts extracted from
   the user's own Persona 3 Reload reference videos with hand-crafted SVG geometry,
-  subtle CSS keyframe motion, and subsetted OFL open-source fonts embedded directly
-  inside each SVG (guaranteeing zero font fallback across GitHub & mobile).
+  rich GPU-smooth CSS @keyframes motion, and subsetted OFL open-source fonts embedded
+  directly inside each SVG (guaranteeing zero font fallback across GitHub & mobile).
 - Live telemetry mode (--fetch-github): queries GitHub GraphQL/REST API to update
   the Social Stats Triangle and astronomical Moon Phase / Date HUD automatically.
 
@@ -55,7 +55,6 @@ C_INK = "#060B1E"
 C_RED = "#E6001D"
 C_MAGENTA = "#FF2978"
 C_GOLD = "#F5D838"
-C_GREY_WM = "#B7C0CE"
 
 # Font registry: CSS alias -> (ttf filename, weight, style)
 FONT_SPECS: dict[str, tuple[str, int, str]] = {
@@ -70,7 +69,7 @@ FONT_SPECS: dict[str, tuple[str, int, str]] = {
 }
 
 _FONT_CACHE: dict[tuple[str, str], str] = {}
-_IMG_CACHE: dict[tuple[str, int, int, str, int], str] = {}
+_IMG_CACHE: dict[tuple[str, int, int, str, int, int], str] = {}
 
 
 def load_config() -> dict[str, Any]:
@@ -80,7 +79,7 @@ def load_config() -> dict[str, Any]:
 
 def embed_font_css(aliases: list[str], extra_chars: str = "") -> str:
     """Subset each requested OFL TTF to printable ASCII + extra chars and return @font-face CSS."""
-    base_chars = "".join(chr(c) for c in range(32, 127)) + "·★—↗•©♫"
+    base_chars = "".join(chr(c) for c in range(32, 127)) + "·★—↗•©♫◆"
     charset = "".join(sorted(set(base_chars + extra_chars)))
     rules: list[str] = []
     for alias in aliases:
@@ -135,7 +134,6 @@ def embed_image(
             val = int(round(255 * (x / float(feather_left_px))))
             for y in range(h_im):
                 px[x, y] = val
-        # Combine with existing alpha
         img.putalpha(Image.composite(alpha, feathered, feathered))
         fmt = "PNG"
     buf = io.BytesIO()
@@ -152,7 +150,6 @@ def embed_image(
 
 def compute_moon_phase(now_utc: dt.datetime) -> tuple[float, str]:
     """Return lunar cycle phase [0, 1) and Persona 3 style phase label."""
-    # Reference known New Moon: 2000-01-06 18:14 UTC
     ref = dt.datetime(2000, 1, 6, 18, 14, tzinfo=dt.timezone.utc)
     synodic_month = 29.53058867
     days = (now_utc - ref).total_seconds() / 86400.0
@@ -178,21 +175,18 @@ def compute_moon_phase(now_utc: dt.datetime) -> tuple[float, str]:
 
 def moon_svg_glyph(cx: float, cy: float, r: float, phase: float) -> str:
     """Draw a crisp astronomical moon phase disc matching P3R's top-right HUD moon."""
-    # Lit fraction terminator using two elliptical arcs
-    # phase: 0 = new, 0.25 = first quarter (right lit), 0.5 = full, 0.75 = last quarter (left lit)
-    dark_bg = f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="#14234E" stroke="{C_GOLD}" stroke-width="1.3"/>'
+    halo = f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r + 5:.1f}" fill="{C_GOLD}" class="moon-halo"/>'
+    dark_bg = f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="#14234E" stroke="{C_GOLD}" stroke-width="1.4"/>'
     if phase < 0.03 or phase > 0.97:
-        return dark_bg
+        return halo + dark_bg
     if 0.47 <= phase <= 0.53:
-        return f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="{C_GOLD}" class="moon-glow"/>'
+        return halo + f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="{C_GOLD}"/>'
 
-    # Terminator x-radius rx = |cos(2*pi*phase)| * r
     angle = 2.0 * math.pi * phase
     rx = abs(math.cos(angle)) * r
     top_y = cy - r
     bot_y = cy + r
     if phase < 0.5:
-        # Waxing: right limb lit (outer sweep=1)
         inner_sweep = 0 if phase < 0.25 else 1
         d = (
             f"M {cx:.2f} {top_y:.2f} "
@@ -200,14 +194,13 @@ def moon_svg_glyph(cx: float, cy: float, r: float, phase: float) -> str:
             f"A {rx:.2f} {r:.2f} 0 0 {inner_sweep} {cx:.2f} {top_y:.2f} Z"
         )
     else:
-        # Waning: left limb lit (outer sweep=0)
         inner_sweep = 0 if phase < 0.75 else 1
         d = (
             f"M {cx:.2f} {top_y:.2f} "
             f"A {r:.2f} {r:.2f} 0 0 0 {cx:.2f} {bot_y:.2f} "
             f"A {rx:.2f} {r:.2f} 0 0 {inner_sweep} {cx:.2f} {top_y:.2f} Z"
         )
-    return f'{dark_bg}<path d="{d}" fill="{C_GOLD}" class="moon-glow"/>'
+    return halo + dark_bg + f'<path d="{d}" fill="{C_GOLD}"/>'
 
 
 def fetch_github_stats(username: str, fallback: dict[str, Any]) -> dict[str, Any]:
@@ -216,7 +209,6 @@ def fetch_github_stats(username: str, fallback: dict[str, Any]) -> dict[str, Any
     token = os.environ.get("GITHUB_TOKEN", "").strip()
     headers = {"User-Agent": "P3R-Profile-Builder/1.0"}
 
-    # 1. Try GraphQL when GITHUB_TOKEN is present (exact 12-month contributions + languages)
     if token:
         query = """
         query($login: String!) {
@@ -272,7 +264,6 @@ def fetch_github_stats(username: str, fallback: dict[str, Any]) -> dict[str, Any
         except Exception as exc:
             print(f"[warn] GraphQL fetch failed, falling back to REST: {exc}")
 
-    # 2. Public REST + contributions HTML fallback (no token needed)
     try:
         req_u = urllib.request.Request(f"https://api.github.com/users/{username}", headers=headers)
         with urllib.request.urlopen(req_u, timeout=15) as r:
@@ -301,7 +292,7 @@ def fetch_github_stats(username: str, fallback: dict[str, Any]) -> dict[str, Any
 
 
 # =============================================================================
-# 1. HERO BANNER — MAIN MENU UNDERWATER (from Color_Your_Night.mp4 + Menus.mp4)
+# 1. HERO BANNER — MAIN MENU UNDERWATER (Live Cycling P3R Menu + Water Motion)
 # =============================================================================
 def build_hero_main_menu(cfg: dict[str, Any], now_local: dt.datetime, phase: float, phase_label: str) -> str:
     w, h = 900, 506
@@ -317,41 +308,90 @@ def build_hero_main_menu(cfg: dict[str, Any], now_local: dt.datetime, phase: flo
     hour = now_local.hour
     tod = "DARK HOUR" if hour == 0 else ("MORNING" if hour < 12 else ("AFTERNOON" if hour < 17 else "EVENING"))
 
-    # Authentic curved vertical cascade of P3R main menu items (matching main_clean.png)
-    # Item 0 is active (white wedge + magenta top-right rim + offset black text + red foreground!)
+    # Curved underwater vertical cascade of all 5 menu items (10s cycle, 2s each!)
     slots = [
-        (430, 178, -9.5, 58),
-        (454, 224, -6.0, 44),
-        (444, 267, -2.5, 44),
-        (456, 310, 1.5, 43),
-        (438, 353, 5.5, 43),
+        (428, 174, -9.0, 224),
+        (450, 222, -5.5, 206),
+        (442, 268, -2.0, 248),
+        (454, 314, 1.8, 214),
+        (438, 360, 5.5, 228),
     ]
+
+    # Build synchronized 10s keyframes for 5 slots: item i active during [i*20%, (i+1)*20%]
+    cycle_css_parts: list[str] = []
+    for i in range(5):
+        s = i * 20
+        e = (i + 1) * 20
+        if i == 0:
+            # Active right at t=0 so instant first paint already showcases EQUIP red/white wedge!
+            cycle_css_parts.append(f"""
+    .slot-act-{i} {{ animation: act{i} 10s ease-out infinite; }}
+    @keyframes act{i} {{
+      0% {{ opacity: 1; transform: translateX(0px) scale(1); }}
+      17.5% {{ opacity: 1; transform: translateX(0px) scale(1); }}
+      19.5% {{ opacity: 0; transform: translateX(10px) scale(0.97); }}
+      97.5% {{ opacity: 0; transform: translateX(-18px) scale(0.95); }}
+      100% {{ opacity: 1; transform: translateX(0px) scale(1); }}
+    }}
+    .slot-idle-{i} {{ animation: idle{i} 10s linear infinite; }}
+    @keyframes idle{i} {{
+      0%, 18% {{ opacity: 0; }}
+      20%, 98% {{ opacity: 1; }}
+      100% {{ opacity: 0; }}
+    }}""")
+        elif i == 4:
+            cycle_css_parts.append(f"""
+    .slot-act-{i} {{ animation: act{i} 10s ease-out infinite; }}
+    @keyframes act{i} {{
+      0%, 78.5% {{ opacity: 0; transform: translateX(-18px) scale(0.95); }}
+      80.8%, 97.5% {{ opacity: 1; transform: translateX(0px) scale(1); }}
+      99.8%, 100% {{ opacity: 0; transform: translateX(10px) scale(0.97); }}
+    }}
+    .slot-idle-{i} {{ animation: idle{i} 10s linear infinite; }}
+    @keyframes idle{i} {{
+      0%, 79.5% {{ opacity: 1; }}
+      80.5%, 98.5% {{ opacity: 0; }}
+      99.5%, 100% {{ opacity: 1; }}
+    }}""")
+        else:
+            cycle_css_parts.append(f"""
+    .slot-act-{i} {{ animation: act{i} 10s ease-out infinite; }}
+    @keyframes act{i} {{
+      0%, {s - 1.5:.1f}% {{ opacity: 0; transform: translateX(-18px) scale(0.95); }}
+      {s + 0.8:.1f}%, {e - 2.2:.1f}% {{ opacity: 1; transform: translateX(0px) scale(1); }}
+      {e:.1f}%, 100% {{ opacity: 0; transform: translateX(10px) scale(0.97); }}
+    }}
+    .slot-idle-{i} {{ animation: idle{i} 10s linear infinite; }}
+    @keyframes idle{i} {{
+      0%, {s - 0.5:.1f}% {{ opacity: 1; }}
+      {s + 0.5:.1f}%, {e - 1.0:.1f}% {{ opacity: 0; }}
+      {e + 0.5:.1f}%, 100% {{ opacity: 1; }}
+    }}""")
+
     menu_svg_parts: list[str] = []
     for idx, item in enumerate(menu[:5]):
-        mx, my, ang, fsize = slots[idx]
+        mx, my, ang, wedge_w = slots[idx]
         lbl = escape(item["label"].upper())
         sub_up = escape(item["sub"].upper())
-        if item.get("active"):
-            menu_svg_parts.append(f"""
-    <g transform="translate({mx}, {my}) rotate({ang})" class="active-float">
-      <!-- Iconic P3R Hot Magenta Rim + Stark White Razor Wedge -->
-      <polygon points="-24,-46 218,-56 196,10 -18,12" fill="{C_MAGENTA}"/>
-      <polygon points="-22,-42 212,-50 192,12 -16,14" fill="{C_WHITE}"/>
-      <!-- Offset black under-shadow typography -->
-      <text x="6" y="4" font-family="P3Display" font-size="{fsize}" font-weight="800" font-style="italic" fill="{C_INK}" letter-spacing="1">{lbl}</text>
-      <!-- Signal Red foreground active command -->
-      <text x="10" y="-1" font-family="P3Display" font-size="{fsize}" font-weight="800" font-style="italic" fill="{C_RED}" letter-spacing="1">{lbl}</text>
-      <!-- Crisp role hint pill on right tip -->
-      <text x="218" y="-14" font-family="P3Mono" font-size="11" font-weight="700" fill="{C_WHITE}" fill-opacity="0.92" letter-spacing="1.4">{sub_up}</text>
-    </g>""")
-        else:
-            fill_c = C_CYAN_SOFT if idx % 2 == 1 else "#28C8FF"
-            op = "0.95" if idx % 2 == 1 else "0.86"
-            menu_svg_parts.append(f"""
+        fill_c = C_CYAN_SOFT if idx % 2 == 1 else "#28C8FF"
+        op = "0.96" if idx % 2 == 1 else "0.88"
+        menu_svg_parts.append(f"""
     <g transform="translate({mx}, {my}) rotate({ang})">
-      <text x="2" y="3" font-family="P3Display" font-size="{fsize}" font-weight="800" font-style="italic" fill="#00165E" fill-opacity="0.45" letter-spacing="1">{lbl}</text>
-      <text x="0" y="0" font-family="P3Display" font-size="{fsize}" font-weight="800" font-style="italic" fill="{fill_c}" fill-opacity="{op}" letter-spacing="1">{lbl}</text>
-      <text x="176" y="-8" font-family="P3Mono" font-size="10.5" font-weight="700" fill="#B6F4FF" fill-opacity="0.72" letter-spacing="1.2">// {sub_up}</text>
+      <!-- Idle cyan underwater menu state -->
+      <g class="slot-idle-{idx}">
+        <text x="2" y="3" font-family="P3Display" font-size="44" font-weight="800" font-style="italic" fill="#00165E" fill-opacity="0.48" letter-spacing="1">{lbl}</text>
+        <text x="0" y="0" font-family="P3Display" font-size="44" font-weight="800" font-style="italic" fill="{fill_c}" fill-opacity="{op}" letter-spacing="1">{lbl}</text>
+        <text x="{wedge_w - 22}" y="-9" font-family="P3Mono" font-size="10.5" font-weight="700" fill="#B6F4FF" fill-opacity="0.72" letter-spacing="1.2">// {sub_up}</text>
+      </g>
+      <!-- Active P3R White + Hot Magenta + Signal Red razor wedge state -->
+      <g class="slot-act-{idx}">
+        <polygon points="-24,-45 {wedge_w},-55 {wedge_w - 22},10 -18,12" fill="{C_MAGENTA}"/>
+        <polygon points="-22,-41 {wedge_w - 6},-49 {wedge_w - 26},12 -16,14" fill="{C_WHITE}"/>
+        <text x="5" y="4" font-family="P3Display" font-size="54" font-weight="800" font-style="italic" fill="{C_INK}" letter-spacing="1">{lbl}</text>
+        <text x="9" y="-1" font-family="P3Display" font-size="54" font-weight="800" font-style="italic" fill="{C_RED}" letter-spacing="1">{lbl}</text>
+        <polygon points="{wedge_w - 4},-34 {wedge_w + 132},-34 {wedge_w + 124},-14 {wedge_w - 12},-14" fill="{C_NAVY_DEEP}" fill-opacity="0.86"/>
+        <text x="{wedge_w}" y="-20" font-family="P3Mono" font-size="10.5" font-weight="700" fill="{C_CYAN_SOFT}" letter-spacing="1.2">{sub_up}</text>
+      </g>
     </g>""")
 
     moon_glyph = moon_svg_glyph(854, 42, 14.5, phase)
@@ -360,64 +400,94 @@ def build_hero_main_menu(cfg: dict[str, Any], now_local: dt.datetime, phase: flo
   <title>{escape(p['display_name'])} (@{escape(p['handle'])}) — {escape(p['role'])}</title>
   <style>
     {font_css}
-    .caustic-ray {{ animation: rayDrift 9s ease-in-out infinite alternate; }}
-    @keyframes rayDrift {{
-      0% {{ opacity: 0.16; transform: translateX(0px); }}
-      100% {{ opacity: 0.34; transform: translateX(-18px); }}
+    .caustic-ray-a {{ animation: rayA 5.5s ease-in-out infinite alternate; }}
+    .caustic-ray-b {{ animation: rayB 7.0s ease-in-out infinite alternate; }}
+    @keyframes rayA {{
+      0% {{ opacity: 0.20; transform: translateX(0px); }}
+      100% {{ opacity: 0.46; transform: translateX(-34px); }}
     }}
-    .bub1 {{ animation: rise1 7.5s ease-in-out infinite; }}
-    .bub2 {{ animation: rise2 9.5s ease-in-out 1.4s infinite; }}
-    .bub3 {{ animation: rise1 8.5s ease-in-out 3.2s infinite; }}
-    @keyframes rise1 {{
-      0% {{ transform: translateY(14px); opacity: 0; }}
-      20% {{ opacity: 0.55; }}
-      85% {{ opacity: 0.35; }}
-      100% {{ transform: translateY(-38px); opacity: 0; }}
+    @keyframes rayB {{
+      0% {{ opacity: 0.14; transform: translateX(-20px); }}
+      100% {{ opacity: 0.38; transform: translateX(26px); }}
     }}
-    @keyframes rise2 {{
-      0% {{ transform: translateY(10px); opacity: 0; }}
-      25% {{ opacity: 0.45; }}
-      80% {{ opacity: 0.25; }}
-      100% {{ transform: translateY(-48px); opacity: 0; }}
+    .ripple-band {{ animation: ripSlide 6.0s ease-in-out infinite alternate; }}
+    @keyframes ripSlide {{
+      0% {{ transform: translateX(-24px) scaleY(0.92); opacity: 0.26; }}
+      100% {{ transform: translateX(24px) scaleY(1.08); opacity: 0.52; }}
     }}
-    .moon-glow {{ animation: mPulse 3.6s ease-in-out infinite; }}
-    @keyframes mPulse {{ 0%, 100% {{ opacity: 0.88; }} 50% {{ opacity: 1; }} }}
-    .active-float {{ animation: cmdBreath 3.2s ease-in-out infinite; }}
-    @keyframes cmdBreath {{
-      0%, 100% {{ filter: drop-shadow(0 0 0px rgba(255,41,120,0)); }}
-      50% {{ filter: drop-shadow(0 0 6px rgba(24,224,248,0.35)); }}
+    .bub-a {{ animation: riseA 4.8s linear infinite; }}
+    .bub-b {{ animation: riseB 6.2s linear 1.1s infinite; }}
+    .bub-c {{ animation: riseA 5.4s linear 2.4s infinite; }}
+    .bub-d {{ animation: riseB 4.2s linear 3.1s infinite; }}
+    .bub-e {{ animation: riseA 6.8s linear 0.6s infinite; }}
+    @keyframes riseA {{
+      0% {{ transform: translate(0px, 50px); opacity: 0; }}
+      15% {{ opacity: 0.78; }}
+      80% {{ opacity: 0.55; }}
+      100% {{ transform: translate(12px, -130px); opacity: 0; }}
     }}
-    @media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; }} }}
+    @keyframes riseB {{
+      0% {{ transform: translate(0px, 60px); opacity: 0; }}
+      18% {{ opacity: 0.68; }}
+      82% {{ opacity: 0.48; }}
+      100% {{ transform: translate(-14px, -155px); opacity: 0; }}
+    }}
+    .moon-halo {{ animation: mHalo 2.6s ease-in-out infinite alternate; }}
+    @keyframes mHalo {{
+      0% {{ opacity: 0.15; }}
+      100% {{ opacity: 0.48; }}
+    }}
+    .live-dot {{ animation: dotBlink 1.8s ease-in-out infinite; }}
+    @keyframes dotBlink {{
+      0%, 100% {{ opacity: 1; }}
+      50% {{ opacity: 0.25; }}
+    }}
+    {''.join(cycle_css_parts)}
   </style>
   <defs>
-    <linearGradient id="heroRay" x1="0.7" y1="0" x2="0.3" y2="1">
-      <stop offset="0%" stop-color="{C_CYAN}" stop-opacity="0.55"/>
-      <stop offset="60%" stop-color="{C_AZURE}" stop-opacity="0.14"/>
+    <linearGradient id="heroRay" x1="0.7" y1="0" x2="0.25" y2="1">
+      <stop offset="0%" stop-color="{C_CYAN}" stop-opacity="0.72"/>
+      <stop offset="55%" stop-color="{C_AZURE}" stop-opacity="0.22"/>
       <stop offset="100%" stop-color="{C_BLUE}" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="heroBotScrim" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#020D47" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#020B3D" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#020B3D" stop-opacity="0.82"/>
     </linearGradient>
   </defs>
 
   <!-- Authentic Persona 3 Reload Underwater Backdrop (extracted directly from Drive Color_Your_Night.mp4) -->
   <image href="{bg_uri}" x="0" y="0" width="{w}" height="{h}" preserveAspectRatio="xMidYMid slice"/>
 
-  <!-- Subtle animated underwater light shafts -->
-  <g class="caustic-ray">
-    <polygon points="560,0 645,0 500,506 420,506" fill="url(#heroRay)"/>
-    <polygon points="715,0 790,0 665,506 595,506" fill="url(#heroRay)"/>
+  <!-- Animated underwater caustic surface ribbons & sunlit shafts -->
+  <g class="ripple-band">
+    <ellipse cx="565" cy="24" rx="130" ry="14" fill="{C_CYAN_SOFT}" fill-opacity="0.55"/>
+    <ellipse cx="730" cy="48" rx="115" ry="12" fill="{C_WHITE}" fill-opacity="0.40"/>
+    <ellipse cx="635" cy="76" rx="95" ry="9" fill="{C_CYAN}" fill-opacity="0.42"/>
+  </g>
+  <g class="caustic-ray-a">
+    <polygon points="520,0 618,0 455,506 365,506" fill="url(#heroRay)"/>
+    <polygon points="735,0 812,0 680,506 602,506" fill="url(#heroRay)"/>
+  </g>
+  <g class="caustic-ray-b">
+    <polygon points="640,0 715,0 568,506 492,506" fill="url(#heroRay)"/>
   </g>
 
-  <!-- Subtle rising bubbles -->
-  <circle cx="395" cy="390" r="4.5" fill="none" stroke="{C_CYAN_SOFT}" stroke-width="1.3" class="bub1"/>
-  <circle cx="412" cy="435" r="2.5" fill="{C_CYAN_SOFT}" class="bub2"/>
-  <circle cx="785" cy="330" r="5" fill="none" stroke="{C_CYAN_SOFT}" stroke-width="1.2" class="bub3"/>
-  <circle cx="810" cy="285" r="2.5" fill="{C_WHITE}" class="bub1"/>
+  <!-- Crisp animated rising underwater bubbles & shards -->
+  <g>
+    <circle cx="382" cy="430" r="6" fill="none" stroke="{C_CYAN_SOFT}" stroke-width="1.6" class="bub-a"/>
+    <circle cx="408" cy="470" r="3.2" fill="{C_WHITE}" class="bub-b"/>
+    <circle cx="468" cy="465" r="4.5" fill="none" stroke="{C_WHITE}" stroke-width="1.3" class="bub-c"/>
+    <circle cx="678" cy="440" r="5.5" fill="none" stroke="{C_CYAN_SOFT}" stroke-width="1.5" class="bub-d"/>
+    <circle cx="745" cy="410" r="3.5" fill="{C_CYAN_SOFT}" class="bub-e"/>
+    <circle cx="812" cy="390" r="6.5" fill="none" stroke="{C_CYAN_SOFT}" stroke-width="1.5" class="bub-b"/>
+    <circle cx="848" cy="340" r="3" fill="{C_WHITE}" class="bub-a"/>
+    <polygon points="365,365 374,358 378,370" fill="{C_MAGENTA}" fill-opacity="0.82" class="bub-c"/>
+    <polygon points="790,360 801,353 798,367" fill="{C_CYAN_SOFT}" fill-opacity="0.75" class="bub-d"/>
+  </g>
 
   <!-- Bottom right contrast scrim for sharp legibility -->
-  <rect x="330" y="380" width="570" height="126" fill="url(#heroBotScrim)"/>
+  <rect x="330" y="382" width="570" height="124" fill="url(#heroBotScrim)"/>
 
   <!-- Left cropped vertical watermark (exact motif from main_clean.png) -->
   <g transform="translate(36, 488) rotate(-90)" opacity="0.92">
@@ -425,17 +495,18 @@ def build_hero_main_menu(cfg: dict[str, Any], now_local: dt.datetime, phase: flo
     <text x="155" y="0" font-family="P3Display" font-size="64" font-weight="800" font-style="italic" fill="#7D8799" letter-spacing="2">01</text>
   </g>
 
-  <!-- Top-Left Minimalist White Wallet-style Profile Tag (matching ¥22,450 box in Menus.mp4) -->
+  <!-- Top-Left Minimalist White Wallet-style Profile Tag -->
   <g transform="translate(22, 18)">
-    <rect x="0" y="0" width="196" height="54" fill="{C_WHITE}" fill-opacity="0.96" stroke="{C_INK}" stroke-width="1.5"/>
+    <rect x="0" y="0" width="202" height="54" fill="{C_WHITE}" fill-opacity="0.96" stroke="{C_INK}" stroke-width="1.5"/>
     <rect x="0" y="0" width="5" height="54" fill="{C_BLUE}"/>
     <text x="14" y="27" font-family="P3SansBold" font-size="20" font-weight="700" fill="{C_INK}" letter-spacing="0.5">@{escape(p['handle'])}</text>
-    <text x="14" y="44" font-family="P3MonoMed" font-size="10.5" font-weight="500" fill="#2A3A63">{escape(p['location'])} · live profile</text>
+    <circle cx="18" cy="40.5" r="3.2" fill="{C_RED}" class="live-dot"/>
+    <text x="27" y="44" font-family="P3MonoMed" font-size="10.5" font-weight="500" fill="#2A3A63">{escape(p['location'])} · live</text>
   </g>
 
-  <!-- Top-Right Live Date & Astronomical Moon Phase HUD (matching 5/13 Wed Evening + Moon) -->
-  <g transform="translate(0, 0)">
-    <polygon points="642,14 886,14 876,68 628,68" fill="{C_NAVY_DEEP}" fill-opacity="0.82"/>
+  <!-- Top-Right Live Date & Astronomical Moon Phase HUD -->
+  <g>
+    <polygon points="642,14 886,14 876,68 628,68" fill="{C_NAVY_DEEP}" fill-opacity="0.86"/>
     <polygon points="635,14 642,14 628,68 621,68" fill="{C_CYAN}"/>
     <text x="652" y="45" font-family="P3Display" font-size="30" font-weight="800" font-style="italic" fill="{C_WHITE}">{date_str}</text>
     <rect x="720" y="24" width="38" height="17" fill="{C_WHITE}"/>
@@ -445,11 +516,11 @@ def build_hero_main_menu(cfg: dict[str, Any], now_local: dt.datetime, phase: flo
     {moon_glyph}
   </g>
 
-  <!-- Iconic Floating P3R Underwater Command Menu Stack -->
+  <!-- Live Cycling P3R Underwater Command Menu Stack -->
   {''.join(menu_svg_parts)}
 
-  <!-- Bottom-Right Engineer Identity Plate (matching 'Use a Skill / Command' prompt layout) -->
-  <g transform="translate(0, 0)">
+  <!-- Bottom-Right Engineer Identity Plate -->
+  <g>
     <text x="876" y="432" text-anchor="end" font-family="P3Display" font-size="34" font-weight="800" font-style="italic" fill="{C_WHITE}" letter-spacing="1.5">{escape(p['display_name'])}</text>
     <line x1="560" y1="444" x2="876" y2="444" stroke="{C_CYAN_SOFT}" stroke-width="1.5" stroke-opacity="0.85"/>
     <rect x="560" y="437" width="128" height="14" fill="#002399"/>
@@ -462,7 +533,7 @@ def build_hero_main_menu(cfg: dict[str, Any], now_local: dt.datetime, phase: flo
 
 
 # =============================================================================
-# 2. EQUIP MENU — TECH STACK LOADOUT (faithful to hd_equip.png + equip_makoto.png)
+# 2. EQUIP MENU — TECH STACK LOADOUT (Floating Makoto + Sheen + Pulsing LB/RB)
 # =============================================================================
 def _equip_icon(kind: str, active: bool) -> str:
     stroke = C_WHITE if active else C_CYAN_SOFT
@@ -502,11 +573,13 @@ def build_equip_stack(cfg: dict[str, Any]) -> str:
         if active:
             rows_svg.append(f"""
   <g transform="translate(0, {ry})">
-    <!-- Category pill above active bar -->
     <polygon points="22,-16 146,-16 140,-1 16,-1" fill="#04103A"/>
     <text x="26" y="-5" font-family="P3CondItalic" font-size="12" font-weight="700" font-style="italic" fill="{C_CYAN_SOFT}" letter-spacing="0.8">{cat}</text>
-    <!-- Stark white active bar (exact hd_equip.png Weapon slot!) -->
+    <!-- Stark white active bar with animated cyan/white sweep sheen -->
     <polygon points="0,0 578,0 566,42 0,42" fill="{C_WHITE}"/>
+    <g clip-path="url(#eqActiveClip)">
+      <polygon points="-80,0 -18,0 -36,42 -98,42" fill="{C_CYAN}" fill-opacity="0.32" class="eq-sheen"/>
+    </g>
     <polygon points="578,0 586,0 574,42 566,42" fill="{C_RED}"/>
     <g transform="translate(30, 4)">{icon}</g>
     <text x="82" y="21" font-family="P3SansBold" font-size="15.5" font-weight="700" fill="{C_INK}">{title}</text>
@@ -515,10 +588,13 @@ def build_equip_stack(cfg: dict[str, Any]) -> str:
     <text x="556" y="28" text-anchor="end" font-family="P3Display" font-size="21.5" font-weight="800" font-style="italic" fill="{C_INK}">{s_val}</text>
   </g>""")
         else:
+            delay = f"{idx * 0.45:.2f}s"
             rows_svg.append(f"""
   <g transform="translate(0, {ry})">
     <text x="28" y="-3" font-family="P3CondItalic" font-size="12" font-weight="700" font-style="italic" fill="#6390D9" letter-spacing="0.7">{cat}</text>
-    <g transform="translate(30, 3)">{icon}</g>
+    <g transform="translate(30, 3)">
+      <g class="icon-pulse" style="animation-delay:{delay}">{icon}</g>
+    </g>
     <text x="82" y="20" font-family="P3SansBold" font-size="15" font-weight="700" fill="{C_CYAN_SOFT}">{title}</text>
     <text x="82" y="36" font-family="P3Mono" font-size="10" font-weight="700" fill="#77B8F5">{secondary}</text>
     <text x="466" y="24" text-anchor="end" font-family="P3CondItalic" font-size="13" font-weight="700" font-style="italic" fill="#50A8E8">{s_lbl} ·</text>
@@ -529,23 +605,64 @@ def build_equip_stack(cfg: dict[str, Any]) -> str:
   <title>EQUIP — Backend &amp; Cloud Tech Stack</title>
   <style>
     {font_css}
-    .shard-drift {{ animation: sFloat 5.5s ease-in-out infinite alternate; }}
-    @keyframes sFloat {{ 0% {{ transform: translateY(0px); }} 100% {{ transform: translateY(-7px); }} }}
-    @media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; }} }}
+    .makoto-float {{ animation: mBob 4.2s ease-in-out infinite alternate; }}
+    @keyframes mBob {{
+      0% {{ transform: translate(0px, 4px); }}
+      100% {{ transform: translate(-5px, -10px); }}
+    }}
+    .shard-drift {{ animation: sFloat 3.6s ease-in-out infinite alternate; }}
+    @keyframes sFloat {{
+      0% {{ transform: translateY(0px); }}
+      100% {{ transform: translateY(-10px); }}
+    }}
+    .water-shimmer {{ animation: wShift 6s ease-in-out infinite alternate; }}
+    @keyframes wShift {{
+      0% {{ transform: translateX(0px); opacity: 0.9; }}
+      100% {{ transform: translateX(-22px); opacity: 1; }}
+    }}
+    .eq-sheen {{ animation: sheenMove 3.4s ease-in-out infinite; }}
+    @keyframes sheenMove {{
+      0%, 20% {{ transform: translateX(0px); opacity: 0; }}
+      35% {{ opacity: 1; }}
+      75% {{ transform: translateX(690px); opacity: 0.9; }}
+      85%, 100% {{ transform: translateX(690px); opacity: 0; }}
+    }}
+    .lb-nudge {{ animation: nudgeL 1.6s ease-in-out infinite alternate; }}
+    .rb-nudge {{ animation: nudgeR 1.6s ease-in-out infinite alternate; }}
+    @keyframes nudgeL {{ 0% {{ transform: translateX(0px); }} 100% {{ transform: translateX(-5px); }} }}
+    @keyframes nudgeR {{ 0% {{ transform: translateX(0px); }} 100% {{ transform: translateX(5px); }} }}
+    .icon-pulse {{ animation: icGlow 3.2s ease-in-out infinite; }}
+    @keyframes icGlow {{
+      0%, 100% {{ opacity: 0.85; }}
+      50% {{ opacity: 1; }}
+    }}
+    .eq-part1 {{ animation: pRise 5.2s linear infinite; }}
+    .eq-part2 {{ animation: pRise 6.4s linear 1.8s infinite; }}
+    @keyframes pRise {{
+      0% {{ transform: translateY(24px); opacity: 0; }}
+      20% {{ opacity: 0.85; }}
+      85% {{ opacity: 0.6; }}
+      100% {{ transform: translateY(-110px); opacity: 0; }}
+    }}
   </style>
   <defs>
     <clipPath id="eqTopRightClip">
       <polygon points="565,0 900,0 900,320 790,320"/>
+    </clipPath>
+    <clipPath id="eqActiveClip">
+      <polygon points="0,0 578,0 566,42 0,42"/>
     </clipPath>
   </defs>
 
   <!-- Main deep navy background matching hd_equip.png -->
   <rect x="0" y="0" width="{w}" height="{h}" fill="{C_NAVY}"/>
 
-  <!-- Underwater caustics peeking at top-right (from Drive video!) -->
+  <!-- Underwater caustics peeking & gently drifting at top-right -->
   <g clip-path="url(#eqTopRightClip)">
-    <image href="{caustics_uri}" x="520" y="-10" width="400" height="260" preserveAspectRatio="xMidYMid slice"/>
-    <rect x="520" y="0" width="380" height="320" fill="#0066FF" fill-opacity="0.22"/>
+    <g class="water-shimmer">
+      <image href="{caustics_uri}" x="520" y="-10" width="430" height="265" preserveAspectRatio="xMidYMid slice"/>
+    </g>
+    <rect x="520" y="0" width="380" height="320" fill="#0066FF" fill-opacity="0.20"/>
   </g>
 
   <!-- Giant subtle EQUIP watermark behind lower-left dark panel -->
@@ -553,29 +670,39 @@ def build_equip_stack(cfg: dict[str, Any]) -> str:
 
   <!-- Iconic crisp white diagonal slab slashing down to the right -->
   <polygon points="512,0 606,0 848,496 742,496" fill="{C_WHITE}"/>
-  <!-- Secondary grey geometric shard at top-right edge (from hd_equip.png) -->
-  <polygon points="750,0 858,0 854,108" fill="#8C99B0" fill-opacity="0.88" class="shard-drift"/>
-  <polygon points="756,0 852,0 848,96" fill="{C_WHITE}" class="shard-drift"/>
+  <!-- Animated geometric shard at top-right edge -->
+  <g class="shard-drift">
+    <polygon points="750,0 858,0 854,108" fill="#8C99B0" fill-opacity="0.88"/>
+    <polygon points="756,0 852,0 848,96" fill="{C_WHITE}"/>
+  </g>
 
-  <!-- Top Header Strip (< LB  RANGGA // TECH STACK  RB >) -->
+  <!-- Rising P3R water/crystal particles near the white diagonal -->
+  <polygon points="690,260 702,250 706,265" fill="{C_CYAN}" class="eq-part1"/>
+  <polygon points="785,235 796,227 794,242" fill="{C_MAGENTA}" class="eq-part2"/>
+  <circle cx="725" cy="295" r="4" fill="none" stroke="{C_CYAN_SOFT}" stroke-width="1.5" class="eq-part2"/>
+
+  <!-- Top Header Strip (< LB  Tech Stack  RB >) -->
   <polygon points="0,0 544,0 520,66 0,66" fill="{C_WHITE}"/>
   <polygon points="0,0 544,0 534,26 0,26" fill="{C_NAVY_DEEP}"/>
-  <!-- Black angled EQUIP badge on top-left -->
   <polygon points="0,0 132,0 114,66 0,66" fill="{C_INK}"/>
   <text x="18" y="47" font-family="P3Display" font-size="34" font-weight="800" font-style="italic" fill="{C_WHITE}" letter-spacing="1.5" transform="rotate(-8 56 40)">EQUIP</text>
 
-  <!-- LB / RB authentic P3R bumper indicators -->
-  <text x="148" y="24" font-family="P3Display" font-size="19" font-weight="800" font-style="italic" fill="{C_RED}">&lt;</text>
+  <!-- Animated LB / RB authentic P3R bumper indicators -->
+  <g class="lb-nudge">
+    <text x="148" y="24" font-family="P3Display" font-size="19" font-weight="800" font-style="italic" fill="{C_RED}">&lt;</text>
+  </g>
   <text x="164" y="24" font-family="P3Display" font-size="22" font-weight="800" font-style="italic" fill="{C_WHITE}" stroke="{C_INK}" stroke-width="0.8">LB</text>
   <text x="444" y="24" font-family="P3Display" font-size="22" font-weight="800" font-style="italic" fill="{C_WHITE}" stroke="{C_INK}" stroke-width="0.8">RB</text>
-  <text x="476" y="24" font-family="P3Display" font-size="19" font-weight="800" font-style="italic" fill="{C_RED}">&gt;</text>
+  <g class="rb-nudge">
+    <text x="476" y="24" font-family="P3Display" font-size="19" font-weight="800" font-style="italic" fill="{C_RED}">&gt;</text>
+  </g>
 
   <text x="164" y="54" font-family="P3SansBold" font-size="18" font-weight="700" fill="{C_INK}" letter-spacing="0.4">Tech Stack &amp; Infrastructure Loadout</text>
 
   <!-- 5 Equip Stack Rows -->
   {''.join(rows_svg)}
 
-  <!-- Bottom-Left Effect & Info Box (exact hd_equip.png layout) -->
+  <!-- Bottom-Left Effect & Info Box -->
   <g transform="translate(30, 412)">
     <rect x="0" y="0" width="66" height="20" rx="10" fill="{C_CYAN_SOFT}"/>
     <text x="33" y="14" text-anchor="middle" font-family="P3SansBold" font-size="12" font-weight="700" fill="{C_INK}">Effect</text>
@@ -587,11 +714,13 @@ def build_equip_stack(cfg: dict[str, Any]) -> str:
     <text x="78" y="59" font-family="P3SansSemi" font-size="12.5" font-weight="600" fill="{C_WHITE}" fill-opacity="0.92">{escape(eq['info_line_2'])}</text>
   </g>
 
-  <!-- Authentic transparent cutout of Makoto floating pose (extracted directly from Drive Menus.mp4) -->
-  <image href="{makoto_uri}" x="556" y="274" width="352" height="214" preserveAspectRatio="xMaxYMax meet"/>
+  <!-- Authentic transparent cutout of Makoto gently bobbing underwater -->
+  <g class="makoto-float">
+    <image href="{makoto_uri}" x="556" y="274" width="352" height="214" preserveAspectRatio="xMaxYMax meet"/>
+  </g>
 
   <!-- Bottom-right crisp P3R prompt bar with dark contrast ribbon -->
-  <polygon points="622,446 900,446 900,496 604,496" fill="{C_NAVY_DEEP}" fill-opacity="0.90"/>
+  <polygon points="622,446 900,446 900,496 604,496" fill="{C_NAVY_DEEP}" fill-opacity="0.92"/>
   <polygon points="616,446 622,446 604,496 598,496" fill="{C_CYAN}"/>
   <line x1="630" y1="471" x2="884" y2="471" stroke="{C_WHITE}" stroke-width="1.1" stroke-opacity="0.75"/>
   <text x="880" y="465" text-anchor="end" font-family="P3SansBoldIt" font-size="13" font-weight="700" font-style="italic" fill="{C_WHITE}">Core Backend &amp; Cloud Loadout</text>
@@ -601,7 +730,7 @@ def build_equip_stack(cfg: dict[str, Any]) -> str:
 
 
 # =============================================================================
-# 3. SKILL MENU — PROGRAMMING LANGUAGES (clean pure P3R UI + underwater strip)
+# 3. SKILL MENU — PROGRAMMING LANGUAGES (Animated Energy Bars + Caustics)
 # =============================================================================
 def build_skill_languages(cfg: dict[str, Any]) -> str:
     w, h = 900, 396
@@ -618,7 +747,7 @@ def build_skill_languages(cfg: dict[str, Any]) -> str:
     }
 
     cards_svg: list[str] = []
-    # 2 columns x 4 rows of razor-sharp slanted P3R skill slots
+    bar_clips: list[str] = []
     col_x = [108, 496]
     row_y = [104, 174, 244, 314]
     for idx, item in enumerate(sk["items"][:8]):
@@ -633,24 +762,34 @@ def build_skill_languages(cfg: dict[str, Any]) -> str:
         lvl = max(10, min(100, int(item["level"])))
         t_bg, t_fg = tier_colors.get(tier, (C_CYAN_SOFT, C_INK))
 
-        # Diagonal P3R stat bar cleanly separated from the tier pill (x=226..356)
         bar_x = 226
         bar_w = 130
         fill_w = round(bar_w * lvl / 100.0, 1)
         name_size = 20 if len(item["name"]) >= 11 else 23
+        delay = f"{idx * 0.32:.2f}s"
+
+        bar_clips.append(
+            f'<clipPath id="skFill{idx}"><polygon points="{bar_x+4},12 {bar_x+fill_w+4:.1f},12 {bar_x+fill_w:.1f},22 {bar_x},22"/></clipPath>'
+        )
 
         if is_primary:
             cards_svg.append(f"""
   <g transform="translate({cx}, {cy})">
     <polygon points="8,0 374,0 364,56 -2,56" fill="{C_WHITE}"/>
+    <g clip-path="url(#skPrimaryClip)">
+      <polygon points="-60,0 -10,0 -22,56 -72,56" fill="{C_CYAN}" fill-opacity="0.28" class="card-sheen"/>
+    </g>
     <polygon points="374,0 382,0 372,56 364,56" fill="{C_RED}"/>
     <polygon points="10,4 16,4 8,52 2,52" fill="{C_BLUE}"/>
     <text x="26" y="26" font-family="P3Display" font-size="25" font-weight="800" font-style="italic" fill="{C_INK}">{name}</text>
     <polygon points="164,9 216,9 210,25 158,25" fill="{C_RED}"/>
     <text x="187" y="20.5" text-anchor="middle" font-family="P3Mono" font-size="9.5" font-weight="700" fill="{C_WHITE}">{tier}</text>
-    <!-- P3R slanted proficiency bar -->
+    <!-- P3R slanted proficiency bar with animated energy sweep -->
     <polygon points="{bar_x+4},12 {bar_x+bar_w+4},12 {bar_x+bar_w},22 {bar_x},22" fill="#D5DFF2"/>
     <polygon points="{bar_x+4},12 {bar_x+fill_w+4:.1f},12 {bar_x+fill_w:.1f},22 {bar_x},22" fill="{C_BLUE}"/>
+    <g clip-path="url(#skFill{idx})">
+      <polygon points="{bar_x-30},12 {bar_x-4},12 {bar_x-8},22 {bar_x-34},22" fill="{C_WHITE}" fill-opacity="0.72" class="bar-sweep" style="animation-delay:{delay}"/>
+    </g>
     <text x="26" y="45" font-family="P3Mono" font-size="10" font-weight="700" fill="#2A4485">{note}</text>
   </g>""")
         else:
@@ -661,9 +800,12 @@ def build_skill_languages(cfg: dict[str, Any]) -> str:
     <text x="26" y="25" font-family="P3Display" font-size="{name_size}" font-weight="800" font-style="italic" fill="{C_WHITE}">{name}</text>
     <polygon points="164,9 216,9 210,25 158,25" fill="{t_bg}"/>
     <text x="187" y="20.5" text-anchor="middle" font-family="P3Mono" font-size="9.5" font-weight="700" fill="{t_fg}">{tier}</text>
-    <!-- P3R slanted proficiency bar -->
+    <!-- P3R slanted proficiency bar with animated energy sweep -->
     <polygon points="{bar_x+4},12 {bar_x+bar_w+4},12 {bar_x+bar_w},22 {bar_x},22" fill="#13255E"/>
     <polygon points="{bar_x+4},12 {bar_x+fill_w+4:.1f},12 {bar_x+fill_w:.1f},22 {bar_x},22" fill="url(#skBarGrad)"/>
+    <g clip-path="url(#skFill{idx})">
+      <polygon points="{bar_x-30},12 {bar_x-4},12 {bar_x-8},22 {bar_x-34},22" fill="{C_WHITE}" fill-opacity="0.75" class="bar-sweep" style="animation-delay:{delay}"/>
+    </g>
     <text x="26" y="45" font-family="P3Mono" font-size="10" font-weight="700" fill="#8CD8FF">{note}</text>
   </g>""")
 
@@ -671,7 +813,30 @@ def build_skill_languages(cfg: dict[str, Any]) -> str:
   <title>SKILL — Programming Languages</title>
   <style>
     {font_css}
-    @media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; }} }}
+    .sk-water {{ animation: skDrift 6.5s ease-in-out infinite alternate; }}
+    @keyframes skDrift {{
+      0% {{ transform: translateX(0px); }}
+      100% {{ transform: translateX(-28px); }}
+    }}
+    .bar-sweep {{ animation: sweepX 2.8s ease-in-out infinite; }}
+    @keyframes sweepX {{
+      0%, 15% {{ transform: translateX(0px); opacity: 0; }}
+      30% {{ opacity: 1; }}
+      78% {{ transform: translateX(175px); opacity: 0.9; }}
+      90%, 100% {{ transform: translateX(175px); opacity: 0; }}
+    }}
+    .card-sheen {{ animation: cSheen 3.6s ease-in-out infinite; }}
+    @keyframes cSheen {{
+      0%, 25% {{ transform: translateX(0px); opacity: 0; }}
+      40% {{ opacity: 1; }}
+      80% {{ transform: translateX(460px); opacity: 0.85; }}
+      90%, 100% {{ transform: translateX(460px); opacity: 0; }}
+    }}
+    .gold-pulse {{ animation: gPulse 2.2s ease-in-out infinite alternate; }}
+    @keyframes gPulse {{
+      0% {{ opacity: 0.72; }}
+      100% {{ opacity: 1; }}
+    }}
   </style>
   <defs>
     <linearGradient id="skBg" x1="0" y1="0" x2="1" y2="1">
@@ -686,17 +851,23 @@ def build_skill_languages(cfg: dict[str, Any]) -> str:
     <clipPath id="skTopStrip">
       <polygon points="440,0 900,0 900,92 396,92"/>
     </clipPath>
+    <clipPath id="skPrimaryClip">
+      <polygon points="8,0 374,0 364,56 -2,56"/>
+    </clipPath>
+    {''.join(bar_clips)}
   </defs>
 
   <!-- Main deep cobalt-navy canvas -->
   <rect x="0" y="0" width="{w}" height="{h}" fill="url(#skBg)"/>
 
-  <!-- Real underwater caustics ribbon at top-right (from Drive video!) -->
-  <g clip-path="url(#skTopStrip)" opacity="0.52">
-    <image href="{caustics_uri}" x="380" y="-12" width="540" height="160" preserveAspectRatio="xMidYMid slice"/>
+  <!-- Drifting real underwater caustics ribbon at top-right -->
+  <g clip-path="url(#skTopStrip)" opacity="0.58">
+    <g class="sk-water">
+      <image href="{caustics_uri}" x="380" y="-12" width="580" height="165" preserveAspectRatio="xMidYMid slice"/>
+    </g>
   </g>
 
-  <!-- Iconic white diagonal left edge + giant vertical SKILL watermark (matching skill_clean.png!) -->
+  <!-- Iconic white diagonal left edge + giant vertical SKILL watermark -->
   <polygon points="0,0 122,0 64,396 0,396" fill="{C_WHITE}"/>
   <polygon points="122,0 130,0 72,396 64,396" fill="{C_CYAN}"/>
   <g transform="translate(68, 372) rotate(-81.5)">
@@ -707,11 +878,11 @@ def build_skill_languages(cfg: dict[str, Any]) -> str:
   <text x="136" y="46" font-family="P3Display" font-size="38" font-weight="800" font-style="italic" fill="{C_WHITE}" letter-spacing="1.2">SKILL // PROGRAMMING LANGUAGES</text>
   <text x="136" y="68" font-family="P3SansSemi" font-size="13" font-weight="600" fill="{C_CYAN_SOFT}">{escape(sk['subtitle'])}</text>
 
-  <!-- Top-Right COST-style Badge (matching COST 3 SP in skill_clean.png) -->
+  <!-- Top-Right COST-style Badge -->
   <g transform="translate(724, 16)">
     <text x="150" y="20" text-anchor="end" font-family="P3Display" font-size="22" font-weight="800" font-style="italic" fill="{C_WHITE}">PRIMARY</text>
     <polygon points="14,27 154,27 148,49 8,49" fill="{C_INK}"/>
-    <text x="26" y="43" font-family="P3Display" font-size="18" font-weight="800" font-style="italic" fill="{C_GOLD}">GO</text>
+    <text x="26" y="43" font-family="P3Display" font-size="18" font-weight="800" font-style="italic" fill="{C_GOLD}" class="gold-pulse">GO</text>
     <text x="64" y="42.5" font-family="P3Mono" font-size="11" font-weight="700" fill="{C_CYAN_SOFT}">+ 7 LANGS</text>
   </g>
 
@@ -722,7 +893,7 @@ def build_skill_languages(cfg: dict[str, Any]) -> str:
 
 
 # =============================================================================
-# 4. SOCIAL LINK LIST — FEATURED PROJECTS (faithful to hd_social_link_list.png)
+# 4. SOCIAL LINK LIST — FEATURED PROJECTS (Tarot Aura + Rising Shards + Sheen)
 # =============================================================================
 def build_projects_social_link(cfg: dict[str, Any]) -> str:
     w, h = 900, 506
@@ -731,7 +902,6 @@ def build_projects_social_link(cfg: dict[str, Any]) -> str:
     font_css = embed_font_css(["P3Display", "P3CondBold", "P3CondItalic", "P3SansBold", "P3SansSemi", "P3Mono"])
 
     cards_svg: list[str] = []
-    # 5 angled stacked cards on the left — compact width so Makoto's Tarot card shines unobstructed!
     y_start = 86
     row_h = 80
     for idx, proj in enumerate(projects[:5]):
@@ -743,42 +913,39 @@ def build_projects_social_link(cfg: dict[str, Any]) -> str:
         blbl = escape(proj["badge_label"])
         bval = escape(proj["badge_value"])
         stack = escape(proj["stack"])
+        delay = f"{idx * 0.55:.2f}s"
 
         if active:
             cards_svg.append(f"""
   <g transform="translate({24 + x_shift}, {ry})">
-    <!-- Vivid Red outer right-edge accent (exact 0 Fool card in hd_social_link_list.png!) -->
     <polygon points="4,0 404,0 416,69 14,69" fill="{C_RED}"/>
-    <!-- Stark White active card body -->
     <polygon points="0,3 397,3 408,69 10,69" fill="{C_WHITE}"/>
-    <!-- Black tilted Tarot numeral badge -->
+    <g clip-path="url(#slActClip)">
+      <polygon points="-70,3 -14,3 -26,69 -82,69" fill="{C_CYAN}" fill-opacity="0.34" class="sl-sheen"/>
+    </g>
     <g transform="translate(10, 6) rotate(-7)">
       <rect x="0" y="0" width="30" height="39" fill="{C_INK}" stroke="{C_WHITE}" stroke-width="2"/>
       <text x="15" y="28" text-anchor="middle" font-family="P3Display" font-size="24" font-weight="800" font-style="italic" fill="{C_WHITE}">{num}</text>
     </g>
-    <!-- Project Title + Metric -->
     <text x="50" y="33" font-family="P3Display" font-size="28" font-weight="800" font-style="italic" fill="{C_INK}" letter-spacing="0.4">{name}</text>
     <text x="318" y="30" text-anchor="end" font-family="P3CondBold" font-size="11.5" font-weight="700" fill="#4B5675" letter-spacing="1">{blbl}</text>
     <text x="394" y="34" text-anchor="end" font-family="P3Display" font-size="25" font-weight="800" font-style="italic" fill="{C_INK}">{bval}</text>
-    <!-- Pitch-black bottom tech stack strip -->
     <polygon points="16,41 394,41 400,63 21,63" fill="{C_INK}"/>
     <text x="208" y="55.5" text-anchor="middle" font-family="P3Mono" font-size="9.3" font-weight="700" fill="{C_WHITE}">{stack}</text>
   </g>""")
         else:
             cards_svg.append(f"""
   <g transform="translate({24 + x_shift}, {ry})">
-    <!-- Deep Navy angled card body (exact I..IV cards in hd_social_link_list.png!) -->
     <polygon points="0,0 396,0 408,68 12,68" fill="#081A52" fill-opacity="0.96"/>
-    <!-- Cyan-outlined tilted Tarot numeral badge -->
+    <!-- Subtle travelling cyan edge pulse across stacked project cards -->
+    <polygon points="392,0 396,0 408,68 404,68" fill="{C_CYAN}" class="card-edge-pulse" style="animation-delay:{delay}"/>
     <g transform="translate(10, 5) rotate(-7)">
       <rect x="0" y="0" width="30" height="38" fill="#04123D" stroke="{C_CYAN_SOFT}" stroke-width="1.8"/>
       <text x="15" y="27" text-anchor="middle" font-family="P3Display" font-size="21" font-weight="800" font-style="italic" fill="{C_CYAN_SOFT}">{num}</text>
     </g>
-    <!-- Project Title + Metric -->
     <text x="50" y="32" font-family="P3Display" font-size="26" font-weight="800" font-style="italic" fill="{C_CYAN_SOFT}" letter-spacing="0.4">{name}</text>
     <text x="320" y="29" text-anchor="end" font-family="P3CondBold" font-size="11" font-weight="700" fill="#6BB8FF" letter-spacing="1">{blbl}</text>
     <text x="392" y="33" text-anchor="end" font-family="P3Display" font-size="24" font-weight="800" font-style="italic" fill="{C_CYAN_SOFT}">{bval}</text>
-    <!-- Electric cyan bottom tech stack strip -->
     <polygon points="16,40 392,40 398,61 21,61" fill="{C_CYAN_SOFT}"/>
     <text x="207" y="54" text-anchor="middle" font-family="P3Mono" font-size="9.3" font-weight="700" fill="{C_INK}">{stack}</text>
   </g>""")
@@ -787,7 +954,38 @@ def build_projects_social_link(cfg: dict[str, Any]) -> str:
   <title>LIST — Featured Backend &amp; Cloud Projects</title>
   <style>
     {font_css}
-    @media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; }} }}
+    .tarot-aura {{ animation: tPulse 2.6s ease-in-out infinite alternate; }}
+    @keyframes tPulse {{
+      0% {{ opacity: 0.16; transform: scale(0.92); }}
+      100% {{ opacity: 0.62; transform: scale(1.12); }}
+    }}
+    .sl-sheen {{ animation: slGlide 3.4s ease-in-out infinite; }}
+    @keyframes slGlide {{
+      0%, 22% {{ transform: translateX(0px); opacity: 0; }}
+      36% {{ opacity: 1; }}
+      78% {{ transform: translateX(490px); opacity: 0.9; }}
+      90%, 100% {{ transform: translateX(490px); opacity: 0; }}
+    }}
+    .shard-up-1 {{ animation: sUp 4.4s linear infinite; }}
+    .shard-up-2 {{ animation: sUp 5.6s linear 1.2s infinite; }}
+    .shard-up-3 {{ animation: sUp 4.9s linear 2.5s infinite; }}
+    .shard-up-4 {{ animation: sUp 6.0s linear 0.6s infinite; }}
+    @keyframes sUp {{
+      0% {{ transform: translate(0px, 50px); opacity: 0; }}
+      18% {{ opacity: 0.92; }}
+      82% {{ opacity: 0.72; }}
+      100% {{ transform: translate(16px, -160px); opacity: 0; }}
+    }}
+    .rail-thumb {{ animation: railSlide 5s ease-in-out infinite alternate; }}
+    @keyframes railSlide {{
+      0% {{ transform: translate(0px, 0px); }}
+      100% {{ transform: translate(12px, 210px); }}
+    }}
+    .card-edge-pulse {{ animation: ePulse 2.8s ease-in-out infinite; }}
+    @keyframes ePulse {{
+      0%, 100% {{ opacity: 0.15; }}
+      50% {{ opacity: 0.95; }}
+    }}
   </style>
   <defs>
     <linearGradient id="slWaterBg" x1="0" y1="0" x2="0.1" y2="1">
@@ -795,18 +993,34 @@ def build_projects_social_link(cfg: dict[str, Any]) -> str:
       <stop offset="30%" stop-color="#089BFF"/>
       <stop offset="100%" stop-color="#0026B8"/>
     </linearGradient>
-    <linearGradient id="slBlend" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#0A8DF8" stop-opacity="1"/>
-      <stop offset="38%" stop-color="#0A8DF8" stop-opacity="0.55"/>
-      <stop offset="100%" stop-color="#0A8DF8" stop-opacity="0"/>
-    </linearGradient>
+    <radialGradient id="tarotGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="{C_CYAN_SOFT}" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="{C_BLUE}" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="{C_BLUE}" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="slActClip">
+      <polygon points="0,3 397,3 408,69 10,69"/>
+    </clipPath>
   </defs>
 
-  <!-- Underwater cyan-to-cobalt left base matching hd_social_link_list.png -->
+  <!-- Underwater cyan-to-cobalt left base -->
   <rect x="0" y="0" width="{w}" height="{h}" fill="url(#slWaterBg)"/>
 
-  <!-- Authentic right half: Makoto holding Tarot card + diagonal white shadow (feathered left edge!) -->
+  <!-- Authentic right half: Makoto holding Tarot card + diagonal white shadow -->
   <image href="{makoto_uri}" x="386" y="0" width="514" height="506" preserveAspectRatio="xMinYMid slice"/>
+
+  <!-- Breathing cyan aura directly around the Tarot card in Makoto's hand -->
+  <g transform="translate(492, 138)">
+    <circle cx="0" cy="0" r="68" fill="url(#tarotGlow)" class="tarot-aura"/>
+  </g>
+
+  <!-- Rising P3R magenta & electric cyan crystal shards -->
+  <polygon points="445,440 457,426 462,444" fill="{C_MAGENTA}" class="shard-up-1"/>
+  <polygon points="518,460 532,448 527,466" fill="{C_CYAN}" class="shard-up-2"/>
+  <polygon points="622,420 634,406 638,426" fill="{C_MAGENTA}" class="shard-up-3"/>
+  <polygon points="755,390 768,376 774,394" fill="{C_CYAN_SOFT}" class="shard-up-4"/>
+  <polygon points="842,415 854,402 858,420" fill="{C_BLUE}" class="shard-up-2"/>
+  <polygon points="468,280 478,270 482,284" fill="{C_WHITE}" class="shard-up-4"/>
 
   <!-- Top-Left LIST Header -->
   <text x="24" y="60" font-family="P3Display" font-size="48" font-weight="800" font-style="italic" fill="{C_WHITE}" letter-spacing="1">LIST</text>
@@ -814,15 +1028,15 @@ def build_projects_social_link(cfg: dict[str, Any]) -> str:
   <polygon points="120,26 126,26 116,52 110,52" fill="{C_RED}"/>
   <text x="138" y="43.5" font-family="P3Mono" font-size="11.5" font-weight="700" fill="{C_CYAN_SOFT}" letter-spacing="1.2">FEATURED PROJECTS</text>
 
-  <!-- Left decorative diagonal scroll rail (matching hd_social_link_list.png) -->
+  <!-- Animated left diagonal scroll rail -->
   <line x1="12" y1="100" x2="32" y2="480" stroke="{C_INK}" stroke-width="5"/>
-  <line x1="12" y1="100" x2="19" y2="215" stroke="{C_WHITE}" stroke-width="5"/>
+  <line x1="12" y1="100" x2="18" y2="205" stroke="{C_WHITE}" stroke-width="5" class="rail-thumb"/>
 
   <!-- 5 Stacked Social Link Project Cards -->
   {''.join(cards_svg)}
 
   <!-- Bottom-right crisp P3R prompt with dark contrast ribbon -->
-  <polygon points="592,445 900,445 900,506 572,506" fill="{C_NAVY_DEEP}" fill-opacity="0.90"/>
+  <polygon points="592,445 900,445 900,506 572,506" fill="{C_NAVY_DEEP}" fill-opacity="0.92"/>
   <polygon points="586,445 592,445 572,506 566,506" fill="{C_CYAN}"/>
   <line x1="600" y1="474" x2="882" y2="474" stroke="{C_WHITE}" stroke-width="1.2" stroke-opacity="0.82"/>
   <text x="878" y="467" text-anchor="end" font-family="P3CondItalic" font-size="15" font-weight="700" font-style="italic" fill="{C_WHITE}">Select a project button below to open repo</text>
@@ -832,7 +1046,7 @@ def build_projects_social_link(cfg: dict[str, Any]) -> str:
 
 
 # =============================================================================
-# 5. SOCIAL STATS TRIANGLE — GITHUB TELEMETRY (faithful to hd_social_stats.png)
+# 5. SOCIAL STATS TRIANGLE — GITHUB TELEMETRY (Rotating Rings + Prism Pulse)
 # =============================================================================
 def build_github_stats_triangle(cfg: dict[str, Any], stats: dict[str, Any], now_utc: dt.datetime) -> str:
     w, h = 900, 496
@@ -848,17 +1062,23 @@ def build_github_stats_triangle(cfg: dict[str, Any], stats: dict[str, Any], now_
     top_langs = stats.get("top_languages", [])[:6]
     synced = now_utc.strftime("%Y-%m-%d UTC")
 
-    # Concentric circles helper matching hd_social_stats.png
-    def stat_rings(cx: float, cy: float, r: float, core_fill: str, ring_stroke: str) -> str:
-        parts = [f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{core_fill}" fill-opacity="0.86"/>']
-        for dr, op in [(12, 0.55), (24, 0.42), (36, 0.30), (48, 0.20)]:
+    def stat_rings(cx: float, cy: float, r: float, core_fill: str, ring_stroke: str, spin_cls: str, delay: str) -> str:
+        parts = [
+            f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{core_fill}" fill-opacity="0.88"/>',
+            # Expanding sonar ripple ring
+            f'<g transform="translate({cx}, {cy})"><circle cx="0" cy="0" r="{r}" fill="none" stroke="{C_CYAN_SOFT}" stroke-width="2" class="sonar-ring" style="animation-delay:{delay}"/></g>',
+        ]
+        for idx_r, (dr, op) in enumerate([(12, 0.58), (24, 0.45), (36, 0.34), (48, 0.24)]):
+            dash = ' stroke-dasharray="48 18 14 16"' if idx_r in (1, 3) else ""
+            rot_wrap_start = f'<g transform="translate({cx}, {cy})"><g class="{spin_cls}">' if dash else ""
+            rot_wrap_end = "</g></g>" if dash else ""
+            ccx, ccy = (0, 0) if dash else (cx, cy)
             parts.append(
-                f'<circle cx="{cx}" cy="{cy}" r="{r + dr}" fill="none" stroke="{ring_stroke}" '
-                f'stroke-width="2.1" stroke-opacity="{op}"/>'
+                f'{rot_wrap_start}<circle cx="{ccx}" cy="{ccy}" r="{r + dr}" fill="none" stroke="{ring_stroke}" '
+                f'stroke-width="2.2" stroke-opacity="{op}"{dash}/>{rot_wrap_end}'
             )
         return "\n    ".join(parts)
 
-    # Top Languages segmented bar at bottom-left
     lang_palette = [C_CYAN, "#389BFF", "#1C5BFF", "#7DE8FF", "#5F78FF", "#A8C6FF"]
     lang_bar_parts: list[str] = []
     lang_legend_parts: list[str] = []
@@ -884,124 +1104,144 @@ def build_github_stats_triangle(cfg: dict[str, Any], stats: dict[str, Any], now_
   <title>GITHUB STATS — @{escape(p['handle'])} Live Telemetry</title>
   <style>
     {font_css}
-    .prism-glow {{ animation: pPulse 4.2s ease-in-out infinite; }}
-    @keyframes pPulse {{
-      0%, 100% {{ opacity: 0.82; filter: drop-shadow(0 0 4px rgba(130,240,255,0.55)); }}
-      50% {{ opacity: 1.0; filter: drop-shadow(0 0 11px rgba(130,240,255,0.95)); }}
+    .spin-cw {{ animation: rotCW 16s linear infinite; }}
+    .spin-ccw {{ animation: rotCCW 20s linear infinite; }}
+    @keyframes rotCW {{ from {{ transform: rotate(0deg); }} to {{ transform: rotate(360deg); }} }}
+    @keyframes rotCCW {{ from {{ transform: rotate(360deg); }} to {{ transform: rotate(0deg); }} }}
+    .sonar-ring {{ animation: sonar 3.6s ease-out infinite; }}
+    @keyframes sonar {{
+      0% {{ transform: scale(1.0); opacity: 0.72; }}
+      100% {{ transform: scale(1.62); opacity: 0; }}
     }}
-    @media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; }} }}
+    .prism-breath {{ animation: pBreath 2.8s ease-in-out infinite alternate; }}
+    @keyframes pBreath {{
+      0% {{ opacity: 0.72; transform: scale(0.96); }}
+      100% {{ opacity: 1.0; transform: scale(1.05); }}
+    }}
+    .lang-scan {{ animation: lScan 3.4s ease-in-out infinite; }}
+    @keyframes lScan {{
+      0%, 15% {{ transform: translateX(0px); opacity: 0; }}
+      30% {{ opacity: 0.9; }}
+      80% {{ transform: translateX(380px); opacity: 0.85; }}
+      95%, 100% {{ transform: translateX(380px); opacity: 0; }}
+    }}
+    .sync-dot {{ animation: sBlink 1.8s ease-in-out infinite; }}
+    @keyframes sBlink {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.2; }} }}
   </style>
   <defs>
     <clipPath id="stTopLeftClip">
       <polygon points="0,0 560,0 0,430"/>
     </clipPath>
+    <clipPath id="langBarClip">
+      <rect x="28" y="0" width="352" height="8"/>
+    </clipPath>
     <linearGradient id="prismFill" x1="0.5" y1="0" x2="0.5" y2="1">
-      <stop offset="0%" stop-color="{C_WHITE}" stop-opacity="0.88"/>
-      <stop offset="55%" stop-color="{C_CYAN_SOFT}" stop-opacity="0.48"/>
-      <stop offset="100%" stop-color="{C_BLUE}" stop-opacity="0.32"/>
+      <stop offset="0%" stop-color="{C_WHITE}" stop-opacity="0.92"/>
+      <stop offset="55%" stop-color="{C_CYAN_SOFT}" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="{C_BLUE}" stop-opacity="0.36"/>
     </linearGradient>
+    <radialGradient id="prismHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="{C_CYAN_SOFT}" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="{C_CYAN}" stop-opacity="0"/>
+    </radialGradient>
     <pattern id="prismGrid" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
-      <path d="M 9 0 L 0 0 0 9" fill="none" stroke="{C_WHITE}" stroke-width="0.65" stroke-opacity="0.55"/>
+      <path d="M 9 0 L 0 0 0 9" fill="none" stroke="{C_WHITE}" stroke-width="0.7" stroke-opacity="0.62"/>
     </pattern>
   </defs>
 
-  <!-- Main diagonal charcoal-navy field (exact #1E2333 from hd_social_stats.png!) -->
+  <!-- Main diagonal charcoal-navy field -->
   <rect x="0" y="0" width="{w}" height="{h}" fill="{C_STATS_BG}"/>
 
-  <!-- Top-Left faded underwater sky wedge (exact diagonal split from hd_social_stats.png!) -->
+  <!-- Top-Left faded underwater sky wedge -->
   <g clip-path="url(#stTopLeftClip)">
     <image href="{caustics_uri}" x="0" y="0" width="560" height="320" preserveAspectRatio="xMidYMid slice" opacity="0.48"/>
     <rect x="0" y="0" width="560" height="430" fill="#0B1F54" fill-opacity="0.56"/>
-    <!-- Angled light-grey status card peeking behind -->
     <polygon points="-20,165 420,64 460,210 -20,335" fill="#9AA5B8" fill-opacity="0.72"/>
-    <!-- Black slanted identity bar -->
     <polygon points="-20,130 435,28 446,66 -20,170" fill="{C_INK}" fill-opacity="0.92"/>
     <polygon points="-20,126 435,24 436,28 -20,130" fill="{C_RED}"/>
   </g>
 
-  <!-- Crisp diagonal seam dividing top-left HUD from charcoal stats canvas -->
   <polygon points="540,0 900,0 900,496 0,496 0,404" fill="{C_STATS_BG}"/>
 
-  <!-- Top-Left Tilted Header Group (exact -12.5deg angle of 'SOCIAL STATS' in hd_social_stats.png!) -->
+  <!-- Top-Left Tilted Header Group -->
   <g transform="translate(26, 62) rotate(-12.5)">
     <text x="64" y="6" font-family="P3Display" font-size="22" font-weight="800" font-style="italic" fill="#8292B2" letter-spacing="1">&lt; LB ··· RB &gt;</text>
     <text x="128" y="42" font-family="P3SansBold" font-size="16" font-weight="700" fill="{C_WHITE}">{escape(p['display_name'])}</text>
     <text x="128" y="66" font-family="P3Mono" font-size="11.5" font-weight="700" fill="{C_CYAN_SOFT}">@{escape(p['handle'])}</text>
     <text x="234" y="62" font-family="P3CondItalic" font-size="16" font-weight="700" font-style="italic" fill="#9EB0CF">LV</text>
     <text x="256" y="64" font-family="P3Display" font-size="30" font-weight="800" font-style="italic" fill="{C_WHITE}">{level}</text>
-    <!-- Giant tilted GITHUB STATS title -->
     <text x="88" y="102" font-family="P3Display" font-size="42" font-weight="800" font-style="italic" fill="{C_WHITE}" letter-spacing="0.8">GITHUB STATS</text>
-    <!-- Arcana blue diamond subtitle -->
     <polygon points="94,113 107,124 98,139 85,128" fill="{C_CYAN}"/>
     <text x="116" y="130" font-family="P3CondItalic" font-size="19" font-weight="700" font-style="italic" fill="{C_INK}">Backend &amp; Cloud</text>
   </g>
 
-  <!-- ICONIC 3 INTERSECTING CONCENTRIC CIRCLES (exact geometry of hd_social_stats.png!) -->
+  <!-- ICONIC 3 INTERSECTING ROTATING & PULSING CONCENTRIC CIRCLES -->
   <g>
-    <!-- Top Circle: Commits -->
-    {stat_rings(574, 152, 74, '#63CAFF', '#3A7BD5')}
-    <!-- Bottom-Left Circle: Repositories -->
-    {stat_rings(468, 304, 74, '#368CFF', '#2661C9')}
-    <!-- Bottom-Right Circle: Network / Stars -->
-    {stat_rings(662, 336, 74, '#184BE8', '#1C48C2')}
+    {stat_rings(574, 152, 74, '#63CAFF', '#4794F0', 'spin-cw', '0s')}
+    {stat_rings(468, 304, 74, '#368CFF', '#3176E6', 'spin-ccw', '1.2s')}
+    {stat_rings(662, 336, 74, '#184BE8', '#2A5BE0', 'spin-cw', '2.4s')}
   </g>
 
-  <!-- CENTRAL GLOWING PRISM TRIANGLE (exact iconic core of Social Stats!) -->
-  <g class="prism-glow">
-    <polygon points="569,212 504,284 614,310" fill="url(#prismFill)"/>
-    <polygon points="569,212 504,284 614,310" fill="url(#prismGrid)"/>
-    <polygon points="569,212 504,284 614,310" fill="none" stroke="{C_WHITE}" stroke-width="3.2"/>
-    <polygon points="569,212 504,284 614,310" fill="none" stroke="{C_MAGENTA}" stroke-width="1" stroke-opacity="0.55" transform="translate(-2,1)"/>
+  <!-- CENTRAL BREATHING PRISM TRIANGLE -->
+  <g transform="translate(562, 268)">
+    <g class="prism-breath">
+      <circle cx="0" cy="0" r="68" fill="url(#prismHalo)"/>
+      <polygon points="7,-56 -58,16 52,42" fill="url(#prismFill)"/>
+      <polygon points="7,-56 -58,16 52,42" fill="url(#prismGrid)"/>
+      <polygon points="7,-56 -58,16 52,42" fill="none" stroke="{C_WHITE}" stroke-width="3.2"/>
+      <polygon points="5,-55 -60,17 50,43" fill="none" stroke="{C_MAGENTA}" stroke-width="1.2" stroke-opacity="0.65"/>
+    </g>
   </g>
 
-  <!-- METRIC 1: TOP CIRCLE — COMMITS -->
+  <!-- METRIC 1: COMMITS -->
   <g transform="translate(556, 150) rotate(-13)">
     <text x="0" y="12" font-family="P3Display" font-size="52" font-weight="800" font-style="italic" fill="{C_WHITE}" letter-spacing="-1">{commits}</text>
     <text x="74" y="4" font-family="P3CondItalic" font-size="30" font-weight="700" font-style="italic" fill="{C_WHITE}">Commits</text>
-    <!-- Black skewed status ribbon with star badge -->
     <polygon points="44,18 228,18 224,41 40,41" fill="{C_INK}"/>
     <polygon points="40,18 68,18 64,41 36,41" fill="{C_BLUE}"/>
     <text x="52" y="34" text-anchor="middle" font-family="P3SansBold" font-size="13" fill="{C_CYAN_SOFT}">★</text>
     <text x="144" y="34" text-anchor="middle" font-family="P3SansSemi" font-size="12.5" font-weight="600" fill="{C_WHITE}">Last 12 Months</text>
   </g>
 
-  <!-- METRIC 2: BOTTOM-LEFT CIRCLE — REPOS -->
+  <!-- METRIC 2: REPOS -->
   <g transform="translate(302, 314) rotate(-13)">
     <text x="0" y="14" font-family="P3CondItalic" font-size="30" font-weight="700" font-style="italic" fill="{C_WHITE}">Repos</text>
     <text x="82" y="20" font-family="P3Display" font-size="56" font-weight="800" font-style="italic" fill="{C_WHITE}">{repos}</text>
-    <!-- Black skewed status ribbon -->
     <polygon points="-2,34 186,34 182,57 -6,57" fill="{C_INK}"/>
     <polygon points="-6,34 22,34 18,57 -10,57" fill="{C_BLUE}"/>
     <text x="6" y="50" text-anchor="middle" font-family="P3SansBold" font-size="13" fill="{C_CYAN_SOFT}">◆</text>
     <text x="102" y="50" text-anchor="middle" font-family="P3SansSemi" font-size="12.5" font-weight="600" fill="{C_WHITE}">Public Builds</text>
   </g>
 
-  <!-- METRIC 3: BOTTOM-RIGHT CIRCLE — NETWORK & STARS -->
+  <!-- METRIC 3: NETWORK & STARS -->
   <g transform="translate(612, 336) rotate(-13)">
     <text x="0" y="16" font-family="P3Display" font-size="54" font-weight="800" font-style="italic" fill="{C_WHITE}">{followers}</text>
     <text x="58" y="8" font-family="P3CondItalic" font-size="29" font-weight="700" font-style="italic" fill="{C_WHITE}">Network</text>
-    <!-- Black skewed status ribbon -->
     <polygon points="32,26 226,26 222,49 28,49" fill="{C_INK}"/>
     <polygon points="28,26 56,26 52,49 24,49" fill="{C_BLUE}"/>
     <text x="40" y="42" text-anchor="middle" font-family="P3SansBold" font-size="13" fill="{C_GOLD}">★</text>
     <text x="138" y="42" text-anchor="middle" font-family="P3SansSemi" font-size="12.5" font-weight="600" fill="{C_WHITE}">Followers · ★ {stars} Stars</text>
   </g>
 
-  <!-- Bottom-Left Top Languages Auto-Telemetry Strip -->
+  <!-- Bottom-Left Top Languages Auto-Telemetry Strip with animated scanline -->
   <g transform="translate(0, 412)">
     <text x="28" y="-8" font-family="P3Mono" font-size="10.5" font-weight="700" fill="{C_CYAN_SOFT}" letter-spacing="1.2">TOP LANGUAGES // AUTO-SYNCED</text>
     {''.join(lang_bar_parts)}
+    <g clip-path="url(#langBarClip)">
+      <polygon points="0,0 32,0 26,8 -6,8" fill="{C_WHITE}" fill-opacity="0.72" class="lang-scan"/>
+    </g>
     {''.join(lang_legend_parts)}
   </g>
 
   <!-- Bottom-Right Live Sync Stamp -->
+  <circle cx="570" cy="474.5" r="3.2" fill="{C_CYAN}" class="sync-dot"/>
   <text x="876" y="478" text-anchor="end" font-family="P3Mono" font-size="10" font-weight="700" fill="#89A4D4">GITHUB ACTIONS TELEMETRY · SYNCED {synced}</text>
 </svg>
 """
 
 
 # =============================================================================
-# 6. CONFIG MENU — AVAILABILITY TOGGLES & CONTACT (faithful to config_clean.png)
+# 6. CONFIG MENU — AVAILABILITY & CONTACT (MP3 Aura + Equalizer + Sheen)
 # =============================================================================
 def build_config_contact(cfg: dict[str, Any]) -> str:
     w, h = 900, 476
@@ -1012,7 +1252,6 @@ def build_config_contact(cfg: dict[str, Any]) -> str:
 
     rows_svg: list[str] = []
 
-    # Top 3 Rows: Authentic P3R ON / OFF Pill Toggles (exact config_clean.png styling!)
     ty_start = 82
     for i, tog in enumerate(cc["toggles"][:3]):
         ry = ty_start + i * 44
@@ -1021,13 +1260,14 @@ def build_config_contact(cfg: dict[str, Any]) -> str:
         hi = bool(tog.get("highlight", False))
 
         if hi:
-            # Stark white highlight row with Signal Red top/right accent edge!
             rows_svg.append(f"""
   <g transform="translate(0, {ry})">
     <path d="M 0,-5 L 502,-5 Q 510,-5 510,3 L 510,27 Q 510,35 502,35 L 0,35 Z" fill="{C_RED}"/>
     <path d="M 0,-2 L 499,-2 Q 507,-2 507,5 L 507,28 Q 507,35 499,35 L 0,35 Z" fill="{C_WHITE}"/>
+    <g clip-path="url(#cfgHiClip)">
+      <polygon points="-70,-2 -12,-2 -24,35 -82,35" fill="{C_CYAN}" fill-opacity="0.30" class="cfg-sheen"/>
+    </g>
     <text x="278" y="22" text-anchor="end" font-family="P3SansBold" font-size="15.5" font-weight="700" fill="{C_INK}">{lbl}</text>
-    <!-- P3R ON/OFF Pill inside white highlight row -->
     <rect x="296" y="4" width="186" height="24" rx="12" fill="{C_INK}"/>
     <rect x="{298 if is_on else 390}" y="6" width="90" height="20" rx="10" fill="{C_WHITE}"/>
     <text x="343" y="20.5" text-anchor="middle" font-family="P3SansBoldIt" font-size="13" font-weight="700" font-style="italic" fill="{C_INK if is_on else '#69779B'}">ON</text>
@@ -1037,14 +1277,12 @@ def build_config_contact(cfg: dict[str, Any]) -> str:
             rows_svg.append(f"""
   <g transform="translate(0, {ry})">
     <text x="278" y="21" text-anchor="end" font-family="P3SansBold" font-size="15.5" font-weight="700" fill="{C_CYAN_SOFT}">{lbl}</text>
-    <!-- Recessed dark navy ON/OFF pill -->
     <rect x="296" y="3" width="186" height="24" rx="12" fill="#070D26"/>
     <rect x="{298 if is_on else 390}" y="5" width="90" height="20" rx="10" fill="{C_WHITE}"/>
     <text x="343" y="19.5" text-anchor="middle" font-family="P3SansBoldIt" font-size="13" font-weight="700" font-style="italic" fill="{C_INK if is_on else '#53628A'}">ON</text>
     <text x="435" y="19.5" text-anchor="middle" font-family="P3SansBoldIt" font-size="13" font-weight="700" font-style="italic" fill="{'#53628A' if is_on else C_INK}">OFF</text>
   </g>""")
 
-    # Bottom 4 Rows: Direct Contact Channels (exact 'Change Voice Language: [Japanese]' dark pill style!)
     cy_start = 228
     for i, ch in enumerate(cc["channels"][:4]):
         ry = cy_start + i * 40
@@ -1061,36 +1299,81 @@ def build_config_contact(cfg: dict[str, Any]) -> str:
   <title>CONFIG — Availability &amp; Contact Channels</title>
   <style>
     {font_css}
-    @media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; }} }}
+    .mp3-aura {{ animation: mp3Pulse 2.4s ease-in-out infinite alternate; }}
+    @keyframes mp3Pulse {{
+      0% {{ opacity: 0.25; transform: scale(0.88); }}
+      100% {{ opacity: 0.82; transform: scale(1.18); }}
+    }}
+    .cfg-sheen {{ animation: cfgGlide 3.4s ease-in-out infinite; }}
+    @keyframes cfgGlide {{
+      0%, 22% {{ transform: translateX(0px); opacity: 0; }}
+      36% {{ opacity: 1; }}
+      78% {{ transform: translateX(580px); opacity: 0.9; }}
+      90%, 100% {{ transform: translateX(580px); opacity: 0; }}
+    }}
+    .cfg-part1 {{ animation: cRise 4.6s linear infinite; }}
+    .cfg-part2 {{ animation: cRise 5.8s linear 1.6s infinite; }}
+    .cfg-part3 {{ animation: cRise 5.0s linear 3.0s infinite; }}
+    @keyframes cRise {{
+      0% {{ transform: translate(0px, 24px); opacity: 0; }}
+      20% {{ opacity: 0.9; }}
+      82% {{ opacity: 0.65; }}
+      100% {{ transform: translate(-10px, -155px); opacity: 0; }}
+    }}
+    .eq-b1 {{ animation: eq1 0.72s ease-in-out infinite alternate; }}
+    .eq-b2 {{ animation: eq2 0.56s ease-in-out infinite alternate; }}
+    .eq-b3 {{ animation: eq3 0.84s ease-in-out infinite alternate; }}
+    .eq-b4 {{ animation: eq2 0.64s ease-in-out 0.18s infinite alternate; }}
+    @keyframes eq1 {{ from {{ transform: scaleY(0.28); }} to {{ transform: scaleY(1.0); }} }}
+    @keyframes eq2 {{ from {{ transform: scaleY(0.20); }} to {{ transform: scaleY(0.95); }} }}
+    @keyframes eq3 {{ from {{ transform: scaleY(0.42); }} to {{ transform: scaleY(1.0); }} }}
+    .cfg-thumb {{ animation: cThumb 4.5s ease-in-out infinite alternate; }}
+    @keyframes cThumb {{ 0% {{ transform: translateY(0px); }} 100% {{ transform: translateY(120px); }} }}
   </style>
   <defs>
     <linearGradient id="cfgFade" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="{C_CONFIG_BG}" stop-opacity="1"/>
       <stop offset="28%" stop-color="{C_CONFIG_BG}" stop-opacity="0"/>
     </linearGradient>
+    <radialGradient id="mp3Glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="{C_CYAN_SOFT}" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="{C_CYAN}" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="{C_BLUE}" stop-opacity="0"/>
+    </radialGradient>
     <clipPath id="cfgMakotoClip">
       <rect x="460" y="0" width="440" height="394"/>
     </clipPath>
+    <clipPath id="cfgHiClip">
+      <path d="M 0,-2 L 499,-2 Q 507,-2 507,5 L 507,28 Q 507,35 499,35 L 0,35 Z"/>
+    </clipPath>
   </defs>
 
-  <!-- Midnight navy background matching config_clean.png (#0E173B) -->
+  <!-- Midnight navy background matching config_clean.png -->
   <rect x="0" y="0" width="{w}" height="{h}" fill="{C_CONFIG_BG}"/>
 
-  <!-- Authentic right-side Makoto holding glowing cyan MP3 player (extracted directly from Drive Menus.mp4!) -->
+  <!-- Authentic right-side Makoto holding glowing cyan MP3 player -->
   <g clip-path="url(#cfgMakotoClip)">
     <image href="{makoto_uri}" x="468" y="4" width="436" height="422" preserveAspectRatio="xMaxYMax slice"/>
-    <!-- Seamless vertical blend into #0E173B -->
     <rect x="464" y="0" width="115" height="394" fill="url(#cfgFade)"/>
+    <!-- Pulsing electric-cyan glow radiating from Makoto's MP3 player -->
+    <g transform="translate(712, 355)">
+      <circle cx="0" cy="0" r="64" fill="url(#mp3Glow)" class="mp3-aura"/>
+    </g>
+    <!-- Drifting cyan & magenta particles rising from the MP3 player -->
+    <rect x="702" y="340" width="5" height="5" fill="{C_CYAN_SOFT}" class="cfg-part1"/>
+    <polygon points="736,335 744,327 746,338" fill="{C_CYAN}" class="cfg-part2"/>
+    <polygon points="660,290 668,282 670,294" fill="{C_MAGENTA}" class="cfg-part3"/>
+    <circle cx="775" cy="310" r="3.5" fill="none" stroke="{C_CYAN_SOFT}" stroke-width="1.4" class="cfg-part1"/>
   </g>
 
-  <!-- Top-left [Info] pill + banner text (exact config_clean.png detail!) -->
+  <!-- Top-left [Info] pill + banner text -->
   <rect x="64" y="24" width="38" height="16" rx="8" fill="none" stroke="{C_CYAN_SOFT}" stroke-width="1.3"/>
   <text x="83" y="35.5" text-anchor="middle" font-family="P3Mono" font-size="9.5" font-weight="700" fill="{C_CYAN_SOFT}">Info</text>
   <text x="112" y="36.5" font-family="P3SansSemi" font-size="13.5" font-weight="600" fill="{C_CYAN_SOFT}">{escape(cc['info_banner'])}</text>
 
-  <!-- Left vertical scrollbar track (exact config_clean.png detail) -->
+  <!-- Animated left vertical scrollbar track -->
   <rect x="30" y="182" width="5" height="168" fill="{C_INK}"/>
-  <rect x="30" y="182" width="5" height="20" fill="{C_WHITE}"/>
+  <rect x="30" y="182" width="5" height="24" fill="{C_WHITE}" class="cfg-thumb"/>
 
   <!-- Availability Toggles + Contact Channels -->
   {''.join(rows_svg)}
@@ -1099,16 +1382,24 @@ def build_config_contact(cfg: dict[str, Any]) -> str:
   <rect x="0" y="394" width="{w}" height="82" fill="{C_WHITE}"/>
   <text x="6" y="472" font-family="P3Display" font-size="108" font-weight="800" font-style="italic" fill="#C4CCD8" letter-spacing="3">CONFIG</text>
 
-  <!-- Right-aligned signature & Color Your Night nod -->
+  <!-- Right-aligned signature + Live Animated Audio Equalizer for Color Your Night -->
   <line x1="560" y1="438" x2="880" y2="438" stroke="{C_NAVY}" stroke-width="1.2" stroke-opacity="0.35"/>
   <text x="880" y="430" text-anchor="end" font-family="P3SansBoldIt" font-size="13.5" font-weight="700" font-style="italic" fill="{C_INK}">Select a channel below to connect</text>
+
+  <!-- 4 live animated equalizer bars anchored at bottom y=458 -->
+  <g transform="translate(612, 458)">
+    <g class="eq-b1"><rect x="0" y="-12" width="3" height="12" fill="{C_BLUE}"/></g>
+    <g class="eq-b2"><rect x="5" y="-13" width="3" height="13" fill="{C_RED}"/></g>
+    <g class="eq-b3"><rect x="10" y="-11" width="3" height="11" fill="{C_CYAN}"/></g>
+    <g class="eq-b4"><rect x="15" y="-13" width="3" height="13" fill="{C_BLUE}"/></g>
+  </g>
   <text x="880" y="456" text-anchor="end" font-family="P3Mono" font-size="10.5" font-weight="700" fill="{C_BLUE}">♫ {escape(p['now_playing'])}</text>
 </svg>
 """
 
 
 # =============================================================================
-# MODULAR CLICKABLE P3R COMMAND BUTTONS (Nav, Projects, Contact)
+# MODULAR CLICKABLE P3R COMMAND BUTTONS (Active Button Sheen Animation)
 # =============================================================================
 def build_command_button(
     prefix: str,
@@ -1123,9 +1414,26 @@ def build_command_button(
     l_esc = escape(label)
     if active:
         return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{p_esc} {l_esc}">
-  <style>{font_css}</style>
+  <style>
+    {font_css}
+    .btn-sheen {{ animation: bGlide 3.2s ease-in-out infinite; }}
+    @keyframes bGlide {{
+      0%, 25% {{ transform: translateX(0px); opacity: 0; }}
+      40% {{ opacity: 0.9; }}
+      80% {{ transform: translateX({width + 60}px); opacity: 0.8; }}
+      95%, 100% {{ transform: translateX({width + 60}px); opacity: 0; }}
+    }}
+  </style>
+  <defs>
+    <clipPath id="btnClip">
+      <polygon points="10,4 {width-6},4 {width-13},{height-3} 4,{height-3}"/>
+    </clipPath>
+  </defs>
   <polygon points="10,2 {width-2},2 {width-10},{height-2} 2,{height-2}" fill="{C_RED}"/>
   <polygon points="10,4 {width-6},4 {width-13},{height-3} 4,{height-3}" fill="{C_WHITE}"/>
+  <g clip-path="url(#btnClip)">
+    <polygon points="-34,4 -6,4 -14,{height-3} -42,{height-3}" fill="{C_CYAN}" fill-opacity="0.32" class="btn-sheen"/>
+  </g>
   <polygon points="10,4 46,4 39,{height-3} 4,{height-3}" fill="{C_INK}"/>
   <text x="25" y="24" text-anchor="middle" font-family="P3Mono" font-size="11" font-weight="700" fill="{C_CYAN_SOFT}">{p_esc}</text>
   <text x="{(46 + width - 10)//2}" y="25.5" text-anchor="middle" font-family="P3Display" font-size="19" font-weight="800" font-style="italic" fill="{C_RED}" letter-spacing="0.8">{l_esc}</text>
@@ -1161,7 +1469,6 @@ def main() -> None:
         else cfg["stats_fallback"]
     )
 
-    # 1. Main 6 Menu Screen SVGs
     outputs = {
         OUT_DIR / "01_hero_main_menu.svg": build_hero_main_menu(cfg, now_local, phase, phase_label),
         OUT_DIR / "02_equip_stack.svg": build_equip_stack(cfg),
@@ -1171,14 +1478,12 @@ def main() -> None:
         OUT_DIR / "06_config_contact.svg": build_config_contact(cfg),
     }
 
-    # 2. Clickable Hero Menu Nav Buttons (5 x 172px ≈ 880px row)
     nav_prefixes = ["01", "02", "03", "04", "05"]
     for i, item in enumerate(cfg["hero_menu"][:5]):
         outputs[BTN_DIR / f"nav_{item['id']}.svg"] = build_command_button(
             nav_prefixes[i], item["label"], width=172, height=38, active=bool(item.get("active"))
         )
 
-    # 3. Clickable Featured Project Launch Buttons (5 x 172px ≈ 880px row)
     for idx, proj in enumerate(cfg["projects"][:5]):
         slug = re.sub(r"[^a-z0-9]+", "_", proj["name"].lower()).strip("_")
         short_lbl = proj["name"].replace("AWS Cloud VPC", "AWS VPC").upper()
@@ -1188,7 +1493,6 @@ def main() -> None:
             proj["numeral"], f"{short_lbl} ↗", width=172, height=38, active=bool(proj.get("active"))
         )
 
-    # 4. Clickable Contact Command Buttons (4 x 214px ≈ 880px row)
     ch_prefixes = ["MAIL", "IN", "WEB", "GIT"]
     for idx, ch in enumerate(cfg["config_contact"]["channels"][:4]):
         slug = ch["short"].lower()
