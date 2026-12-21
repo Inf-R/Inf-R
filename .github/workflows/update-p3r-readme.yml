@@ -1,0 +1,49 @@
+name: Update Persona 3 Reload README
+
+on:
+  schedule:
+    # Runs daily at 00:05 UTC (07:05 WIB)
+    - cron: "5 0 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "config/profile.json"
+      - "scripts/generate_p3r.py"
+
+permissions:
+  contents: write
+
+jobs:
+  build-p3r-assets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Fetch live GitHub telemetry & rebuild P3R SVGs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/generate_p3r.py --fetch-github
+
+      - name: Commit updated P3R assets if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/
+          if git diff --cached --quiet; then
+            echo "No SVG changes to commit."
+          else
+            git commit -m "chore(p3r): refresh live GitHub telemetry & moon HUD"
+            git push
+          fi

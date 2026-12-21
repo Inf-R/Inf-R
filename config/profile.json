@@ -1,0 +1,165 @@
+{
+  "profile": {
+    "display_name": "RANGGA",
+    "handle": "Inf-R",
+    "role": "Backend & Cloud Engineer",
+    "tagline": "Go Distributed Systems · AWS Cloud Architecture · Linux & CI/CD",
+    "location": "Jakarta, ID",
+    "timezone_offset_hours": 7,
+    "github_url": "https://github.com/Inf-R",
+    "now_playing": "Color Your Night — Persona 3 Reload"
+  },
+  "hero_menu": [
+    { "id": "tech-stack", "label": "EQUIP", "sub": "Tech Stack", "active": true },
+    { "id": "languages", "label": "SKILL", "sub": "Languages", "active": false },
+    { "id": "projects", "label": "PROJECTS", "sub": "Social Link List", "active": false },
+    { "id": "github-stats", "label": "STATS", "sub": "GitHub Telemetry", "active": false },
+    { "id": "contact", "label": "CONFIG", "sub": "Contact & Status", "active": false }
+  ],
+  "equip_stack": {
+    "effect_badge": "Production-Grade",
+    "info_line_1": "Designing low-latency Go microservices, hardened AWS VPC",
+    "info_line_2": "networks, distroless containers, and automated CI/CD pipelines.",
+    "slots": [
+      {
+        "category": "Backend & APIs",
+        "title": "Go (Gin) · gRPC / Protobuf · REST",
+        "spec_label": "Runtime",
+        "spec_value": "GO 1.27",
+        "secondary": "Node.js · Electron · Laravel",
+        "icon": "api",
+        "active": true
+      },
+      {
+        "category": "Cloud & Infrastructure",
+        "title": "AWS (EC2 · Custom VPC · S3 · IAM)",
+        "spec_label": "Orch",
+        "spec_value": "K8S HPA",
+        "secondary": "Linux · Nginx · Caddy Auto-TLS",
+        "icon": "cloud",
+        "active": false
+      },
+      {
+        "category": "Databases & Storage",
+        "title": "PostgreSQL 16 · Redis (Lua) · Supabase",
+        "spec_label": "Store",
+        "spec_value": "S3 / SQL",
+        "secondary": "PL/pgSQL · SQLite · RustFS",
+        "icon": "db",
+        "active": false
+      },
+      {
+        "category": "Messaging & Async",
+        "title": "Redpanda (Kafka) · Asynq · Webhooks",
+        "spec_label": "Queue",
+        "spec_value": "DLQ",
+        "secondary": "HMAC-SHA256 Signing · Retries",
+        "icon": "queue",
+        "active": false
+      },
+      {
+        "category": "DevOps & Observability",
+        "title": "Docker Distroless · GitHub Actions · OTel",
+        "spec_label": "Trace",
+        "spec_value": "PROM/K6",
+        "secondary": "Jaeger · Prometheus · k6 Load Test",
+        "icon": "ops",
+        "active": false
+      }
+    ]
+  },
+  "skills_languages": {
+    "subtitle": "Core programming languages & infrastructure scripting across production repos",
+    "items": [
+      { "name": "Go", "tier": "CORE", "level": 95, "note": "Microservices · gRPC · Concurrency" },
+      { "name": "SQL / PLpgSQL", "tier": "CORE", "level": 86, "note": "PostgreSQL 16 · Atomic RPC · RLS" },
+      { "name": "TypeScript", "tier": "ACTIVE", "level": 82, "note": "Expo React Native · Typed Apps" },
+      { "name": "Shell / Docker", "tier": "INFRA", "level": 82, "note": "Linux CLI · Distroless · Makefiles" },
+      { "name": "JavaScript", "tier": "ACTIVE", "level": 80, "note": "Node.js · Electron · k6 · MV3" },
+      { "name": "Python", "tier": "ACTIVE", "level": 76, "note": "Automation · CI Tooling · Scripting" },
+      { "name": "PHP", "tier": "WEB", "level": 68, "note": "Laravel · Blade · Web Systems" },
+      { "name": "Dart", "tier": "MOBILE", "level": 60, "note": "Flutter Cross-Platform Apps" }
+    ]
+  },
+  "projects": [
+    {
+      "numeral": "0",
+      "name": "BlitzGate",
+      "badge_label": "P95",
+      "badge_value": "7.9ms",
+      "stack": "Go · PostgreSQL · Redis Lua · Asynq · Docker · Caddy",
+      "summary": "Flash-sale ticketing & webhook engine (500 VUs, 0% oversell)",
+      "url": "https://github.com/Inf-R/BlitzGate",
+      "active": true
+    },
+    {
+      "numeral": "I",
+      "name": "AssetFlow",
+      "badge_label": "ARCH",
+      "badge_value": "gRPC",
+      "stack": "Go · gRPC/Protobuf · Redpanda · S3/RustFS · OTel · K8s",
+      "summary": "Distributed media pipeline with presigned S3 & Jaeger tracing",
+      "url": "https://github.com/Inf-R/AssetFlow",
+      "active": false
+    },
+    {
+      "numeral": "II",
+      "name": "Icarus_DM",
+      "badge_label": "STARS",
+      "badge_value": "★ 2",
+      "stack": "JavaScript · Node.js · Electron · Chrome MV3 · SHA-256",
+      "summary": "Multi-connection desktop download manager with segment splitting",
+      "url": "https://github.com/Inf-R/Icarus_DM",
+      "active": false
+    },
+    {
+      "numeral": "III",
+      "name": "AntriYuk",
+      "badge_label": "PIN",
+      "badge_value": "LIVE",
+      "stack": "TypeScript · React Native Expo · Supabase · PL/pgSQL · SQLite",
+      "summary": "Real-time SME queue platform with atomic RPCs & offline SQLite",
+      "url": "https://github.com/Inf-R/AntriYuk",
+      "active": false
+    },
+    {
+      "numeral": "IV",
+      "name": "AWS Cloud VPC",
+      "badge_label": "INFRA",
+      "badge_value": "AWS",
+      "stack": "AWS EC2 · Custom VPC · S3 · IAM · Nginx · Security Groups",
+      "summary": "Hardened AWS network & web stack with least-privilege IAM",
+      "url": "https://github.com/Inf-R/cloud-portfolio-project-1",
+      "active": false
+    }
+  ],
+  "stats_fallback": {
+    "commits_year": 141,
+    "public_repos": 22,
+    "followers": 14,
+    "total_stars": 2,
+    "level": 22,
+    "top_languages": [
+      { "name": "Go", "pct": 34 },
+      { "name": "TypeScript", "pct": 24 },
+      { "name": "JavaScript", "pct": 18 },
+      { "name": "Python", "pct": 10 },
+      { "name": "PHP", "pct": 8 },
+      { "name": "Dart", "pct": 6 }
+    ]
+  },
+  "config_contact": {
+    "info_banner": "System availability toggles & direct communication channels",
+    "toggles": [
+      { "label": "Open for Backend Roles", "on": true, "highlight": false },
+      { "label": "Cloud & DevOps Projects", "on": true, "highlight": true },
+      { "label": "Open-Source Collaboration", "on": true, "highlight": false }
+    ],
+    "channels": [
+      { "label": "Email", "value": "ranggadzikri070@gmail.com", "url": "mailto:ranggadzikri070@gmail.com", "short": "EMAIL" },
+      { "label": "LinkedIn", "value": "linkedin.com/in/rangga-fardiarsyah", "url": "https://www.linkedin.com/in/rangga-fardiarsyah-b871322a6", "short": "LINKEDIN" },
+      { "label": "Portfolio", "value": "inf-r.github.io/portfolio-website", "url": "https://inf-r.github.io/portfolio-website/", "short": "PORTFOLIO" },
+      { "label": "GitHub", "value": "github.com/Inf-R", "url": "https://github.com/Inf-R", "short": "GITHUB" }
+    ]
+  }
+}
