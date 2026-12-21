@@ -113,7 +113,7 @@
 
   <!-- METRIC 1: COMMITS -->
   <g transform="translate(556, 150) rotate(-13)">
-    <text x="0" y="12" font-family="P3Display" font-size="52" font-weight="800" font-style="italic" fill="#FFFFFF" letter-spacing="-1">143</text>
+    <text x="0" y="12" font-family="P3Display" font-size="52" font-weight="800" font-style="italic" fill="#FFFFFF" letter-spacing="-1">144</text>
     <text x="74" y="4" font-family="P3CondItalic" font-size="30" font-weight="700" font-style="italic" fill="#FFFFFF">Commits</text>
     <polygon points="44,18 228,18 224,41 40,41" fill="#060B1E"/>
     <polygon points="40,18 68,18 64,41 36,41" fill="#0044E5"/>
