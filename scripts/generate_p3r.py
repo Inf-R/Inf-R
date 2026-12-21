@@ -148,6 +148,15 @@ def embed_image(
     return uri
 
 
+def embed_raw_jpeg(filename: str) -> str:
+    """Base64-encode a pre-built JPEG sprite sheet at exact native frame dimensions."""
+    key = (filename, -1, -1, "RAW_JPEG", 0, 0)
+    if key in _IMG_CACHE:
+        return _IMG_CACHE[key]
+    raw = (SRC_DIR / filename).read_bytes()
+    uri = f"data:image/jpeg;base64,{base64.b64encode(raw).decode('ascii')}"
+    _IMG_CACHE[key] = uri
+    return uri
 def compute_moon_phase(now_utc: dt.datetime) -> tuple[float, str]:
     """Return lunar cycle phase [0, 1) and Persona 3 style phase label."""
     ref = dt.datetime(2000, 1, 6, 18, 14, tzinfo=dt.timezone.utc)
@@ -298,7 +307,11 @@ def build_hero_main_menu(cfg: dict[str, Any], now_local: dt.datetime, phase: flo
     w, h = 900, 506
     p = cfg["profile"]
     menu = cfg["hero_menu"]
-    bg_uri = embed_image("hero_underwater_bg.png", 960, fmt="JPEG", quality=87)
+    makoto_sprite_uri = embed_raw_jpeg("sprite_hero_makoto.jpg")
+    caustics_uri = embed_image("water_caustics_strip.png", 560, fmt="JPEG", quality=84)
+    hero_frames = 14
+    hero_spr_w = 436
+    hero_spr_h = h
     font_css = embed_font_css(
         ["P3Display", "P3CondBold", "P3CondItalic", "P3SansSemi", "P3SansBold", "P3Mono", "P3MonoMed"]
     )
@@ -442,9 +455,45 @@ def build_hero_main_menu(cfg: dict[str, Any], now_local: dt.datetime, phase: flo
       0%, 100% {{ opacity: 1; }}
       50% {{ opacity: 0.25; }}
     }}
+    .hero-makoto-play {{ animation: heroMakoto 2.4s steps({hero_frames - 1}, end) infinite alternate; }}
+    @keyframes heroMakoto {{
+      from {{ transform: translateY(0px); }}
+      to {{ transform: translateY(-{(hero_frames - 1) * hero_spr_h}px); }}
+    }}
+    .hero-caustic-drift {{ animation: hcDrift 6.5s ease-in-out infinite alternate; }}
+    @keyframes hcDrift {{
+      0% {{ transform: translateX(0px); }}
+      100% {{ transform: translateX(-28px); }}
+    }}
     {''.join(cycle_css_parts)}
   </style>
   <defs>
+    <linearGradient id="heroOceanBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2CEEFF"/>
+      <stop offset="16%" stop-color="#10A7FD"/>
+      <stop offset="38%" stop-color="#066CD2"/>
+      <stop offset="68%" stop-color="#0034BA"/>
+      <stop offset="100%" stop-color="#0000AF"/>
+    </linearGradient>
+    <linearGradient id="heroFeatherGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="88%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </linearGradient>
+    <mask id="heroRightFeather">
+      <rect x="0" y="0" width="{hero_spr_w}" height="{h}" fill="url(#heroFeatherGrad)"/>
+    </mask>
+    <clipPath id="heroMakotoClip">
+      <rect x="0" y="0" width="{hero_spr_w}" height="{h}"/>
+    </clipPath>
+    <linearGradient id="causticFadeV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="62%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </linearGradient>
+    <mask id="heroCausticMask">
+      <rect x="370" y="0" width="530" height="240" fill="url(#causticFadeV)"/>
+    </mask>
     <linearGradient id="heroRay" x1="0.7" y1="0" x2="0.25" y2="1">
       <stop offset="0%" stop-color="{C_CYAN}" stop-opacity="0.72"/>
       <stop offset="55%" stop-color="{C_AZURE}" stop-opacity="0.22"/>
@@ -456,8 +505,24 @@ def build_hero_main_menu(cfg: dict[str, Any], now_local: dt.datetime, phase: flo
     </linearGradient>
   </defs>
 
-  <!-- Authentic Persona 3 Reload Underwater Backdrop (extracted directly from Drive Color_Your_Night.mp4) -->
-  <image href="{bg_uri}" x="0" y="0" width="{w}" height="{h}" preserveAspectRatio="xMidYMid slice"/>
+  <!-- Seamless Color Your Night deep-water gradient backdrop -->
+  <rect x="0" y="0" width="{w}" height="{h}" fill="url(#heroOceanBg)"/>
+
+  <!-- Real underwater caustics texture drifting across top-right -->
+  <g mask="url(#heroCausticMask)" opacity="0.92">
+    <g class="hero-caustic-drift">
+      <image href="{caustics_uri}" x="360" y="0" width="590" height="250" preserveAspectRatio="xMidYMin slice"/>
+    </g>
+  </g>
+
+  <!-- LIVE ANIMATED MAKOTO SPRITE (14 real frames from Drive Color_Your_Night.mp4!) -->
+  <g mask="url(#heroRightFeather)">
+    <g clip-path="url(#heroMakotoClip)">
+      <g class="hero-makoto-play">
+        <image href="{makoto_sprite_uri}" x="0" y="0" width="{hero_spr_w}" height="{hero_frames * hero_spr_h}" preserveAspectRatio="none"/>
+      </g>
+    </g>
+  </g>
 
   <!-- Animated underwater caustic surface ribbons & sunlit shafts -->
   <g class="ripple-band">
@@ -553,8 +618,11 @@ def _equip_icon(kind: str, active: bool) -> str:
 def build_equip_stack(cfg: dict[str, Any]) -> str:
     w, h = 900, 496
     eq = cfg["equip_stack"]
-    caustics_uri = embed_image("water_caustics_strip.png", 520, fmt="JPEG", quality=84)
-    makoto_uri = embed_image("equip_makoto.png", 440, fmt="PNG")
+    makoto_sprite_uri = embed_raw_jpeg("sprite_equip_makoto.jpg")
+    eq_frames = 12
+    # Full-height seamless right panel matching sprite aspect 370x428 -> 428x496 (starts cleanly at x=472!)
+    eq_spr_x, eq_spr_y, eq_spr_w, eq_spr_h = 472, 0, 428, h
+    eq_navy = "#0B1E5A"
     font_css = embed_font_css(["P3Display", "P3CondBold", "P3CondItalic", "P3SansBold", "P3SansSemi", "P3SansBoldIt", "P3Mono"])
 
     rows_svg: list[str] = []
@@ -576,16 +644,16 @@ def build_equip_stack(cfg: dict[str, Any]) -> str:
     <polygon points="22,-16 146,-16 140,-1 16,-1" fill="#04103A"/>
     <text x="26" y="-5" font-family="P3CondItalic" font-size="12" font-weight="700" font-style="italic" fill="{C_CYAN_SOFT}" letter-spacing="0.8">{cat}</text>
     <!-- Stark white active bar with animated cyan/white sweep sheen -->
-    <polygon points="0,0 578,0 566,42 0,42" fill="{C_WHITE}"/>
+    <polygon points="0,0 532,0 520,42 0,42" fill="{C_WHITE}"/>
     <g clip-path="url(#eqActiveClip)">
       <polygon points="-80,0 -18,0 -36,42 -98,42" fill="{C_CYAN}" fill-opacity="0.32" class="eq-sheen"/>
     </g>
-    <polygon points="578,0 586,0 574,42 566,42" fill="{C_RED}"/>
+    <polygon points="532,0 540,0 528,42 520,42" fill="{C_RED}"/>
     <g transform="translate(30, 4)">{icon}</g>
-    <text x="82" y="21" font-family="P3SansBold" font-size="15.5" font-weight="700" fill="{C_INK}">{title}</text>
+    <text x="82" y="21" font-family="P3SansBold" font-size="15" font-weight="700" fill="{C_INK}">{title}</text>
     <text x="82" y="36" font-family="P3Mono" font-size="10" font-weight="700" fill="#2A4485">{secondary}</text>
-    <text x="478" y="27" text-anchor="end" font-family="P3CondItalic" font-size="13.5" font-weight="700" font-style="italic" fill="#1C3473">{s_lbl} ·</text>
-    <text x="556" y="28" text-anchor="end" font-family="P3Display" font-size="21.5" font-weight="800" font-style="italic" fill="{C_INK}">{s_val}</text>
+    <text x="436" y="27" text-anchor="end" font-family="P3CondItalic" font-size="13" font-weight="700" font-style="italic" fill="#1C3473">{s_lbl} ·</text>
+    <text x="510" y="28" text-anchor="end" font-family="P3Display" font-size="21" font-weight="800" font-style="italic" fill="{C_INK}">{s_val}</text>
   </g>""")
         else:
             delay = f"{idx * 0.45:.2f}s"
@@ -595,20 +663,20 @@ def build_equip_stack(cfg: dict[str, Any]) -> str:
     <g transform="translate(30, 3)">
       <g class="icon-pulse" style="animation-delay:{delay}">{icon}</g>
     </g>
-    <text x="82" y="20" font-family="P3SansBold" font-size="15" font-weight="700" fill="{C_CYAN_SOFT}">{title}</text>
+    <text x="82" y="20" font-family="P3SansBold" font-size="14.5" font-weight="700" fill="{C_CYAN_SOFT}">{title}</text>
     <text x="82" y="36" font-family="P3Mono" font-size="10" font-weight="700" fill="#77B8F5">{secondary}</text>
-    <text x="466" y="24" text-anchor="end" font-family="P3CondItalic" font-size="13" font-weight="700" font-style="italic" fill="#50A8E8">{s_lbl} ·</text>
-    <text x="542" y="25" text-anchor="end" font-family="P3Display" font-size="19.5" font-weight="800" font-style="italic" fill="{C_CYAN}">{s_val}</text>
+    <text x="416" y="24" text-anchor="end" font-family="P3CondItalic" font-size="12.5" font-weight="700" font-style="italic" fill="#50A8E8">{s_lbl} ·</text>
+    <text x="490" y="25" text-anchor="end" font-family="P3Display" font-size="19" font-weight="800" font-style="italic" fill="{C_CYAN}">{s_val}</text>
   </g>""")
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="EQUIP — Tech Stack Loadout">
   <title>EQUIP — Backend &amp; Cloud Tech Stack</title>
   <style>
     {font_css}
-    .makoto-float {{ animation: mBob 4.2s ease-in-out infinite alternate; }}
-    @keyframes mBob {{
-      0% {{ transform: translate(0px, 4px); }}
-      100% {{ transform: translate(-5px, -10px); }}
+    .eq-makoto-play {{ animation: eqMakoto 2.1s steps({eq_frames - 1}, end) infinite alternate; }}
+    @keyframes eqMakoto {{
+      from {{ transform: translateY(0px); }}
+      to {{ transform: translateY(-{(eq_frames - 1) * eq_spr_h}px); }}
     }}
     .shard-drift {{ animation: sFloat 3.6s ease-in-out infinite alternate; }}
     @keyframes sFloat {{
@@ -646,34 +714,25 @@ def build_equip_stack(cfg: dict[str, Any]) -> str:
     }}
   </style>
   <defs>
-    <clipPath id="eqTopRightClip">
-      <polygon points="565,0 900,0 900,320 790,320"/>
-    </clipPath>
     <clipPath id="eqActiveClip">
-      <polygon points="0,0 578,0 566,42 0,42"/>
+      <polygon points="0,0 532,0 520,42 0,42"/>
+    </clipPath>
+    <clipPath id="eqMakotoClip">
+      <rect x="{eq_spr_x}" y="{eq_spr_y}" width="{eq_spr_w}" height="{eq_spr_h}"/>
     </clipPath>
   </defs>
 
-  <!-- Main deep navy background matching hd_equip.png -->
-  <rect x="0" y="0" width="{w}" height="{h}" fill="{C_NAVY}"/>
-
-  <!-- Underwater caustics peeking & gently drifting at top-right -->
-  <g clip-path="url(#eqTopRightClip)">
-    <g class="water-shimmer">
-      <image href="{caustics_uri}" x="520" y="-10" width="430" height="265" preserveAspectRatio="xMidYMid slice"/>
-    </g>
-    <rect x="520" y="0" width="380" height="320" fill="#0066FF" fill-opacity="0.20"/>
-  </g>
+  <!-- Main deep navy background matched pixel-exact to sprite_equip_makoto.jpg (#0B1E5A) -->
+  <rect x="0" y="0" width="{w}" height="{h}" fill="{eq_navy}"/>
 
   <!-- Giant subtle EQUIP watermark behind lower-left dark panel -->
-  <text x="16" y="476" font-family="P3Display" font-size="146" font-weight="800" font-style="italic" fill="#0E256E" letter-spacing="4">EQUIP</text>
+  <text x="16" y="476" font-family="P3Display" font-size="146" font-weight="800" font-style="italic" fill="#102975" letter-spacing="4">EQUIP</text>
 
-  <!-- Iconic crisp white diagonal slab slashing down to the right -->
-  <polygon points="512,0 606,0 848,496 742,496" fill="{C_WHITE}"/>
-  <!-- Animated geometric shard at top-right edge -->
-  <g class="shard-drift">
-    <polygon points="750,0 858,0 854,108" fill="#8C99B0" fill-opacity="0.88"/>
-    <polygon points="756,0 852,0 848,96" fill="{C_WHITE}"/>
+  <!-- FULL-HEIGHT SEAMLESS ANIMATED RIGHT PANEL (real water caustics + white diagonal + animated Makoto!) -->
+  <g clip-path="url(#eqMakotoClip)">
+    <g class="eq-makoto-play">
+      <image href="{makoto_sprite_uri}" x="{eq_spr_x}" y="{eq_spr_y}" width="{eq_spr_w}" height="{eq_frames * eq_spr_h}" preserveAspectRatio="none"/>
+    </g>
   </g>
 
   <!-- Rising P3R water/crystal particles near the white diagonal -->
@@ -682,8 +741,8 @@ def build_equip_stack(cfg: dict[str, Any]) -> str:
   <circle cx="725" cy="295" r="4" fill="none" stroke="{C_CYAN_SOFT}" stroke-width="1.5" class="eq-part2"/>
 
   <!-- Top Header Strip (< LB  Tech Stack  RB >) -->
-  <polygon points="0,0 544,0 520,66 0,66" fill="{C_WHITE}"/>
-  <polygon points="0,0 544,0 534,26 0,26" fill="{C_NAVY_DEEP}"/>
+  <polygon points="0,0 536,0 512,66 0,66" fill="{C_WHITE}"/>
+  <polygon points="0,0 536,0 526,26 0,26" fill="{C_NAVY_DEEP}"/>
   <polygon points="0,0 132,0 114,66 0,66" fill="{C_INK}"/>
   <text x="18" y="47" font-family="P3Display" font-size="34" font-weight="800" font-style="italic" fill="{C_WHITE}" letter-spacing="1.5" transform="rotate(-8 56 40)">EQUIP</text>
 
@@ -699,7 +758,7 @@ def build_equip_stack(cfg: dict[str, Any]) -> str:
 
   <text x="164" y="54" font-family="P3SansBold" font-size="18" font-weight="700" fill="{C_INK}" letter-spacing="0.4">Tech Stack &amp; Infrastructure Loadout</text>
 
-  <!-- 5 Equip Stack Rows -->
+  <!-- 5 Equip Stack Rows (rendered cleanly OVER the dark navy left portion of the full-height canvas!) -->
   {''.join(rows_svg)}
 
   <!-- Bottom-Left Effect & Info Box -->
@@ -712,11 +771,6 @@ def build_equip_stack(cfg: dict[str, Any]) -> str:
     <text x="46" y="40" text-anchor="middle" font-family="P3Mono" font-size="9.5" font-weight="700" fill="{C_CYAN_SOFT}">Info</text>
     <text x="78" y="41" font-family="P3SansSemi" font-size="12.5" font-weight="600" fill="{C_WHITE}" fill-opacity="0.92">{escape(eq['info_line_1'])}</text>
     <text x="78" y="59" font-family="P3SansSemi" font-size="12.5" font-weight="600" fill="{C_WHITE}" fill-opacity="0.92">{escape(eq['info_line_2'])}</text>
-  </g>
-
-  <!-- Authentic transparent cutout of Makoto gently bobbing underwater -->
-  <g class="makoto-float">
-    <image href="{makoto_uri}" x="556" y="274" width="352" height="214" preserveAspectRatio="xMaxYMax meet"/>
   </g>
 
   <!-- Bottom-right crisp P3R prompt bar with dark contrast ribbon -->
@@ -898,7 +952,9 @@ def build_skill_languages(cfg: dict[str, Any]) -> str:
 def build_projects_social_link(cfg: dict[str, Any]) -> str:
     w, h = 900, 506
     projects = cfg["projects"]
-    makoto_uri = embed_image("slink_makoto.png", 520, fmt="PNG", feather_left_px=48)
+    makoto_sprite_uri = embed_raw_jpeg("sprite_slink_makoto.jpg")
+    sl_frames = 10
+    sl_spr_x, sl_spr_w, sl_spr_h = 386, 514, h
     font_css = embed_font_css(["P3Display", "P3CondBold", "P3CondItalic", "P3SansBold", "P3SansSemi", "P3Mono"])
 
     cards_svg: list[str] = []
@@ -954,6 +1010,11 @@ def build_projects_social_link(cfg: dict[str, Any]) -> str:
   <title>LIST — Featured Backend &amp; Cloud Projects</title>
   <style>
     {font_css}
+    .sl-makoto-play {{ animation: slMakoto 1.8s steps({sl_frames - 1}, end) infinite alternate; }}
+    @keyframes slMakoto {{
+      from {{ transform: translateY(0px); }}
+      to {{ transform: translateY(-{(sl_frames - 1) * sl_spr_h}px); }}
+    }}
     .tarot-aura {{ animation: tPulse 2.6s ease-in-out infinite alternate; }}
     @keyframes tPulse {{
       0% {{ opacity: 0.16; transform: scale(0.92); }}
@@ -1001,13 +1062,30 @@ def build_projects_social_link(cfg: dict[str, Any]) -> str:
     <clipPath id="slActClip">
       <polygon points="0,3 397,3 408,69 10,69"/>
     </clipPath>
+    <clipPath id="slMakotoClip">
+      <rect x="{sl_spr_x}" y="0" width="{sl_spr_w}" height="{sl_spr_h}"/>
+    </clipPath>
+    <linearGradient id="slLeftFeatherGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#000000"/>
+      <stop offset="12%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <mask id="slLeftFeather">
+      <rect x="{sl_spr_x}" y="0" width="{sl_spr_w}" height="{sl_spr_h}" fill="url(#slLeftFeatherGrad)"/>
+    </mask>
   </defs>
 
   <!-- Underwater cyan-to-cobalt left base -->
   <rect x="0" y="0" width="{w}" height="{h}" fill="url(#slWaterBg)"/>
 
-  <!-- Authentic right half: Makoto holding Tarot card + diagonal white shadow -->
-  <image href="{makoto_uri}" x="386" y="0" width="514" height="506" preserveAspectRatio="xMinYMid slice"/>
+  <!-- LIVE ANIMATED MAKOTO SOCIAL LINK SPRITE (10 real frames from Drive Menus.mp4!) -->
+  <g mask="url(#slLeftFeather)">
+    <g clip-path="url(#slMakotoClip)">
+      <g class="sl-makoto-play">
+        <image href="{makoto_sprite_uri}" x="{sl_spr_x}" y="0" width="{sl_spr_w}" height="{sl_frames * sl_spr_h}" preserveAspectRatio="none"/>
+      </g>
+    </g>
+  </g>
 
   <!-- Breathing cyan aura directly around the Tarot card in Makoto's hand -->
   <g transform="translate(492, 138)">
@@ -1247,7 +1325,9 @@ def build_config_contact(cfg: dict[str, Any]) -> str:
     w, h = 900, 476
     cc = cfg["config_contact"]
     p = cfg["profile"]
-    makoto_uri = embed_image("config_makoto.png", 500, fmt="JPEG", quality=87)
+    makoto_sprite_uri = embed_raw_jpeg("sprite_config_makoto.jpg")
+    cfg_frames = 12
+    cfg_spr_x, cfg_spr_y, cfg_spr_w, cfg_spr_h = 468, 2, 432, 392
     font_css = embed_font_css(["P3Display", "P3CondBold", "P3CondItalic", "P3SansBold", "P3SansSemi", "P3SansBoldIt", "P3Mono"])
 
     rows_svg: list[str] = []
@@ -1299,6 +1379,11 @@ def build_config_contact(cfg: dict[str, Any]) -> str:
   <title>CONFIG — Availability &amp; Contact Channels</title>
   <style>
     {font_css}
+    .cfg-makoto-play {{ animation: cfgMakoto 2.0s steps({cfg_frames - 1}, end) infinite alternate; }}
+    @keyframes cfgMakoto {{
+      from {{ transform: translateY(0px); }}
+      to {{ transform: translateY(-{(cfg_frames - 1) * cfg_spr_h}px); }}
+    }}
     .mp3-aura {{ animation: mp3Pulse 2.4s ease-in-out infinite alternate; }}
     @keyframes mp3Pulse {{
       0% {{ opacity: 0.25; transform: scale(0.88); }}
@@ -1341,8 +1426,16 @@ def build_config_contact(cfg: dict[str, Any]) -> str:
       <stop offset="100%" stop-color="{C_BLUE}" stop-opacity="0"/>
     </radialGradient>
     <clipPath id="cfgMakotoClip">
-      <rect x="460" y="0" width="440" height="394"/>
+      <rect x="{cfg_spr_x}" y="0" width="{cfg_spr_w}" height="384"/>
     </clipPath>
+    <linearGradient id="cfgLeftFeatherGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#000000"/>
+      <stop offset="22%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <mask id="cfgLeftFeather">
+      <rect x="{cfg_spr_x}" y="{cfg_spr_y}" width="{cfg_spr_w}" height="{cfg_spr_h}" fill="url(#cfgLeftFeatherGrad)"/>
+    </mask>
     <clipPath id="cfgHiClip">
       <path d="M 0,-2 L 499,-2 Q 507,-2 507,5 L 507,28 Q 507,35 499,35 L 0,35 Z"/>
     </clipPath>
@@ -1351,15 +1444,19 @@ def build_config_contact(cfg: dict[str, Any]) -> str:
   <!-- Midnight navy background matching config_clean.png -->
   <rect x="0" y="0" width="{w}" height="{h}" fill="{C_CONFIG_BG}"/>
 
-  <!-- Authentic right-side Makoto holding glowing cyan MP3 player -->
+  <!-- LIVE ANIMATED MAKOTO CONFIG SPRITE (12 real frames from Drive Menus.mp4!) -->
+  <g mask="url(#cfgLeftFeather)">
+    <g clip-path="url(#cfgMakotoClip)">
+      <g class="cfg-makoto-play">
+        <image href="{makoto_sprite_uri}" x="{cfg_spr_x}" y="{cfg_spr_y}" width="{cfg_spr_w}" height="{cfg_frames * cfg_spr_h}" preserveAspectRatio="none"/>
+      </g>
+    </g>
+  </g>
+  <!-- Pulsing electric-cyan glow & rising particles over Makoto's glowing MP3 player -->
   <g clip-path="url(#cfgMakotoClip)">
-    <image href="{makoto_uri}" x="468" y="4" width="436" height="422" preserveAspectRatio="xMaxYMax slice"/>
-    <rect x="464" y="0" width="115" height="394" fill="url(#cfgFade)"/>
-    <!-- Pulsing electric-cyan glow radiating from Makoto's MP3 player -->
     <g transform="translate(712, 355)">
       <circle cx="0" cy="0" r="64" fill="url(#mp3Glow)" class="mp3-aura"/>
     </g>
-    <!-- Drifting cyan & magenta particles rising from the MP3 player -->
     <rect x="702" y="340" width="5" height="5" fill="{C_CYAN_SOFT}" class="cfg-part1"/>
     <polygon points="736,335 744,327 746,338" fill="{C_CYAN}" class="cfg-part2"/>
     <polygon points="660,290 668,282 670,294" fill="{C_MAGENTA}" class="cfg-part3"/>
@@ -1379,8 +1476,8 @@ def build_config_contact(cfg: dict[str, Any]) -> str:
   {''.join(rows_svg)}
 
   <!-- Bottom Crisp White Footer Band + Giant Cropped CONFIG Watermark -->
-  <rect x="0" y="394" width="{w}" height="82" fill="{C_WHITE}"/>
-  <text x="6" y="472" font-family="P3Display" font-size="108" font-weight="800" font-style="italic" fill="#C4CCD8" letter-spacing="3">CONFIG</text>
+  <rect x="0" y="384" width="{w}" height="92" fill="{C_WHITE}"/>
+  <text x="6" y="472" font-family="P3Display" font-size="112" font-weight="800" font-style="italic" fill="#C4CCD8" letter-spacing="3">CONFIG</text>
 
   <!-- Right-aligned signature + Live Animated Audio Equalizer for Color Your Night -->
   <line x1="560" y1="438" x2="880" y2="438" stroke="{C_NAVY}" stroke-width="1.2" stroke-opacity="0.35"/>
